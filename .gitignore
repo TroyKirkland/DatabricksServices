@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+*.swp
+.vscode/
+.idea/
+
+# Logs and one-off artefacts
+*.log
+render.log
+
+# Attempted (but failed) mermaid renderer config — keep these out of git
+puppeteer-config.json
+node_modules/

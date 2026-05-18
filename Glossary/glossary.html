@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Databricks Glossary</title>
+<style>
+  :root { --bg:#fff; --fg:#1f2328; --muted:#57606a; --accent:#ff3621; --accent-soft:#fff1ee; --border:#d0d7de; --code-bg:#f6f8fa; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.55; color: var(--fg); background: var(--bg); max-width: 920px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+  h1 { border-bottom: 3px solid var(--accent); padding-bottom: .5rem; margin-top: 0; }
+  h2 { border-bottom: 1px solid var(--border); padding-bottom: .3rem; margin-top: 2.2rem; color: var(--accent); }
+  dt { font-weight: 600; margin-top: .8rem; }
+  dd { margin: .25rem 0 0 1.2rem; color: var(--fg); }
+  code { background: var(--code-bg); padding: .12em .4em; border-radius: 4px; font-size: .9em; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  blockquote { border-left: 3px solid var(--accent); background: var(--accent-soft); margin: 1rem 0; padding: .6rem 1rem; color: var(--muted); }
+  .toc { background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 1rem 1.4rem; margin: 1.5rem 0 2rem; }
+  .toc h4 { margin: 0 0 .5rem; font-size: .95rem; color: var(--muted); }
+  .toc ul { margin: 0; padding-left: 1.2rem; columns: 2; }
+</style>
+</head>
+<body>
+
+<h1>Databricks Glossary</h1>
+
+<p>Shared term reference for the per-product docs in <code>../</code>. Add new entries here whenever a product doc introduces a load-bearing term.</p>
+
+<blockquote>Convention: product docs cite terms as <code>[[glossary:term]]</code>. Terms are alphabetised within each category.</blockquote>
+
+<div class="toc">
+  <h4>Categories</h4>
+  <ul>
+    <li><a href="#compute">Compute &amp; runtime</a></li>
+    <li><a href="#storage">Storage, format, governance</a></li>
+    <li><a href="#streaming">Streaming &amp; change capture</a></li>
+    <li><a href="#orchestration">Orchestration &amp; deployment</a></li>
+    <li><a href="#sql">SQL &amp; analytics</a></li>
+    <li><a href="#aiml">AI / ML</a></li>
+    <li><a href="#apps">Apps &amp; operational data</a></li>
+    <li><a href="#net">Networking &amp; identity</a></li>
+    <li><a href="#legacy">Legacy / deprecated</a></li>
+  </ul>
+</div>
+
+<h2 id="compute">Compute &amp; runtime</h2>
+<dl>
+  <dt>Classic compute</dt><dd>Spark clusters that you size and that run inside your cloud VPC/VNet. Slower to start, supports init scripts and custom libraries. Required for ingestion gateways and some legacy workloads.</dd>
+  <dt>Cluster</dt><dd>Driver + worker VM group running Spark. Single-node, multi-node, or pool-backed. Has a DBR version.</dd>
+  <dt>Databricks Connect</dt><dd>Client library to talk to a remote Databricks cluster from a local IDE via Spark Connect.</dd>
+  <dt>Databricks Runtime (DBR)</dt><dd>Versioned bundle of Spark + Photon + ML libraries + cloud SDKs. LTS, ML, and GPU variants.</dd>
+  <dt>DBU (Databricks Unit)</dt><dd>Billing unit. Different SKUs (Jobs, All-Purpose, SQL, LDP, Serverless) have different DBU rates.</dd>
+  <dt>Photon</dt><dd>Databricks' C++ vectorized execution engine. Engages automatically for supported SQL/DataFrame operators; falls back to JVM Spark otherwise.</dd>
+  <dt>Pool</dt><dd>Pre-warmed VMs clusters can draw from to skip cold-start.</dd>
+  <dt>Serverless compute</dt><dd>Databricks-managed compute that runs in Databricks' account. Scale-to-zero, fast startup. Available for SQL Warehouses, Jobs, Notebooks, LDP, Model Serving.</dd>
+  <dt>Spark Connect</dt><dd>Client/server protocol decoupling Spark client code from the JVM driver. Underpins Databricks Connect.</dd>
+  <dt>SQL Warehouse</dt><dd>SQL-only compute endpoint. Three flavors: <strong>Serverless</strong> (fastest, Databricks-managed), <strong>Pro</strong> (in your VPC, advanced governance), <strong>Classic</strong> (legacy).</dd>
+</dl>
+
+<h2 id="storage">Storage, format, governance</h2>
+<dl>
+  <dt>ACID</dt><dd>Atomic-Consistent-Isolated-Durable transactions. Delta provides ACID at the table level via the transaction log.</dd>
+  <dt>CDF (Change Data Feed)</dt><dd>Delta feature exposing per-row change events with <code>_change_type</code>.</dd>
+  <dt>Column mapping</dt><dd>Delta feature decoupling logical names from physical Parquet field IDs. Required for renames.</dd>
+  <dt>Delta Lake</dt><dd>Open transactional storage on Parquet with a JSON+checkpoint transaction log in <code>_delta_log/</code>.</dd>
+  <dt>Delta Sharing</dt><dd>Open protocol for sharing Delta tables across orgs/clouds without copy. D2D (Databricks-to-Databricks) richer than D2O (open-source).</dd>
+  <dt>Delta UniForm</dt><dd>A Delta table that simultaneously exposes Iceberg/Hudi metadata for non-Databricks readers.</dd>
+  <dt>Deletion vector</dt><dd>Soft-delete metadata marking Parquet rows deleted without rewriting the file.</dd>
+  <dt>External location</dt><dd>UC object pointing at a cloud-storage prefix with a storage credential.</dd>
+  <dt>External table</dt><dd>UC table whose data lives outside the metastore-managed root.</dd>
+  <dt>Hive Metastore (HMS)</dt><dd>Legacy per-workspace metastore. Avoid for new work.</dd>
+  <dt>Liquid clustering</dt><dd>Delta layout strategy that auto-clusters on declared columns; supersedes <code>PARTITIONED BY</code> and <code>ZORDER</code> for most cases.</dd>
+  <dt>Managed table</dt><dd>UC table whose data lives in the metastore-managed root. UC owns the files' lifecycle.</dd>
+  <dt>Metastore</dt><dd>UC's top-level catalog container, one per region per account.</dd>
+  <dt>OPTIMIZE</dt><dd>Delta command that compacts small files; with <code>ZORDER</code> or liquid clustering, also reorganises layout.</dd>
+  <dt>Predictive optimization</dt><dd>UC feature that auto-runs OPTIMIZE/VACUUM on managed tables.</dd>
+  <dt>Row filter / column mask</dt><dd>UC functions applied at query time to filter rows or mask cells based on caller identity/attributes.</dd>
+  <dt>Schema (UC sense)</dt><dd>Mid-tier namespace inside a catalog: <code>&lt;catalog&gt;.&lt;schema&gt;.&lt;table&gt;</code>.</dd>
+  <dt>Storage credential</dt><dd>UC object wrapping an IAM role / managed identity for cloud storage access.</dd>
+  <dt>System tables</dt><dd>UC <code>system.*</code> catalog exposing billing, audit, lineage, query history.</dd>
+  <dt>Time travel</dt><dd>Querying a Delta table at a prior version or timestamp. Bounded by VACUUM retention.</dd>
+  <dt>Unity Catalog (UC)</dt><dd>Databricks' unified governance plane for tables, models, volumes, ML assets; lineage, audit, ABAC, fine-grained access control.</dd>
+  <dt>UC Volume</dt><dd>Governed non-tabular storage abstraction. Path scheme <code>/Volumes/&lt;catalog&gt;/&lt;schema&gt;/&lt;volume&gt;/...</code>.</dd>
+  <dt>VACUUM</dt><dd>Delta command that physically removes files no longer in the latest version after retention.</dd>
+  <dt>Z-order</dt><dd>Multi-dimensional Delta data-skipping ordering. Largely superseded by liquid clustering.</dd>
+</dl>
+
+<h2 id="streaming">Streaming &amp; change capture</h2>
+<dl>
+  <dt>APPLY CHANGES INTO</dt><dd>LDP statement that applies a CDC change feed to a streaming table; supports SCD Type 1 or 2.</dd>
+  <dt>Auto Loader</dt><dd><code>cloudFiles</code> Structured Streaming source for incremental file ingestion. Directory listing or file-notification modes.</dd>
+  <dt>Change Tracking (SQL Server)</dt><dd>Lightweight SQL Server feature recording which rows changed (no values). Lower source overhead than CDC.</dd>
+  <dt>CDC (Change Data Capture)</dt><dd>Source-DB mechanism emitting insert/update/delete events with column-level history. Heavier than Change Tracking.</dd>
+  <dt>Idempotent write</dt><dd>Write that produces the same final state regardless of replay. <code>APPLY CHANGES INTO</code> is idempotent on its sequence key.</dd>
+  <dt>LSN (Log Sequence Number)</dt><dd>Monotonic position in a source's transaction log. GTID for MySQL, SCN for Oracle, WAL LSN for Postgres.</dd>
+  <dt>Materialized view (MV)</dt><dd>Refreshable result-cached table in LDP or DBSQL.</dd>
+  <dt>SCD Type 1 / Type 2</dt><dd>Slowly-changing-dimension patterns. Type 1 = current state; Type 2 = row-per-version with <code>__START_AT</code>/<code>__END_AT</code>.</dd>
+  <dt>Streaming table (ST)</dt><dd>Delta table written incrementally by a streaming source; declared in LDP or DBSQL.</dd>
+  <dt>Structured Streaming</dt><dd>Spark's streaming framework. Underpins Auto Loader, LDP streaming tables, and most Databricks streaming.</dd>
+  <dt>Zerobus</dt><dd>Databricks' gRPC ingest SDK writing directly to Delta without a message-bus hop.</dd>
+</dl>
+
+<h2 id="orchestration">Orchestration &amp; deployment</h2>
+<dl>
+  <dt>Asset Bundle (DAB)</dt><dd>YAML-defined deployable bundle of jobs/pipelines/dashboards/apps. <code>databricks bundle deploy</code>.</dd>
+  <dt>Job (Lakeflow Job)</dt><dd>Orchestration unit with tasks, dependencies, triggers, retries, notifications.</dd>
+  <dt>Notebook</dt><dd>Mixed-language interactive document (Python/SQL/Scala/R).</dd>
+  <dt>Repos / Git folder</dt><dd>Workspace folder synced to a Git remote.</dd>
+  <dt>Service principal</dt><dd>Non-human identity. OAuth, PAT, or federated auth.</dd>
+  <dt>Task</dt><dd>One step in a Job: notebook, wheel, JAR, SQL, dbt, LDP pipeline trigger, for-each.</dd>
+  <dt>TaskValues</dt><dd>Key-value payload one task publishes for downstream tasks to read.</dd>
+  <dt>Trigger</dt><dd>How a Job starts: scheduled, continuous, file arrival, table update.</dd>
+</dl>
+
+<h2 id="sql">SQL &amp; analytics</h2>
+<dl>
+  <dt>AI/BI Dashboards</dt><dd>Successor to Lakeview; native dashboarding inside Databricks.</dd>
+  <dt>AI/BI Genie</dt><dd>NL-to-SQL conversational interface scoped to a Genie Space.</dd>
+  <dt>DBSQL</dt><dd>Databricks SQL: warehouses, queries, dashboards, alerts.</dd>
+  <dt>Genie Space</dt><dd>Bounded set of tables + instructions + example SQL an LLM uses to answer questions.</dd>
+  <dt>Lakehouse Federation</dt><dd>UC foreign catalogs proxying queries to Snowflake, Postgres, SQL Server, BigQuery, Redshift, MySQL.</dd>
+  <dt>Lakeview</dt><dd>Legacy name for AI/BI Dashboards.</dd>
+  <dt>Pipe syntax (<code>|&gt;</code>)</dt><dd>DBSQL operator-chained SQL alternative to nested subqueries.</dd>
+  <dt>Statement Execution API</dt><dd>REST API to submit SQL to a warehouse without JDBC/ODBC.</dd>
+</dl>
+
+<h2 id="aiml">AI / ML</h2>
+<dl>
+  <dt>Agent Bricks</dt><dd>Eval-driven agent builder: Knowledge Assistant, Genie Space, Multi-Agent Supervisor.</dd>
+  <dt>ChatAgent / ResponsesAgent</dt><dd>MLflow agent interfaces for serving conversational/agentic models with tracing.</dd>
+  <dt>External model</dt><dd>Model Serving endpoint proxying to outside provider (OpenAI, Anthropic, Cohere, Bedrock).</dd>
+  <dt>Feature Store / Feature Engineering in UC</dt><dd>Feature tables in UC + online tables; point-in-time joins for training-serving parity.</dd>
+  <dt>Foundation Model APIs (FMAPI)</dt><dd>Databricks-hosted foundation models. Pay-per-token or Provisioned Throughput.</dd>
+  <dt>MLflow</dt><dd>OSS experiment tracking + model registry + tracing + evaluation. Registered models live in UC on Databricks.</dd>
+  <dt>Model Serving endpoint</dt><dd>Hosted inference endpoint. Serverless, scale-to-zero, GPU-optional.</dd>
+  <dt>Mosaic AI</dt><dd>Umbrella brand for Model Serving, Vector Search, Gateway, Agent Bricks, FMAPI.</dd>
+  <dt>Mosaic AI Gateway</dt><dd>Policy layer in front of model endpoints: rate limits, PII detection, payload logging, fallback routing.</dd>
+  <dt>Online table</dt><dd>Low-latency replica of a Delta feature table used at inference time.</dd>
+  <dt>Pay-per-token</dt><dd>FMAPI billing model: per input+output token on shared infra.</dd>
+  <dt>Payload table</dt><dd>Auto-generated Delta table of Model Serving request/response logs.</dd>
+  <dt>Provisioned Throughput</dt><dd>FMAPI billing model with reserved dedicated capacity.</dd>
+  <dt>Vector index</dt><dd>Mosaic AI Vector Search index over a column of embeddings; optionally Delta-synced.</dd>
+</dl>
+
+<h2 id="apps">Apps &amp; operational data</h2>
+<dl>
+  <dt>app.yaml</dt><dd>Manifest for a Databricks App declaring command, resources, scopes.</dd>
+  <dt>Databricks App</dt><dd>Hosted Streamlit/Dash/Flask/FastAPI/Node web app inside Databricks with workspace OAuth.</dd>
+  <dt>Lakebase</dt><dd>Managed Postgres on Databricks; provisioned and autoscale flavors; branching, scale-to-zero.</dd>
+  <dt>Marketplace listing</dt><dd>Data product, AI model, or notebook published in Databricks Marketplace; Delta-Sharing delivery.</dd>
+</dl>
+
+<h2 id="net">Networking &amp; identity</h2>
+<dl>
+  <dt>OAuth M2M / U2M</dt><dd>Machine-to-machine (service principal) vs user-to-machine (interactive) OAuth flows.</dd>
+  <dt>Private Link</dt><dd>Cloud-provider private endpoint to reach Databricks control plane and storage privately.</dd>
+  <dt>SCIM</dt><dd>Identity sync protocol for users/groups from your IdP into Databricks.</dd>
+</dl>
+
+<h2 id="legacy">Legacy / deprecated</h2>
+<dl>
+  <dt>Delta Live Tables (DLT)</dt><dd>Renamed to Lakeflow Spark Declarative Pipelines (LDP).</dd>
+  <dt>Workflows</dt><dd>Renamed to Lakeflow Jobs.</dd>
+  <dt>Lakeview</dt><dd>Renamed to AI/BI Dashboards.</dd>
+  <dt>Feature Store (workspace)</dt><dd>Migrated to Feature Engineering in Unity Catalog.</dd>
+</dl>
+
+</body>
+</html>

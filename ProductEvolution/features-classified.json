@@ -1,0 +1,3202 @@
+[
+  {
+    "date": "June 27, 2025",
+    "year": 2025,
+    "month": "june",
+    "title": "Bring your own data lineage (Public Preview)",
+    "slug": "bring-your-own-data-lineage-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#bring-your-own-data-lineage-public-preview",
+    "bucket": "unity-catalog"
+  },
+  {
+    "date": "June 26, 2025",
+    "year": 2025,
+    "month": "june",
+    "title": "New Databricks JDBC Driver is open source",
+    "slug": "new-databricks-jdbc-driver-is-open-source",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#new-databricks-jdbc-driver-is-open-source",
+    "bucket": "other"
+  },
+  {
+    "date": "June 25, 2025",
+    "year": 2025,
+    "month": "june",
+    "title": "MLfLow support for compliance security profile standards",
+    "slug": "mlflow-support-for-compliance-security-profile-standards",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#mlflow-support-for-compliance-security-profile-standards",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "June 25, 2025",
+    "year": 2025,
+    "month": "june",
+    "title": "File arrival triggers with file events is now generally available",
+    "slug": "file-arrival-triggers-with-file-events-is-now-generally-available",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#file-arrival-triggers-with-file-events-is-now-generally-available",
+    "bucket": "other"
+  },
+  {
+    "date": "June 24, 2025",
+    "year": 2025,
+    "month": "june",
+    "title": "Databricks Runtime 17.0 is GA",
+    "slug": "databricks-runtime-170-is-ga",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#databricks-runtime-170-is-ga",
+    "bucket": "compute"
+  },
+  {
+    "date": "June 23, 2025",
+    "year": 2025,
+    "month": "june",
+    "title": "Custom rate limits for model serving endpoints",
+    "slug": "custom-rate-limits-for-model-serving-endpoints",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#custom-rate-limits-for-model-serving-endpoints",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "June 20, 2025",
+    "year": 2025,
+    "month": "june",
+    "title": "Expanded feature support for FIPS-Compliant environments",
+    "slug": "expanded-feature-support-for-fips-compliant-environments",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#expanded-feature-support-for-fips-compliant-environments",
+    "bucket": "other"
+  },
+  {
+    "date": "June 18, 2025",
+    "year": 2025,
+    "month": "june",
+    "title": "Jobs & Pipelines in the left navigation menu",
+    "slug": "jobs--pipelines-in-the-left-navigation-menu",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#jobs--pipelines-in-the-left-navigation-menu",
+    "bucket": "other"
+  },
+  {
+    "date": "June 12, 2025",
+    "year": 2025,
+    "month": "june",
+    "title": "Automatic liquid clustering is now GA",
+    "slug": "automatic-liquid-clustering-is-now-ga",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#automatic-liquid-clustering-is-now-ga",
+    "bucket": "delta-lake"
+  },
+  {
+    "date": "June 11, 2025",
+    "year": 2025,
+    "month": "june",
+    "title": "Lakebase, a managed PostgreSQL OLTP database, is in Public Preview",
+    "slug": "lakebase-a-managed-postgresql-oltp-database-is-in-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#lakebase-a-managed-postgresql-oltp-database-is-in-public-preview",
+    "bucket": "lakebase"
+  },
+  {
+    "date": "June 11, 2025",
+    "year": 2025,
+    "month": "june",
+    "title": "Monitor and revoke personal access tokens in your account (GA)",
+    "slug": "monitor-and-revoke-personal-access-tokens-in-your-account-ga",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#monitor-and-revoke-personal-access-tokens-in-your-account-ga",
+    "bucket": "security"
+  },
+  {
+    "date": "June 11, 2025",
+    "year": 2025,
+    "month": "june",
+    "title": "Microsoft SharePoint connector (Beta)",
+    "slug": "microsoft-sharepoint-connector-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#microsoft-sharepoint-connector-beta",
+    "bucket": "workspace"
+  },
+  {
+    "date": "June 11, 2025",
+    "year": 2025,
+    "month": "june",
+    "title": "AI Gateway is now generally available",
+    "slug": "ai-gateway-is-now-generally-available",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#ai-gateway-is-now-generally-available",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "June 11, 2025",
+    "year": 2025,
+    "month": "june",
+    "title": "AUTO CDC APIs replace APPLY CHANGES",
+    "slug": "auto-cdc-apis-replace-apply-changes",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#auto-cdc-apis-replace-apply-changes",
+    "bucket": "lakeflow"
+  },
+  {
+    "date": "June 11, 2025",
+    "year": 2025,
+    "month": "june",
+    "title": "Databricks Jobs is now Lakeflow Jobs",
+    "slug": "databricks-jobs-is-now-lakeflow-jobs",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#databricks-jobs-is-now-lakeflow-jobs",
+    "bucket": "lakeflow"
+  },
+  {
+    "date": "June 10, 2025",
+    "year": 2025,
+    "month": "june",
+    "title": "MLflow 3.0 is generally available",
+    "slug": "mlflow-30-is-generally-available",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#mlflow-30-is-generally-available",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "June 10, 2025",
+    "year": 2025,
+    "month": "june",
+    "title": "Deployment jobs (Public Preview)",
+    "slug": "deployment-jobs-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#deployment-jobs-public-preview",
+    "bucket": "other"
+  },
+  {
+    "date": "June 10, 2025",
+    "year": 2025,
+    "month": "june",
+    "title": "Serverless performance targets is now GA",
+    "slug": "serverless-performance-targets-is-now-ga",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#serverless-performance-targets-is-now-ga",
+    "bucket": "other"
+  },
+  {
+    "date": "June 10, 2025",
+    "year": 2025,
+    "month": "june",
+    "title": "Model Context Protocol (MCP) for AI agents is in Beta",
+    "slug": "model-context-protocol-mcp-for-ai-agents-is-in-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#model-context-protocol-mcp-for-ai-agents-is-in-beta",
+    "bucket": "other"
+  },
+  {
+    "date": "June 9, 2025",
+    "year": 2025,
+    "month": "june",
+    "title": "Cross-platform view sharing is now GA",
+    "slug": "cross-platform-view-sharing-is-now-ga",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#cross-platform-view-sharing-is-now-ga",
+    "bucket": "other"
+  },
+  {
+    "date": "June 9, 2025",
+    "year": 2025,
+    "month": "june",
+    "title": "Manage network policies for serverless egress control (Generally Available)",
+    "slug": "manage-network-policies-for-serverless-egress-control-generally-available",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#manage-network-policies-for-serverless-egress-control-generally-available",
+    "bucket": "security"
+  },
+  {
+    "date": "June 9, 2025",
+    "year": 2025,
+    "month": "june",
+    "title": "Tag policies is in Beta",
+    "slug": "tag-policies-is-in-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#tag-policies-is-in-beta",
+    "bucket": "other"
+  },
+  {
+    "date": "June 6, 2025",
+    "year": 2025,
+    "month": "june",
+    "title": "Serverless GPU compute is in Beta",
+    "slug": "serverless-gpu-compute-is-in-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#serverless-gpu-compute-is-in-beta",
+    "bucket": "compute"
+  },
+  {
+    "date": "June 5, 2025",
+    "year": 2025,
+    "month": "june",
+    "title": "New consumer entitlement is generally available",
+    "slug": "new-consumer-entitlement-is-generally-available",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#new-consumer-entitlement-is-generally-available",
+    "bucket": "other"
+  },
+  {
+    "date": "June 4, 2025",
+    "year": 2025,
+    "month": "june",
+    "title": "Salesforce Data Cloud File Sharing connector (Public Preview)",
+    "slug": "salesforce-data-cloud-file-sharing-connector-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#salesforce-data-cloud-file-sharing-connector-public-preview",
+    "bucket": "other"
+  },
+  {
+    "date": "June 3, 2025",
+    "year": 2025,
+    "month": "june",
+    "title": "Mosaic AI Vector Search storage-optimized endpoints are Public Preview",
+    "slug": "mosaic-ai-vector-search-storage-optimized-endpoints-are-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#mosaic-ai-vector-search-storage-optimized-endpoints-are-public-preview",
+    "bucket": "delta-lake"
+  },
+  {
+    "date": "July 31, 2025",
+    "year": 2025,
+    "month": "july",
+    "title": "Databricks Terraform provider supports Lakebase resources",
+    "slug": "databricks-terraform-provider-supports-lakebase-resources",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/july#databricks-terraform-provider-supports-lakebase-resources",
+    "bucket": "lakebase"
+  },
+  {
+    "date": "July 31, 2025",
+    "year": 2025,
+    "month": "july",
+    "title": "Synced tables are now metered and billed",
+    "slug": "synced-tables-are-now-metered-and-billed",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/july#synced-tables-are-now-metered-and-billed",
+    "bucket": "other"
+  },
+  {
+    "date": "July 31, 2025",
+    "year": 2025,
+    "month": "july",
+    "title": "New compute policy form (Public Preview)",
+    "slug": "new-compute-policy-form-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/july#new-compute-policy-form-public-preview",
+    "bucket": "compute"
+  },
+  {
+    "date": "July 30, 2025",
+    "year": 2025,
+    "month": "july",
+    "title": "Sharing streaming tables and materialized views is GA",
+    "slug": "sharing-streaming-tables-and-materialized-views-is-ga",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/july#sharing-streaming-tables-and-materialized-views-is-ga",
+    "bucket": "databricks-sql"
+  },
+  {
+    "date": "July 28, 2025",
+    "year": 2025,
+    "month": "july",
+    "title": "Serverless compute runtime updated to 17.0",
+    "slug": "serverless-compute-runtime-updated-to-170",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/july#serverless-compute-runtime-updated-to-170",
+    "bucket": "compute"
+  },
+  {
+    "date": "July 28, 2025",
+    "year": 2025,
+    "month": "july",
+    "title": "Disable DBFS root and mounts is in Public Preview",
+    "slug": "disable-dbfs-root-and-mounts-is-in-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/july#disable-dbfs-root-and-mounts-is-in-public-preview",
+    "bucket": "other"
+  },
+  {
+    "date": "July 25, 2025",
+    "year": 2025,
+    "month": "july",
+    "title": "Improvements to the notebook editing experience",
+    "slug": "improvements-to-the-notebook-editing-experience",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/july#improvements-to-the-notebook-editing-experience",
+    "bucket": "workspace"
+  },
+  {
+    "date": "July 24, 2025",
+    "year": 2025,
+    "month": "july",
+    "title": "New columns available in query history system table",
+    "slug": "new-columns-available-in-query-history-system-table",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/july#new-columns-available-in-query-history-system-table",
+    "bucket": "unity-catalog"
+  },
+  {
+    "date": "July 23, 2025",
+    "year": 2025,
+    "month": "july",
+    "title": "Dynamic partition overwrite with INSERT REPLACE USING (Public Preview)",
+    "slug": "dynamic-partition-overwrite-with-insert-replace-using-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/july#dynamic-partition-overwrite-with-insert-replace-using-public-preview",
+    "bucket": "other"
+  },
+  {
+    "date": "July 23, 2025",
+    "year": 2025,
+    "month": "july",
+    "title": "Selectively replace data with INSERT REPLACE ON (Public Preview)",
+    "slug": "selectively-replace-data-with-insert-replace-on-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/july#selectively-replace-data-with-insert-replace-on-public-preview",
+    "bucket": "other"
+  },
+  {
+    "date": "July 16, 2025",
+    "year": 2025,
+    "month": "july",
+    "title": "Databricks documentation release notes feed",
+    "slug": "databricks-documentation-release-notes-feed",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/july#databricks-documentation-release-notes-feed",
+    "bucket": "other"
+  },
+  {
+    "date": "July 16, 2025",
+    "year": 2025,
+    "month": "july",
+    "title": "Explore table data using an LLM (Beta)",
+    "slug": "explore-table-data-using-an-llm-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/july#explore-table-data-using-an-llm-beta",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "July 15, 2025",
+    "year": 2025,
+    "month": "july",
+    "title": "Google Gemma 3 12B now available on Mosaic AI Model Serving",
+    "slug": "google-gemma-3-12b-now-available-on-mosaic-ai-model-serving",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/july#google-gemma-3-12b-now-available-on-mosaic-ai-model-serving",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "July 15, 2025",
+    "year": 2025,
+    "month": "july",
+    "title": "The CAN VIEW permission on SQL warehouses is now generally available",
+    "slug": "the-can-view-permission-on-sql-warehouses-is-now-generally-available",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/july#the-can-view-permission-on-sql-warehouses-is-now-generally-available",
+    "bucket": "databricks-sql"
+  },
+  {
+    "date": "July 15, 2025",
+    "year": 2025,
+    "month": "july",
+    "title": "Simplified compute form enabled by default",
+    "slug": "simplified-compute-form-enabled-by-default",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/july#simplified-compute-form-enabled-by-default",
+    "bucket": "other"
+  },
+  {
+    "date": "July 14, 2025",
+    "year": 2025,
+    "month": "july",
+    "title": "Serverless notebooks: Restore Python variables after idle termination",
+    "slug": "serverless-notebooks-restore-python-variables-after-idle-termination",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/july#serverless-notebooks-restore-python-variables-after-idle-termination",
+    "bucket": "compute"
+  },
+  {
+    "date": "July 11, 2025",
+    "year": 2025,
+    "month": "july",
+    "title": "Enhanced Security and Compliance add-on now available to all customers with usage-based pricing",
+    "slug": "enhanced-security-and-compliance-add-on-now-available-to-all-customers-with-usage-based-pricing",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/july#enhanced-security-and-compliance-add-on-now-available-to-all-customers-with-usage-based-pricing",
+    "bucket": "other"
+  },
+  {
+    "date": "July 11, 2025",
+    "year": 2025,
+    "month": "july",
+    "title": "Git support for alerts",
+    "slug": "git-support-for-alerts",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/july#git-support-for-alerts",
+    "bucket": "other"
+  },
+  {
+    "date": "July 11, 2025",
+    "year": 2025,
+    "month": "july",
+    "title": "Expanded feature support for FIPS-Compliant environments",
+    "slug": "expanded-feature-support-for-fips-compliant-environments",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/july#expanded-feature-support-for-fips-compliant-environments",
+    "bucket": "other"
+  },
+  {
+    "date": "July 2, 2025",
+    "year": 2025,
+    "month": "july",
+    "title": "Git folders now supports multiple Git credentials per user (Public Preview)",
+    "slug": "git-folders-now-supports-multiple-git-credentials-per-user-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/july#git-folders-now-supports-multiple-git-credentials-per-user-public-preview",
+    "bucket": "workspace"
+  },
+  {
+    "date": "August 29, 2025",
+    "year": 2025,
+    "month": "august",
+    "title": "OLTP Database tab renamed to Lakebase Postgres in Compute section",
+    "slug": "oltp-database-tab-renamed-to-lakebase-postgres-in-compute-section",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/august#oltp-database-tab-renamed-to-lakebase-postgres-in-compute-section",
+    "bucket": "lakebase"
+  },
+  {
+    "date": "August 29, 2025",
+    "year": 2025,
+    "month": "august",
+    "title": "Account SCIM 2.0 updates",
+    "slug": "account-scim-20-updates",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/august#account-scim-20-updates",
+    "bucket": "other"
+  },
+  {
+    "date": "August 28, 2025",
+    "year": 2025,
+    "month": "august",
+    "title": "Track and navigate notebook runs with the new cell execution minimap",
+    "slug": "track-and-navigate-notebook-runs-with-the-new-cell-execution-minimap",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/august#track-and-navigate-notebook-runs-with-the-new-cell-execution-minimap",
+    "bucket": "workspace"
+  },
+  {
+    "date": "August 28, 2025",
+    "year": 2025,
+    "month": "august",
+    "title": "Admins can now manage a workspace's serverless base environments (Public Preview)",
+    "slug": "admins-can-now-manage-a-workspaces-serverless-base-environments-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/august#admins-can-now-manage-a-workspaces-serverless-base-environments-public-preview",
+    "bucket": "other"
+  },
+  {
+    "date": "August 28, 2025",
+    "year": 2025,
+    "month": "august",
+    "title": "External MCP servers are in Beta",
+    "slug": "external-mcp-servers-are-in-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/august#external-mcp-servers-are-in-beta",
+    "bucket": "other"
+  },
+  {
+    "date": "August 26, 2025",
+    "year": 2025,
+    "month": "august",
+    "title": "Governed tags are Public Preview",
+    "slug": "governed-tags-are-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/august#governed-tags-are-public-preview",
+    "bucket": "other"
+  },
+  {
+    "date": "August 26, 2025",
+    "year": 2025,
+    "month": "august",
+    "title": "OAuth token federation is now GA",
+    "slug": "oauth-token-federation-is-now-ga",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/august#oauth-token-federation-is-now-ga",
+    "bucket": "security"
+  },
+  {
+    "date": "August 26, 2025",
+    "year": 2025,
+    "month": "august",
+    "title": "Microsoft SQL Server connector GA",
+    "slug": "microsoft-sql-server-connector-ga",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/august#microsoft-sql-server-connector-ga",
+    "bucket": "other"
+  },
+  {
+    "date": "August 26, 2025",
+    "year": 2025,
+    "month": "august",
+    "title": "New table property to control Delta table compression",
+    "slug": "new-table-property-to-control-delta-table-compression",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/august#new-table-property-to-control-delta-table-compression",
+    "bucket": "delta-lake"
+  },
+  {
+    "date": "August 25, 2025",
+    "year": 2025,
+    "month": "august",
+    "title": "Data type mapping update for Lakebase synced tables",
+    "slug": "data-type-mapping-update-for-lakebase-synced-tables",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/august#data-type-mapping-update-for-lakebase-synced-tables",
+    "bucket": "lakebase"
+  },
+  {
+    "date": "August 25, 2025",
+    "year": 2025,
+    "month": "august",
+    "title": "Budget policy support for Lakebase database instances and synced tables (Public Preview)",
+    "slug": "budget-policy-support-for-lakebase-database-instances-and-synced-tables-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/august#budget-policy-support-for-lakebase-database-instances-and-synced-tables-public-preview",
+    "bucket": "lakebase"
+  },
+  {
+    "date": "August 22, 2025",
+    "year": 2025,
+    "month": "august",
+    "title": "Salesforce Data Cloud File Sharing connector GA",
+    "slug": "salesforce-data-cloud-file-sharing-connector-ga",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/august#salesforce-data-cloud-file-sharing-connector-ga",
+    "bucket": "other"
+  },
+  {
+    "date": "August 22, 2025",
+    "year": 2025,
+    "month": "august",
+    "title": "Enhanced autocomplete for complex data types in notebooks",
+    "slug": "enhanced-autocomplete-for-complex-data-types-in-notebooks",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/august#enhanced-autocomplete-for-complex-data-types-in-notebooks",
+    "bucket": "workspace"
+  },
+  {
+    "date": "August 21, 2025",
+    "year": 2025,
+    "month": "august",
+    "title": "Databricks Assistant integrated with compute",
+    "slug": "databricks-assistant-integrated-with-compute",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/august#databricks-assistant-integrated-with-compute",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "August 19, 2025",
+    "year": 2025,
+    "month": "august",
+    "title": "Serverless compute runtime updated to 17.1",
+    "slug": "serverless-compute-runtime-updated-to-171",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/august#serverless-compute-runtime-updated-to-171",
+    "bucket": "compute"
+  },
+  {
+    "date": "August 15, 2025",
+    "year": 2025,
+    "month": "august",
+    "title": "Mosaic AI Vector Search reranker Public Preview",
+    "slug": "mosaic-ai-vector-search-reranker-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/august#mosaic-ai-vector-search-reranker-public-preview",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "August 14, 2025",
+    "year": 2025,
+    "month": "august",
+    "title": "Token-based rate limits now available on AI Gateway",
+    "slug": "token-based-rate-limits-now-available-on-ai-gateway",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/august#token-based-rate-limits-now-available-on-ai-gateway",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "August 14, 2025",
+    "year": 2025,
+    "month": "august",
+    "title": "Databricks-hosted models for Assistant are now GA",
+    "slug": "databricks-hosted-models-for-assistant-are-now-ga",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/august#databricks-hosted-models-for-assistant-are-now-ga",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "August 13, 2025",
+    "year": 2025,
+    "month": "august",
+    "title": "OpenAI GPT OSS models now support function calling",
+    "slug": "openai-gpt-oss-models-now-support-function-calling",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/august#openai-gpt-oss-models-now-support-function-calling",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "August 13, 2025",
+    "year": 2025,
+    "month": "august",
+    "title": "OpenAI GPT OSS models now supported on provisioned throughput",
+    "slug": "openai-gpt-oss-models-now-supported-on-provisioned-throughput",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/august#openai-gpt-oss-models-now-supported-on-provisioned-throughput",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "August 13, 2025",
+    "year": 2025,
+    "month": "august",
+    "title": "Serverless GPU compute now supports multinode workloads",
+    "slug": "serverless-gpu-compute-now-supports-multinode-workloads",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/august#serverless-gpu-compute-now-supports-multinode-workloads",
+    "bucket": "compute"
+  },
+  {
+    "date": "August 13, 2025",
+    "year": 2025,
+    "month": "august",
+    "title": "Schedule jobs for Serverless GPU compute workloads",
+    "slug": "schedule-jobs-for-serverless-gpu-compute-workloads",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/august#schedule-jobs-for-serverless-gpu-compute-workloads",
+    "bucket": "compute"
+  },
+  {
+    "date": "August 12, 2025",
+    "year": 2025,
+    "month": "august",
+    "title": "Databricks Assistant: User and workspace instructions now available",
+    "slug": "databricks-assistant-user-and-workspace-instructions-now-available",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/august#databricks-assistant-user-and-workspace-instructions-now-available",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "August 12, 2025",
+    "year": 2025,
+    "month": "august",
+    "title": "Single-node compute on standard access mode is now GA",
+    "slug": "single-node-compute-on-standard-access-mode-is-now-ga",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/august#single-node-compute-on-standard-access-mode-is-now-ga",
+    "bucket": "compute"
+  },
+  {
+    "date": "August 12, 2025",
+    "year": 2025,
+    "month": "august",
+    "title": "Column masks now retained when replacing a table",
+    "slug": "column-masks-now-retained-when-replacing-a-table",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/august#column-masks-now-retained-when-replacing-a-table",
+    "bucket": "unity-catalog"
+  },
+  {
+    "date": "August 11, 2025",
+    "year": 2025,
+    "month": "august",
+    "title": "Disable legacy features for new workspaces (Public Preview)",
+    "slug": "disable-legacy-features-for-new-workspaces-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/august#disable-legacy-features-for-new-workspaces-public-preview",
+    "bucket": "other"
+  },
+  {
+    "date": "August 11, 2025",
+    "year": 2025,
+    "month": "august",
+    "title": "Lakebase Public Preview enabled by default",
+    "slug": "lakebase-public-preview-enabled-by-default",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/august#lakebase-public-preview-enabled-by-default",
+    "bucket": "lakebase"
+  },
+  {
+    "date": "August 11, 2025",
+    "year": 2025,
+    "month": "august",
+    "title": "Serverless workspaces are now Public Preview",
+    "slug": "serverless-workspaces-are-now-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/august#serverless-workspaces-are-now-public-preview",
+    "bucket": "other"
+  },
+  {
+    "date": "August 8, 2025",
+    "year": 2025,
+    "month": "august",
+    "title": "ServiceNow connector GA",
+    "slug": "servicenow-connector-ga",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/august#servicenow-connector-ga",
+    "bucket": "other"
+  },
+  {
+    "date": "August 8, 2025",
+    "year": 2025,
+    "month": "august",
+    "title": "Create external Delta tables from third-party clients (Public Preview)",
+    "slug": "create-external-delta-tables-from-third-party-clients-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/august#create-external-delta-tables-from-third-party-clients-public-preview",
+    "bucket": "delta-lake"
+  },
+  {
+    "date": "August 8, 2025",
+    "year": 2025,
+    "month": "august",
+    "title": "Path credential vending (Public Preview)",
+    "slug": "path-credential-vending-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/august#path-credential-vending-public-preview",
+    "bucket": "other"
+  },
+  {
+    "date": "August 7, 2025",
+    "year": 2025,
+    "month": "august",
+    "title": "Use OpenAI GPT OSS models for batch inference and structured outputs",
+    "slug": "use-openai-gpt-oss-models-for-batch-inference-and-structured-outputs",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/august#use-openai-gpt-oss-models-for-batch-inference-and-structured-outputs",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "August 5, 2025",
+    "year": 2025,
+    "month": "august",
+    "title": "Databricks ODBC driver 2.9.2",
+    "slug": "databricks-odbc-driver-292",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/august#databricks-odbc-driver-292",
+    "bucket": "other"
+  },
+  {
+    "date": "August 5, 2025",
+    "year": 2025,
+    "month": "august",
+    "title": "OpenAI GPT OSS models now available on Mosaic AI Model Serving",
+    "slug": "openai-gpt-oss-models-now-available-on-mosaic-ai-model-serving",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/august#openai-gpt-oss-models-now-available-on-mosaic-ai-model-serving",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "August 4, 2025",
+    "year": 2025,
+    "month": "august",
+    "title": "PrivateLink connections from serverless compute to resources in your VPC through an NLB is generally available",
+    "slug": "privatelink-connections-from-serverless-compute-to-resources-in-your-vpc-through-an-nlb-is-generally-available",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/august#privatelink-connections-from-serverless-compute-to-resources-in-your-vpc-through-an-nlb-is-generally-available",
+    "bucket": "compute"
+  },
+  {
+    "date": "August 11, 2025",
+    "year": 2025,
+    "month": "august",
+    "title": "Jobs in continuous mode can now have task-level retries for failed tasks",
+    "slug": "jobs-in-continuous-mode-can-now-have-task-level-retries-for-failed-tasks",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/august#jobs-in-continuous-mode-can-now-have-task-level-retries-for-failed-tasks",
+    "bucket": "other"
+  },
+  {
+    "date": "August 1, 2025",
+    "year": 2025,
+    "month": "august",
+    "title": "AI Playground is now GA",
+    "slug": "ai-playground-is-now-ga",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/august#ai-playground-is-now-ga",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "August 1, 2025",
+    "year": 2025,
+    "month": "august",
+    "title": "Edit mode in Assistant does multi-cell code refactoring and more",
+    "slug": "edit-mode-in-assistant-does-multi-cell-code-refactoring-and-more",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/august#edit-mode-in-assistant-does-multi-cell-code-refactoring-and-more",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "September 30, 2025",
+    "year": 2025,
+    "month": "september",
+    "title": "Pipeline update timeline table is now available (Public Preview)",
+    "slug": "pipeline-update-timeline-table-is-now-available-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/september#pipeline-update-timeline-table-is-now-available-public-preview",
+    "bucket": "other"
+  },
+  {
+    "date": "September 30, 2025",
+    "year": 2025,
+    "month": "september",
+    "title": "Data classification system table Beta",
+    "slug": "data-classification-system-table-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/september#data-classification-system-table-beta",
+    "bucket": "unity-catalog"
+  },
+  {
+    "date": "September 29, 2025",
+    "year": 2025,
+    "month": "september",
+    "title": "Anthropic Claude Opus 4.1 now available as a Databricks-hosted foundation model",
+    "slug": "anthropic-claude-opus-41-now-available-as-a-databricks-hosted-foundation-model",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/september#anthropic-claude-opus-41-now-available-as-a-databricks-hosted-foundation-model",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "September 29, 2025",
+    "year": 2025,
+    "month": "september",
+    "title": "Lakeflow Pipelines Editor is now in public preview",
+    "slug": "lakeflow-pipelines-editor-is-now-in-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/september#lakeflow-pipelines-editor-is-now-in-public-preview",
+    "bucket": "lakeflow"
+  },
+  {
+    "date": "September 29, 2025",
+    "year": 2025,
+    "month": "september",
+    "title": "New requirement to create connections for Salesforce ingestion",
+    "slug": "new-requirement-to-create-connections-for-salesforce-ingestion",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/september#new-requirement-to-create-connections-for-salesforce-ingestion",
+    "bucket": "other"
+  },
+  {
+    "date": "September 23, 2025",
+    "year": 2025,
+    "month": "september",
+    "title": "Mosaic AI Agent Framework supports automatic authentication passthrough for Lakebase resources",
+    "slug": "mosaic-ai-agent-framework-supports-automatic-authentication-passthrough-for-lakebase-resources",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/september#mosaic-ai-agent-framework-supports-automatic-authentication-passthrough-for-lakebase-resources",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "September 22, 2025",
+    "year": 2025,
+    "month": "september",
+    "title": "Route-optimized endpoints now require route-optimized URL path for querying",
+    "slug": "route-optimized-endpoints-now-require-route-optimized-url-path-for-querying",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/september#route-optimized-endpoints-now-require-route-optimized-url-path-for-querying",
+    "bucket": "delta-lake"
+  },
+  {
+    "date": "September 18, 2025",
+    "year": 2025,
+    "month": "september",
+    "title": "Compliance support for Mosaic AI Vector Search standard endpoints",
+    "slug": "compliance-support-for-mosaic-ai-vector-search-standard-endpoints",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/september#compliance-support-for-mosaic-ai-vector-search-standard-endpoints",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "September 22, 2025",
+    "year": 2025,
+    "month": "september",
+    "title": "Explore table data using an LLM (Public Preview)",
+    "slug": "explore-table-data-using-an-llm-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/september#explore-table-data-using-an-llm-public-preview",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "September 12, 2025",
+    "year": 2025,
+    "month": "september",
+    "title": "Mount Delta shares to an existing shared catalog",
+    "slug": "mount-delta-shares-to-an-existing-shared-catalog",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/september#mount-delta-shares-to-an-existing-shared-catalog",
+    "bucket": "other"
+  },
+  {
+    "date": "September 10, 2025",
+    "year": 2025,
+    "month": "september",
+    "title": "Google Analytics Raw Data connector GA",
+    "slug": "google-analytics-raw-data-connector-ga",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/september#google-analytics-raw-data-connector-ga",
+    "bucket": "other"
+  },
+  {
+    "date": "September 11, 2025",
+    "year": 2025,
+    "month": "september",
+    "title": "Serverless jobs and pipelines configured in the UI are now performance optimized by default",
+    "slug": "serverless-jobs-and-pipelines-configured-in-the-ui-are-now-performance-optimized-by-default",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/september#serverless-jobs-and-pipelines-configured-in-the-ui-are-now-performance-optimized-by-default",
+    "bucket": "delta-lake"
+  },
+  {
+    "date": "September 5, 2025",
+    "year": 2025,
+    "month": "september",
+    "title": "Serverless GPU compute now supports H100 accelerators (Beta)",
+    "slug": "serverless-gpu-compute-now-supports-h100-accelerators-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/september#serverless-gpu-compute-now-supports-h100-accelerators-beta",
+    "bucket": "compute"
+  },
+  {
+    "date": "September 5, 2025",
+    "year": 2025,
+    "month": "september",
+    "title": "Databricks Online Feature Stores (Public Preview)",
+    "slug": "databricks-online-feature-stores-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/september#databricks-online-feature-stores-public-preview",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "September 5, 2025",
+    "year": 2025,
+    "month": "september",
+    "title": "MLflow metadata is now available in system tables (Public Preview)",
+    "slug": "mlflow-metadata-is-now-available-in-system-tables-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/september#mlflow-metadata-is-now-available-in-system-tables-public-preview",
+    "bucket": "unity-catalog"
+  },
+  {
+    "date": "September 3, 2025",
+    "year": 2025,
+    "month": "september",
+    "title": "Databricks Assistant Agent mode: Data Science Agent is in Beta",
+    "slug": "databricks-assistant-agent-mode-data-science-agent-is-in-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/september#databricks-assistant-agent-mode-data-science-agent-is-in-beta",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "September 2, 2025",
+    "year": 2025,
+    "month": "september",
+    "title": "C5 compliance controls",
+    "slug": "c5-compliance-controls",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/september#c5-compliance-controls",
+    "bucket": "other"
+  },
+  {
+    "date": "September 2, 2025",
+    "year": 2025,
+    "month": "september",
+    "title": "Tables backed by default storage can be Delta shared to any recipient (Beta)",
+    "slug": "tables-backed-by-default-storage-can-be-delta-shared-to-any-recipient-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/september#tables-backed-by-default-storage-can-be-delta-shared-to-any-recipient-beta",
+    "bucket": "unity-catalog"
+  },
+  {
+    "date": "September 2, 2025",
+    "year": 2025,
+    "month": "september",
+    "title": "AI agents: Authorize on-behalf-of-user Public Preview",
+    "slug": "ai-agents-authorize-on-behalf-of-user-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/september#ai-agents-authorize-on-behalf-of-user-public-preview",
+    "bucket": "other"
+  },
+  {
+    "date": "September 1, 2025",
+    "year": 2025,
+    "month": "september",
+    "title": "SQL Server connector supports SCD type 2",
+    "slug": "sql-server-connector-supports-scd-type-2",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/september#sql-server-connector-supports-scd-type-2",
+    "bucket": "other"
+  },
+  {
+    "date": "October 31, 2025",
+    "year": 2025,
+    "month": "october",
+    "title": "Salesforce ingestion connector supports history tracking (SCD type 2)",
+    "slug": "salesforce-ingestion-connector-supports-history-tracking-scd-type-2",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/october#salesforce-ingestion-connector-supports-history-tracking-scd-type-2",
+    "bucket": "lakeflow"
+  },
+  {
+    "date": "October 31, 2025",
+    "year": 2025,
+    "month": "october",
+    "title": "Skip cells when running notebooks",
+    "slug": "skip-cells-when-running-notebooks",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/october#skip-cells-when-running-notebooks",
+    "bucket": "workspace"
+  },
+  {
+    "date": "October 31, 2025",
+    "year": 2025,
+    "month": "october",
+    "title": "Improved notebook debugger experience",
+    "slug": "improved-notebook-debugger-experience",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/october#improved-notebook-debugger-experience",
+    "bucket": "workspace"
+  },
+  {
+    "date": "October 30, 2025",
+    "year": 2025,
+    "month": "october",
+    "title": "Lakebase (Autoscaling Beta) now available",
+    "slug": "lakebase-autoscaling-beta-now-available",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/october#lakebase-autoscaling-beta-now-available",
+    "bucket": "lakebase"
+  },
+  {
+    "date": "October 29, 2025",
+    "year": 2025,
+    "month": "october",
+    "title": "New compute policy form is now generally available",
+    "slug": "new-compute-policy-form-is-now-generally-available",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/october#new-compute-policy-form-is-now-generally-available",
+    "bucket": "compute"
+  },
+  {
+    "date": "October 29, 2025",
+    "year": 2025,
+    "month": "october",
+    "title": "Feedback model deprecated for AI agents",
+    "slug": "feedback-model-deprecated-for-ai-agents",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/october#feedback-model-deprecated-for-ai-agents",
+    "bucket": "other"
+  },
+  {
+    "date": "October 29, 2025",
+    "year": 2025,
+    "month": "october",
+    "title": "Request logs and assessment logs tables deprecated",
+    "slug": "request-logs-and-assessment-logs-tables-deprecated",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/october#request-logs-and-assessment-logs-tables-deprecated",
+    "bucket": "other"
+  },
+  {
+    "date": "October 28, 2025",
+    "year": 2025,
+    "month": "october",
+    "title": "Gemini 2.5 Pro and Flash models now supported on pay-per-token endpoints",
+    "slug": "gemini-25-pro-and-flash-models-now-supported-on-pay-per-token-endpoints",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/october#gemini-25-pro-and-flash-models-now-supported-on-pay-per-token-endpoints",
+    "bucket": "other"
+  },
+  {
+    "date": "October 28, 2025",
+    "year": 2025,
+    "month": "october",
+    "title": "OpenAI GPT 5 models are now generally available in Mosaic AI Model Serving",
+    "slug": "-openai-gpt-5-models-are-now-generally-available-in-mosaic-ai-model-serving",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/october#-openai-gpt-5-models-are-now-generally-available-in-mosaic-ai-model-serving",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "October 28, 2025",
+    "year": 2025,
+    "month": "october",
+    "title": "Serverless compute has been updated to version 17.3",
+    "slug": "serverless-compute-has-been-updated-to-version-173",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/october#serverless-compute-has-been-updated-to-version-173",
+    "bucket": "compute"
+  },
+  {
+    "date": "October 24, 2025",
+    "year": 2025,
+    "month": "october",
+    "title": "Configure compute to use AWS Capacity Blocks",
+    "slug": "configure-compute-to-use-aws-capacity-blocks",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/october#configure-compute-to-use-aws-capacity-blocks",
+    "bucket": "other"
+  },
+  {
+    "date": "October 23, 2025",
+    "year": 2025,
+    "month": "october",
+    "title": "Databricks JDBC Driver 2.7.5",
+    "slug": "databricks-jdbc-driver-275",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/october#databricks-jdbc-driver-275",
+    "bucket": "other"
+  },
+  {
+    "date": "October 22, 2025",
+    "year": 2025,
+    "month": "october",
+    "title": "Column drop behavior updated",
+    "slug": "column-drop-behavior-updated",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/october#column-drop-behavior-updated",
+    "bucket": "other"
+  },
+  {
+    "date": "October 22, 2025",
+    "year": 2025,
+    "month": "october",
+    "title": "Alibaba Cloud Qwen3-Next Instruct now available in Beta",
+    "slug": "alibaba-cloud-qwen3-next-instruct-now-available-in-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/october#alibaba-cloud-qwen3-next-instruct-now-available-in-beta",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "October 21, 2025",
+    "year": 2025,
+    "month": "october",
+    "title": "Compatibility Mode (Public Preview)",
+    "slug": "compatibility-mode-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/october#compatibility-mode-public-preview",
+    "bucket": "other"
+  },
+  {
+    "date": "October 21, 2025",
+    "year": 2025,
+    "month": "october",
+    "title": "Zstd is now the default compression for new managed tables",
+    "slug": "zstd-is-now-the-default-compression-for-new-managed-tables",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/october#zstd-is-now-the-default-compression-for-new-managed-tables",
+    "bucket": "other"
+  },
+  {
+    "date": "October 20, 2025",
+    "year": 2025,
+    "month": "october",
+    "title": "Unified runs list (Public Preview)",
+    "slug": "unified-runs-list-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/october#unified-runs-list-public-preview",
+    "bucket": "workspace"
+  },
+  {
+    "date": "October 17, 2025",
+    "year": 2025,
+    "month": "october",
+    "title": "Databricks Connector for Google Sheets offers additional features (Public Preview)",
+    "slug": "databricks-connector-for-google-sheets-offers-additional-features-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/october#databricks-connector-for-google-sheets-offers-additional-features-public-preview",
+    "bucket": "compute"
+  },
+  {
+    "date": "October 16, 2025",
+    "year": 2025,
+    "month": "october",
+    "title": "Dashboard and Genie spaces tagging (Public Preview)",
+    "slug": "dashboard-and-genie-spaces-tagging-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/october#dashboard-and-genie-spaces-tagging-public-preview",
+    "bucket": "aibi"
+  },
+  {
+    "date": "October 16, 2025",
+    "year": 2025,
+    "month": "october",
+    "title": "Jobs can now be triggered on source table update",
+    "slug": "jobs-can-now-be-triggered-on-source-table-update",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/october#jobs-can-now-be-triggered-on-source-table-update",
+    "bucket": "other"
+  },
+  {
+    "date": "October 10, 2025",
+    "year": 2025,
+    "month": "october",
+    "title": "SQL MCP server now available (Beta)",
+    "slug": "sql-mcp-server-now-available-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/october#sql-mcp-server-now-available-beta",
+    "bucket": "other"
+  },
+  {
+    "date": "October 14, 2025",
+    "year": 2025,
+    "month": "october",
+    "title": "Create backfill job runs",
+    "slug": "create-backfill-job-runs",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/october#create-backfill-job-runs",
+    "bucket": "other"
+  },
+  {
+    "date": "October 13, 2025",
+    "year": 2025,
+    "month": "october",
+    "title": "Improved autoscaling behavior for Mosaic AI Model Serving",
+    "slug": "improved-autoscaling-behavior-for-mosaic-ai-model-serving",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/october#improved-autoscaling-behavior-for-mosaic-ai-model-serving",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "October 13, 2025",
+    "year": 2025,
+    "month": "october",
+    "title": "Data Classification (Public Preview)",
+    "slug": "data-classification-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/october#data-classification-public-preview",
+    "bucket": "other"
+  },
+  {
+    "date": "October 13, 2025",
+    "year": 2025,
+    "month": "october",
+    "title": "Multimodal support is now available",
+    "slug": "multimodal-support-is-now-available",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/october#multimodal-support-is-now-available",
+    "bucket": "other"
+  },
+  {
+    "date": "October 9, 2025",
+    "year": 2025,
+    "month": "october",
+    "title": "Context based ingress control (Beta)",
+    "slug": "context-based-ingress-control-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/october#context-based-ingress-control-beta",
+    "bucket": "other"
+  },
+  {
+    "date": "October 9, 2025",
+    "year": 2025,
+    "month": "october",
+    "title": "The billable usage table now records the performance mode of serverless jobs and pipelines",
+    "slug": "the-billable-usage-table-now-records-the-performance-mode-of-serverless-jobs-and-pipelines",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/october#the-billable-usage-table-now-records-the-performance-mode-of-serverless-jobs-and-pipelines",
+    "bucket": "other"
+  },
+  {
+    "date": "October 6, 2025",
+    "year": 2025,
+    "month": "october",
+    "title": "Mosaic AI Model Serving now supports OpenAI GPT 5 models (preview)",
+    "slug": "-mosaic-ai-model-serving-now-supports-openai-gpt-5-models-preview",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/october#-mosaic-ai-model-serving-now-supports-openai-gpt-5-models-preview",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "October 6, 2025",
+    "year": 2025,
+    "month": "october",
+    "title": "Partition metadata is generally available",
+    "slug": "partition-metadata-is-generally-available",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/october#partition-metadata-is-generally-available",
+    "bucket": "delta-lake"
+  },
+  {
+    "date": "October 6, 2025",
+    "year": 2025,
+    "month": "october",
+    "title": "Certification status system tag is in Public Preview",
+    "slug": "certification-status-system-tag-is-in-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/october#certification-status-system-tag-is-in-public-preview",
+    "bucket": "other"
+  },
+  {
+    "date": "October 3, 2025",
+    "year": 2025,
+    "month": "october",
+    "title": "Prompt caching is now supported for Claude models",
+    "slug": "prompt-caching-is-now-supported-for-claude-models",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/october#prompt-caching-is-now-supported-for-claude-models",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "October 3, 2025",
+    "year": 2025,
+    "month": "october",
+    "title": "Anthropic Claude Sonnet 4.5 now available as a Databricks-hosted model",
+    "slug": "anthropic-claude-sonnet-45-now-available-as-a-databricks-hosted-model",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/october#anthropic-claude-sonnet-45-now-available-as-a-databricks-hosted-model",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "October 3, 2025",
+    "year": 2025,
+    "month": "october",
+    "title": "Notebook improvements",
+    "slug": "notebook-improvements",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/october#notebook-improvements",
+    "bucket": "workspace"
+  },
+  {
+    "date": "October 3, 2025",
+    "year": 2025,
+    "month": "october",
+    "title": "Anthropic Claude Sonnet 4 is available for batch inference in US regions",
+    "slug": "anthropic-claude-sonnet-4-is-available-for-batch-inference-in-us-regions",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/october#anthropic-claude-sonnet-4-is-available-for-batch-inference-in-us-regions",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "October 1, 2025",
+    "year": 2025,
+    "month": "october",
+    "title": "Git email identity configuration for Git folders",
+    "slug": "git-email-identity-configuration-for-git-folders",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/october#git-email-identity-configuration-for-git-folders",
+    "bucket": "workspace"
+  },
+  {
+    "date": "October 1, 2025",
+    "year": 2025,
+    "month": "october",
+    "title": "New permissions for the Databricks GitHub App",
+    "slug": "new-permissions-for-the-databricks-github-app",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/october#new-permissions-for-the-databricks-github-app",
+    "bucket": "other"
+  },
+  {
+    "date": "November 24, 2025",
+    "year": 2025,
+    "month": "november",
+    "title": "Anthropic Claude Opus 4.5 now available as a Databricks-hosted model",
+    "slug": "anthropic-claude-opus-45-now-available-as-a-databricks-hosted-model",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/november#anthropic-claude-opus-45-now-available-as-a-databricks-hosted-model",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "November 21, 2025",
+    "year": 2025,
+    "month": "november",
+    "title": "Configure full refresh behavior for managed database connectors",
+    "slug": "configure-full-refresh-behavior-for-managed-database-connectors",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/november#configure-full-refresh-behavior-for-managed-database-connectors",
+    "bucket": "other"
+  },
+  {
+    "date": "November 21, 2025",
+    "year": 2025,
+    "month": "november",
+    "title": "Automate classic workspace creation with AWS IAM temporary delegation",
+    "slug": "automate-classic-workspace-creation-with-aws-iam-temporary-delegation",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/november#automate-classic-workspace-creation-with-aws-iam-temporary-delegation",
+    "bucket": "other"
+  },
+  {
+    "date": "November 21, 2025",
+    "year": 2025,
+    "month": "november",
+    "title": "Real-time collaboration in notebook cells, files, and SQL editor",
+    "slug": "real-time-collaboration-in-notebook-cells-files-and-sql-editor",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/november#real-time-collaboration-in-notebook-cells-files-and-sql-editor",
+    "bucket": "databricks-sql"
+  },
+  {
+    "date": "November 21, 2025",
+    "year": 2025,
+    "month": "november",
+    "title": "Use Git CLI commands in Git folders (Beta)",
+    "slug": "use-git-cli-commands-in-git-folders-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/november#use-git-cli-commands-in-git-folders-beta",
+    "bucket": "workspace"
+  },
+  {
+    "date": "November 20, 2025",
+    "year": 2025,
+    "month": "november",
+    "title": "Configure compute size for Databricks Apps (Public Preview)",
+    "slug": "configure-compute-size-for-databricks-apps-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/november#configure-compute-size-for-databricks-apps-public-preview",
+    "bucket": "apps-ecosystem"
+  },
+  {
+    "date": "November 20, 2025",
+    "year": 2025,
+    "month": "november",
+    "title": "Automatic email notifications for expiring personal access tokens (Public Preview)",
+    "slug": "automatic-email-notifications-for-expiring-personal-access-tokens-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/november#automatic-email-notifications-for-expiring-personal-access-tokens-public-preview",
+    "bucket": "security"
+  },
+  {
+    "date": "November 19, 2025",
+    "year": 2025,
+    "month": "november",
+    "title": "Google Gemini 3 Pro Preview now available as a Databricks-hosted model",
+    "slug": "google-gemini-3-pro-preview-now-available-as-a-databricks-hosted-model",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/november#google-gemini-3-pro-preview-now-available-as-a-databricks-hosted-model",
+    "bucket": "other"
+  },
+  {
+    "date": "November 17, 2025",
+    "year": 2025,
+    "month": "november",
+    "title": "Jobs can now be triggered on source view update",
+    "slug": "jobs-can-now-be-triggered-on-source-view-update",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/november#jobs-can-now-be-triggered-on-source-view-update",
+    "bucket": "other"
+  },
+  {
+    "date": "November 17, 2025",
+    "year": 2025,
+    "month": "november",
+    "title": "Delta Sharing views automatically permitted in serverless network policies",
+    "slug": "delta-sharing-views-automatically-permitted-in-serverless-network-policies",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/november#delta-sharing-views-automatically-permitted-in-serverless-network-policies",
+    "bucket": "unity-catalog"
+  },
+  {
+    "date": "November 14, 2025",
+    "year": 2025,
+    "month": "november",
+    "title": "Improved full refresh flow for managed database connectors",
+    "slug": "improved-full-refresh-flow-for-managed-database-connectors",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/november#improved-full-refresh-flow-for-managed-database-connectors",
+    "bucket": "other"
+  },
+  {
+    "date": "November 14, 2025",
+    "year": 2025,
+    "month": "november",
+    "title": "OpenAI GPT-5.1 now available as a Databricks-hosted model",
+    "slug": "openai-gpt-51-now-available-as-a-databricks-hosted-model",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/november#openai-gpt-51-now-available-as-a-databricks-hosted-model",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "November 14, 2025",
+    "year": 2025,
+    "month": "november",
+    "title": "Connect Genie spaces to Microsoft Copilot Studio (Public Preview)",
+    "slug": "connect-genie-spaces-to-microsoft-copilot-studio-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/november#connect-genie-spaces-to-microsoft-copilot-studio-public-preview",
+    "bucket": "aibi"
+  },
+  {
+    "date": "November 13, 2025",
+    "year": 2025,
+    "month": "november",
+    "title": "SFTP connector (Public Preview)",
+    "slug": "sftp-connector-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/november#sftp-connector-public-preview",
+    "bucket": "other"
+  },
+  {
+    "date": "November 13, 2025",
+    "year": 2025,
+    "month": "november",
+    "title": "Convert foreign tables to Unity Catalog managed or external tables (Public Preview)",
+    "slug": "convert-foreign-tables-to-unity-catalog-managed-or-external-tables-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/november#convert-foreign-tables-to-unity-catalog-managed-or-external-tables-public-preview",
+    "bucket": "unity-catalog"
+  },
+  {
+    "date": "November 12, 2025",
+    "year": 2025,
+    "month": "november",
+    "title": "Lakeflow Declarative Pipelines has been renamed to Lakeflow Spark Declarative Pipelines",
+    "slug": "lakeflow-declarative-pipelines-has-been-renamed-to-lakeflow-spark-declarative-pipelines",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/november#lakeflow-declarative-pipelines-has-been-renamed-to-lakeflow-spark-declarative-pipelines",
+    "bucket": "lakeflow"
+  },
+  {
+    "date": "November 7, 2025",
+    "year": 2025,
+    "month": "november",
+    "title": "Migrate Community Edition workspaces to Free Edition (Public Preview)",
+    "slug": "migrate-community-edition-workspaces-to-free-edition-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/november#migrate-community-edition-workspaces-to-free-edition-public-preview",
+    "bucket": "other"
+  },
+  {
+    "date": "November 6, 2025",
+    "year": 2025,
+    "month": "november",
+    "title": "New MCP server tab",
+    "slug": "new-mcp-server-tab",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/november#new-mcp-server-tab",
+    "bucket": "other"
+  },
+  {
+    "date": "November 5, 2025",
+    "year": 2025,
+    "month": "november",
+    "title": "Updated tag search syntax in workspace search",
+    "slug": "updated-tag-search-syntax-in-workspace-search",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/november#updated-tag-search-syntax-in-workspace-search",
+    "bucket": "other"
+  },
+  {
+    "date": "November 5, 2025",
+    "year": 2025,
+    "month": "november",
+    "title": "Serverless notebook tasks can now use jobs environment",
+    "slug": "serverless-notebook-tasks-can-now-use-jobs-environment",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/november#serverless-notebook-tasks-can-now-use-jobs-environment",
+    "bucket": "compute"
+  },
+  {
+    "date": "November 4, 2025",
+    "year": 2025,
+    "month": "november",
+    "title": "Function calling and structured output now available using the Alibaba Cloud Qwen3-Next Instruct model (Beta)",
+    "slug": "function-calling-and-structured-output-now-available-using-the-alibaba-cloud-qwen3-next-instruct-model-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/november#function-calling-and-structured-output-now-available-using-the-alibaba-cloud-qwen3-next-instruct-model-beta",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "November 3, 2025",
+    "year": 2025,
+    "month": "november",
+    "title": "Attribute-based access control (ABAC) now in Public Preview",
+    "slug": "attribute-based-access-control-abac-now-in-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/november#attribute-based-access-control-abac-now-in-public-preview",
+    "bucket": "unity-catalog"
+  },
+  {
+    "date": "November 3, 2025",
+    "year": 2025,
+    "month": "november",
+    "title": "Audit logs for request-for-access events are now emitted",
+    "slug": "audit-logs-for-request-for-access-events-are-now-emitted",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/november#audit-logs-for-request-for-access-events-are-now-emitted",
+    "bucket": "unity-catalog"
+  },
+  {
+    "date": "November 3, 2025",
+    "year": 2025,
+    "month": "november",
+    "title": "Disable DBFS root and mounts workspace setting is GA",
+    "slug": "disable-dbfs-root-and-mounts-workspace-setting-is-ga",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/november#disable-dbfs-root-and-mounts-workspace-setting-is-ga",
+    "bucket": "workspace"
+  },
+  {
+    "date": "November 3, 2025",
+    "year": 2025,
+    "month": "november",
+    "title": "TISAX compliance controls",
+    "slug": "tisax-compliance-controls",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/november#tisax-compliance-controls",
+    "bucket": "other"
+  },
+  {
+    "date": "November 3, 2025",
+    "year": 2025,
+    "month": "november",
+    "title": "JAR tasks are now supported on serverless compute",
+    "slug": "jar-tasks-are-now-supported-on-serverless-compute",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/november#jar-tasks-are-now-supported-on-serverless-compute",
+    "bucket": "compute"
+  },
+  {
+    "date": "December 29, 2025",
+    "year": 2025,
+    "month": "december",
+    "title": "Databricks Assistant on the documentation site",
+    "slug": "databricks-assistant-on-the-documentation-site",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/december#databricks-assistant-on-the-documentation-site",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "December 23, 2025",
+    "year": 2025,
+    "month": "december",
+    "title": "Databricks Assistant Agent mode is now in Public Preview",
+    "slug": "databricks-assistant-agent-mode-is-now-in-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/december#databricks-assistant-agent-mode-is-now-in-public-preview",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "December 22, 2025",
+    "year": 2025,
+    "month": "december",
+    "title": "Single-use refresh tokens for OAuth applications",
+    "slug": "single-use-refresh-tokens-for-oauth-applications",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/december#single-use-refresh-tokens-for-oauth-applications",
+    "bucket": "security"
+  },
+  {
+    "date": "December 19, 2025",
+    "year": 2025,
+    "month": "december",
+    "title": "Anthropic Claude Haiku 4.5 now available as a Databricks-hosted model",
+    "slug": "anthropic-claude-haiku-45-now-available-as-a-databricks-hosted-model",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/december#anthropic-claude-haiku-45-now-available-as-a-databricks-hosted-model",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "December 18, 2025",
+    "year": 2025,
+    "month": "december",
+    "title": "Meta Ads connector (Beta)",
+    "slug": "meta-ads-connector-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/december#meta-ads-connector-beta",
+    "bucket": "other"
+  },
+  {
+    "date": "December 18, 2025",
+    "year": 2025,
+    "month": "december",
+    "title": "Lakebase Autoscaling metrics dashboard",
+    "slug": "lakebase-autoscaling-metrics-dashboard",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/december#lakebase-autoscaling-metrics-dashboard",
+    "bucket": "aibi"
+  },
+  {
+    "date": "December 18, 2025",
+    "year": 2025,
+    "month": "december",
+    "title": "View latest scheduled notebook job results",
+    "slug": "view-latest-scheduled-notebook-job-results",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/december#view-latest-scheduled-notebook-job-results",
+    "bucket": "workspace"
+  },
+  {
+    "date": "December 18, 2025",
+    "year": 2025,
+    "month": "december",
+    "title": "Connect to Lakebase Autoscaling from the SQL editor with read-write access",
+    "slug": "connect-to-lakebase-autoscaling-from-the-sql-editor-with-read-write-access",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/december#connect-to-lakebase-autoscaling-from-the-sql-editor-with-read-write-access",
+    "bucket": "databricks-sql"
+  },
+  {
+    "date": "December 17, 2025",
+    "year": 2025,
+    "month": "december",
+    "title": "Context based ingress control is now in Public Preview",
+    "slug": "context-based-ingress-control-is-now-in-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/december#context-based-ingress-control-is-now-in-public-preview",
+    "bucket": "other"
+  },
+  {
+    "date": "December 17, 2025",
+    "year": 2025,
+    "month": "december",
+    "title": "Lakebase Autoscaling ACL support",
+    "slug": "lakebase-autoscaling-acl-support",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/december#lakebase-autoscaling-acl-support",
+    "bucket": "lakebase"
+  },
+  {
+    "date": "December 17, 2025",
+    "year": 2025,
+    "month": "december",
+    "title": "Login required to download ODBC driver",
+    "slug": "login-required-to-download-odbc-driver",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/december#login-required-to-download-odbc-driver",
+    "bucket": "other"
+  },
+  {
+    "date": "December 17, 2025",
+    "year": 2025,
+    "month": "december",
+    "title": "Flexible node types are now generally available",
+    "slug": "flexible-node-types-are-now-generally-available",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/december#flexible-node-types-are-now-generally-available",
+    "bucket": "other"
+  },
+  {
+    "date": "December 15, 2025",
+    "year": 2025,
+    "month": "december",
+    "title": "Run read-only queries on Lakebase (Provisioned) readable secondaries from SQL editor",
+    "slug": "run-read-only-queries-on-lakebase-provisioned-readable-secondaries-from-sql-editor",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/december#run-read-only-queries-on-lakebase-provisioned-readable-secondaries-from-sql-editor",
+    "bucket": "databricks-sql"
+  },
+  {
+    "date": "December 12, 2025",
+    "year": 2025,
+    "month": "december",
+    "title": "Lakebase (Autoscaling) now in Public Preview",
+    "slug": "lakebase-autoscaling-now-in-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/december#lakebase-autoscaling-now-in-public-preview",
+    "bucket": "lakebase"
+  },
+  {
+    "date": "December 11, 2025",
+    "year": 2025,
+    "month": "december",
+    "title": "Disable legacy features settings are now GA",
+    "slug": "disable-legacy-features-settings-are-now-ga",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/december#disable-legacy-features-settings-are-now-ga",
+    "bucket": "other"
+  },
+  {
+    "date": "December 11, 2025",
+    "year": 2025,
+    "month": "december",
+    "title": "OpenAI GPT-5.2 now available as a Databricks-hosted model",
+    "slug": "openai-gpt-52-now-available-as-a-databricks-hosted-model",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/december#openai-gpt-52-now-available-as-a-databricks-hosted-model",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "December 16, 2025",
+    "year": 2025,
+    "month": "december",
+    "title": "Confluence connector (Beta)",
+    "slug": "confluence-connector-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/december#confluence-connector-beta",
+    "bucket": "other"
+  },
+  {
+    "date": "December 10, 2025",
+    "year": 2025,
+    "month": "december",
+    "title": "Customizable SharePoint connector (Beta)",
+    "slug": "customizable-sharepoint-connector-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/december#customizable-sharepoint-connector-beta",
+    "bucket": "workspace"
+  },
+  {
+    "date": "December 10, 2025",
+    "year": 2025,
+    "month": "december",
+    "title": "NetSuite connector (Public Preview)",
+    "slug": "netsuite-connector-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/december#netsuite-connector-public-preview",
+    "bucket": "other"
+  },
+  {
+    "date": "December 10, 2025",
+    "year": 2025,
+    "month": "december",
+    "title": "Jira connector (Beta)",
+    "slug": "jira-connector-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/december#jira-connector-beta",
+    "bucket": "other"
+  },
+  {
+    "date": "December 10, 2025",
+    "year": 2025,
+    "month": "december",
+    "title": "Microsoft Dynamics 365 connector (Public Preview)",
+    "slug": "microsoft-dynamics-365-connector-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/december#microsoft-dynamics-365-connector-public-preview",
+    "bucket": "other"
+  },
+  {
+    "date": "December 9, 2025",
+    "year": 2025,
+    "month": "december",
+    "title": "New columns in Lakeflow system tables (Public Preview)",
+    "slug": "new-columns-in-lakeflow-system-tables-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/december#new-columns-in-lakeflow-system-tables-public-preview",
+    "bucket": "lakeflow"
+  },
+  {
+    "date": "December 8, 2025",
+    "year": 2025,
+    "month": "december",
+    "title": "Expanded regional availability for C5 and TISAX compliance",
+    "slug": "expanded-regional-availability-for-c5-and-tisax-compliance",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/december#expanded-regional-availability-for-c5-and-tisax-compliance",
+    "bucket": "other"
+  },
+  {
+    "date": "December 8, 2025",
+    "year": 2025,
+    "month": "december",
+    "title": "Vector Search reranker is now generally available",
+    "slug": "vector-search-reranker-is-now-generally-available",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/december#vector-search-reranker-is-now-generally-available",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "December 2, 2025",
+    "year": 2025,
+    "month": "december",
+    "title": "Built-in Excel file format support (Beta)",
+    "slug": "built-in-excel-file-format-support-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/december#built-in-excel-file-format-support-beta",
+    "bucket": "other"
+  },
+  {
+    "date": "January 30, 2026",
+    "year": 2026,
+    "month": "january",
+    "title": "Trigger on update for pipelines (GA)",
+    "slug": "trigger-on-update-for-pipelines-ga",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/january#trigger-on-update-for-pipelines-ga",
+    "bucket": "other"
+  },
+  {
+    "date": "January 30, 2026",
+    "year": 2026,
+    "month": "january",
+    "title": "Lakeflow jobs system tables are now generally available (GA)",
+    "slug": "lakeflow-jobs-system-tables-are-now-generally-available-ga",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/january#lakeflow-jobs-system-tables-are-now-generally-available-ga",
+    "bucket": "lakeflow"
+  },
+  {
+    "date": "January 29, 2026",
+    "year": 2026,
+    "month": "january",
+    "title": "OpenAI GPT-5.2 Codex now available as a Databricks-hosted model",
+    "slug": "openai-gpt-52-codex-now-available-as-a-databricks-hosted-model",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/january#openai-gpt-52-codex-now-available-as-a-databricks-hosted-model",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "January 30, 2026",
+    "year": 2026,
+    "month": "january",
+    "title": "View and restore your recent workspace tab sessions",
+    "slug": "view-and-restore-your-recent-workspace-tab-sessions",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/january#view-and-restore-your-recent-workspace-tab-sessions",
+    "bucket": "other"
+  },
+  {
+    "date": "January 30, 2026",
+    "year": 2026,
+    "month": "january",
+    "title": "Paste images into notebooks",
+    "slug": "paste-images-into-notebooks",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/january#paste-images-into-notebooks",
+    "bucket": "workspace"
+  },
+  {
+    "date": "January 29, 2026",
+    "year": 2026,
+    "month": "january",
+    "title": "Serverless workspaces are now generally available",
+    "slug": "serverless-workspaces-are-now-generally-available",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/january#serverless-workspaces-are-now-generally-available",
+    "bucket": "other"
+  },
+  {
+    "date": "January 27, 2026",
+    "year": 2026,
+    "month": "january",
+    "title": "Managed MCP servers is now Public Preview",
+    "slug": "managed-mcp-servers-is-now-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/january#managed-mcp-servers-is-now-public-preview",
+    "bucket": "other"
+  },
+  {
+    "date": "January 23, 2026",
+    "year": 2026,
+    "month": "january",
+    "title": "Google Drive connector (Beta)",
+    "slug": "google-drive-connector-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/january#google-drive-connector-beta",
+    "bucket": "other"
+  },
+  {
+    "date": "January 22, 2026",
+    "year": 2026,
+    "month": "january",
+    "title": "Front-end PrivateLink for performance-intensive services (Beta)",
+    "slug": "front-end-privatelink-for-performance-intensive-services-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/january#front-end-privatelink-for-performance-intensive-services-beta",
+    "bucket": "security"
+  },
+  {
+    "date": "January 22, 2026",
+    "year": 2026,
+    "month": "january",
+    "title": "Lakebase is now generally available",
+    "slug": "lakebase-is-now-generally-available",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/january#lakebase-is-now-generally-available",
+    "bucket": "lakebase"
+  },
+  {
+    "date": "January 20, 2026",
+    "year": 2026,
+    "month": "january",
+    "title": "You can now use custom base environments for Python, Python Wheels, and notebook tasks in serverless jobs",
+    "slug": "you-can-now-use-custom-base-environments-for-python-python-wheels-and-notebook-tasks-in-serverless-jobs",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/january#you-can-now-use-custom-base-environments-for-python-python-wheels-and-notebook-tasks-in-serverless-jobs",
+    "bucket": "workspace"
+  },
+  {
+    "date": "January 15, 2026",
+    "year": 2026,
+    "month": "january",
+    "title": "Unified Lakebase interface",
+    "slug": "unified-lakebase-interface",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/january#unified-lakebase-interface",
+    "bucket": "lakebase"
+  },
+  {
+    "date": "January 13, 2026",
+    "year": 2026,
+    "month": "january",
+    "title": "Ingest Salesforce formula fields incrementally (Beta)",
+    "slug": "ingest-salesforce-formula-fields-incrementally-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/january#ingest-salesforce-formula-fields-incrementally-beta",
+    "bucket": "other"
+  },
+  {
+    "date": "January 13, 2026",
+    "year": 2026,
+    "month": "january",
+    "title": "Row filtering for managed ingestion connectors (Beta)",
+    "slug": "row-filtering-for-managed-ingestion-connectors-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/january#row-filtering-for-managed-ingestion-connectors-beta",
+    "bucket": "lakeflow"
+  },
+  {
+    "date": "January 12, 2026",
+    "year": 2026,
+    "month": "january",
+    "title": "OpenAI GPT-5.1 Codex Max and Codex Mini now available as Databricks-hosted models",
+    "slug": "openai-gpt-51-codex-max-and-codex-mini-now-available-as-databricks-hosted-models",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/january#openai-gpt-51-codex-max-and-codex-mini-now-available-as-databricks-hosted-models",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "January 6, 2026",
+    "year": 2026,
+    "month": "january",
+    "title": "Create skills for Databricks Assistant",
+    "slug": "create-skills-for-databricks-assistant",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/january#create-skills-for-databricks-assistant",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "January 6, 2026",
+    "year": 2026,
+    "month": "january",
+    "title": "Automatic email notifications for expiring personal access tokens (GA)",
+    "slug": "automatic-email-notifications-for-expiring-personal-access-tokens-ga",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/january#automatic-email-notifications-for-expiring-personal-access-tokens-ga",
+    "bucket": "security"
+  },
+  {
+    "date": "February 26, 2026",
+    "year": 2026,
+    "month": "february",
+    "title": "ISMAP compliance support",
+    "slug": "ismap-compliance-support",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/february#ismap-compliance-support",
+    "bucket": "other"
+  },
+  {
+    "date": "February 26, 2026",
+    "year": 2026,
+    "month": "february",
+    "title": "HITRUST compliance controls (Public Preview)",
+    "slug": "hitrust-compliance-controls-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/february#hitrust-compliance-controls-public-preview",
+    "bucket": "other"
+  },
+  {
+    "date": "February 26, 2026",
+    "year": 2026,
+    "month": "february",
+    "title": "Python unit testing in the workspace",
+    "slug": "python-unit-testing-in-the-workspace",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/february#python-unit-testing-in-the-workspace",
+    "bucket": "other"
+  },
+  {
+    "date": "February 25, 2026",
+    "year": 2026,
+    "month": "february",
+    "title": "Serverless outbound IPs available through public JSON endpoint (Public Preview)",
+    "slug": "serverless-outbound-ips-available-through-public-json-endpoint-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/february#serverless-outbound-ips-available-through-public-json-endpoint-public-preview",
+    "bucket": "other"
+  },
+  {
+    "date": "February 25, 2026",
+    "year": 2026,
+    "month": "february",
+    "title": "Databricks ODBC Driver renamed from Simba Spark ODBC Driver",
+    "slug": "databricks-odbc-driver-renamed-from-simba-spark-odbc-driver",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/february#databricks-odbc-driver-renamed-from-simba-spark-odbc-driver",
+    "bucket": "other"
+  },
+  {
+    "date": "February 25, 2026",
+    "year": 2026,
+    "month": "february",
+    "title": "OpenAI GPT-5.3 Codex now available as a Databricks-hosted model",
+    "slug": "openai-gpt-53-codex-now-available-as-a-databricks-hosted-model",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/february#openai-gpt-53-codex-now-available-as-a-databricks-hosted-model",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "February 23, 2026",
+    "year": 2026,
+    "month": "february",
+    "title": "COMMENT ON streaming tables is now GA",
+    "slug": "comment-on-streaming-tables-is-now-ga",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/february#comment-on-streaming-tables-is-now-ga",
+    "bucket": "other"
+  },
+  {
+    "date": "February 23, 2026",
+    "year": 2026,
+    "month": "february",
+    "title": "Personal access tokens preserved when CAN USE permission is revoked",
+    "slug": "personal-access-tokens-preserved-when-can-use-permission-is-revoked",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/february#personal-access-tokens-preserved-when-can-use-permission-is-revoked",
+    "bucket": "security"
+  },
+  {
+    "date": "February 20, 2026",
+    "year": 2026,
+    "month": "february",
+    "title": "JAR tasks on serverless compute is now in Public Preview",
+    "slug": "jar-tasks-on-serverless-compute-is-now-in-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/february#jar-tasks-on-serverless-compute-is-now-in-public-preview",
+    "bucket": "compute"
+  },
+  {
+    "date": "February 20, 2026",
+    "year": 2026,
+    "month": "february",
+    "title": "ADBC driver is now the default driver for new Power BI connections",
+    "slug": "adbc-driver-is-now-the-default-driver-for-new-power-bi-connections",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/february#adbc-driver-is-now-the-default-driver-for-new-power-bi-connections",
+    "bucket": "other"
+  },
+  {
+    "date": "February 19, 2026",
+    "year": 2026,
+    "month": "february",
+    "title": "Google Gemini 3.1 Pro Preview now available as a Databricks-hosted model",
+    "slug": "google-gemini-31-pro-preview-now-available-as-a-databricks-hosted-model",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/february#google-gemini-31-pro-preview-now-available-as-a-databricks-hosted-model",
+    "bucket": "other"
+  },
+  {
+    "date": "February 18, 2026",
+    "year": 2026,
+    "month": "february",
+    "title": "TikTok Ads connector (Beta)",
+    "slug": "tiktok-ads-connector-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/february#tiktok-ads-connector-beta",
+    "bucket": "other"
+  },
+  {
+    "date": "February 18, 2026",
+    "year": 2026,
+    "month": "february",
+    "title": "Discover page and domains (Beta)",
+    "slug": "discover-page-and-domains-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/february#discover-page-and-domains-beta",
+    "bucket": "other"
+  },
+  {
+    "date": "February 18, 2026",
+    "year": 2026,
+    "month": "february",
+    "title": "Scoped personal access tokens (Beta)",
+    "slug": "scoped-personal-access-tokens-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/february#scoped-personal-access-tokens-beta",
+    "bucket": "security"
+  },
+  {
+    "date": "February 17, 2026",
+    "year": 2026,
+    "month": "february",
+    "title": "Qwen3-Embedding-0.6B now available in Public Preview as a Databricks-hosted model",
+    "slug": "qwen3-embedding-06b-now-available-in-public-preview-as-a-databricks-hosted-model",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/february#qwen3-embedding-06b-now-available-in-public-preview-as-a-databricks-hosted-model",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "February 17, 2026",
+    "year": 2026,
+    "month": "february",
+    "title": "Anthropic Claude Sonnet 4.6 now available as a Databricks-hosted model",
+    "slug": "anthropic-claude-sonnet-46-now-available-as-a-databricks-hosted-model",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/february#anthropic-claude-sonnet-46-now-available-as-a-databricks-hosted-model",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "February 12, 2026",
+    "year": 2026,
+    "month": "february",
+    "title": "AI Gateway (Beta)",
+    "slug": "ai-gateway-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/february#ai-gateway-beta",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "February 12, 2026",
+    "year": 2026,
+    "month": "february",
+    "title": "File events enabled by default on new external locations",
+    "slug": "file-events-enabled-by-default-on-new-external-locations",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/february#file-events-enabled-by-default-on-new-external-locations",
+    "bucket": "unity-catalog"
+  },
+  {
+    "date": "February 12, 2026",
+    "year": 2026,
+    "month": "february",
+    "title": "HubSpot connector (Beta)",
+    "slug": "hubspot-connector-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/february#hubspot-connector-beta",
+    "bucket": "other"
+  },
+  {
+    "date": "February 10, 2026",
+    "year": 2026,
+    "month": "february",
+    "title": "New documentation for authoring and deploying agents on Databricks Apps",
+    "slug": "new-documentation-for-authoring-and-deploying-agents-on-databricks-apps",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/february#new-documentation-for-authoring-and-deploying-agents-on-databricks-apps",
+    "bucket": "apps-ecosystem"
+  },
+  {
+    "date": "February 6, 2026",
+    "year": 2026,
+    "month": "february",
+    "title": "Query tags for SQL warehouses (Public Preview)",
+    "slug": "query-tags-for-sql-warehouses-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/february#query-tags-for-sql-warehouses-public-preview",
+    "bucket": "databricks-sql"
+  },
+  {
+    "date": "February 5, 2026",
+    "year": 2026,
+    "month": "february",
+    "title": "Google Ads connector (Beta)",
+    "slug": "google-ads-connector-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/february#google-ads-connector-beta",
+    "bucket": "other"
+  },
+  {
+    "date": "February 5, 2026",
+    "year": 2026,
+    "month": "february",
+    "title": "Decrypt query history system table fields (Public Preview)",
+    "slug": "decrypt-query-history-system-table-fields-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/february#decrypt-query-history-system-table-fields-public-preview",
+    "bucket": "unity-catalog"
+  },
+  {
+    "date": "February 5, 2026",
+    "year": 2026,
+    "month": "february",
+    "title": "Applying filters, masks, tags, and comments to pipeline-created datasets is now GA",
+    "slug": "applying-filters-masks-tags-and-comments-to-pipeline-created-datasets-is-now-ga",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/february#applying-filters-masks-tags-and-comments-to-pipeline-created-datasets-is-now-ga",
+    "bucket": "other"
+  },
+  {
+    "date": "February 5, 2026",
+    "year": 2026,
+    "month": "february",
+    "title": "Anthropic Claude Opus 4.6 now available as a Databricks-hosted model",
+    "slug": "anthropic-claude-opus-46-now-available-as-a-databricks-hosted-model",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/february#anthropic-claude-opus-46-now-available-as-a-databricks-hosted-model",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "February 5, 2026",
+    "year": 2026,
+    "month": "february",
+    "title": "Default SQL warehouse settings (General Availability)",
+    "slug": "default-sql-warehouse-settings-general-availability",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/february#default-sql-warehouse-settings-general-availability",
+    "bucket": "databricks-sql"
+  },
+  {
+    "date": "February 5, 2026",
+    "year": 2026,
+    "month": "february",
+    "title": "View warehouse activity details (Beta)",
+    "slug": "view-warehouse-activity-details-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/february#view-warehouse-activity-details-beta",
+    "bucket": "other"
+  },
+  {
+    "date": "February 4, 2026",
+    "year": 2026,
+    "month": "february",
+    "title": "Connect Databricks Assistant to MCP servers",
+    "slug": "connect-databricks-assistant-to-mcp-servers",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/february#connect-databricks-assistant-to-mcp-servers",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "February 3, 2026",
+    "year": 2026,
+    "month": "february",
+    "title": "Select tables and create pivot tables in Google Sheets",
+    "slug": "select-tables-and-create-pivot-tables-in-google-sheets",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/february#select-tables-and-create-pivot-tables-in-google-sheets",
+    "bucket": "workspace"
+  },
+  {
+    "date": "February 2, 2026",
+    "year": 2026,
+    "month": "february",
+    "title": "Zendesk Support connector (Beta)",
+    "slug": "zendesk-support-connector-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/february#zendesk-support-connector-beta",
+    "bucket": "other"
+  },
+  {
+    "date": "February 2, 2026",
+    "year": 2026,
+    "month": "february",
+    "title": "Data Quality Monitoring Anomaly Detection public preview",
+    "slug": "data-quality-monitoring-anomaly-detection-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/february#data-quality-monitoring-anomaly-detection-public-preview",
+    "bucket": "other"
+  },
+  {
+    "date": "March 31, 2026",
+    "year": 2026,
+    "month": "march",
+    "title": "Databricks Documentation site table of contents tabs",
+    "slug": "databricks-documentation-site-table-of-contents-tabs",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/march#databricks-documentation-site-table-of-contents-tabs",
+    "bucket": "other"
+  },
+  {
+    "date": "March 30, 2026",
+    "year": 2026,
+    "month": "march",
+    "title": "Databricks Connector for Google Sheets updates",
+    "slug": "databricks-connector-for-google-sheets-updates",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/march#databricks-connector-for-google-sheets-updates",
+    "bucket": "compute"
+  },
+  {
+    "date": "March 25, 2026",
+    "year": 2026,
+    "month": "march",
+    "title": "Type widening is now generally available",
+    "slug": "type-widening-is-now-generally-available",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/march#type-widening-is-now-generally-available",
+    "bucket": "delta-lake"
+  },
+  {
+    "date": "March 25, 2026",
+    "year": 2026,
+    "month": "march",
+    "title": "Auto Loader supports automatic type widening (Public Preview)",
+    "slug": "auto-loader-supports-automatic-type-widening-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/march#auto-loader-supports-automatic-type-widening-public-preview",
+    "bucket": "lakeflow"
+  },
+  {
+    "date": "March 25, 2026",
+    "year": 2026,
+    "month": "march",
+    "title": "New fields in lineage system table entity metadata",
+    "slug": "new-fields-in-lineage-system-table-entity-metadata",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/march#new-fields-in-lineage-system-table-entity-metadata",
+    "bucket": "unity-catalog"
+  },
+  {
+    "date": "March 24, 2026",
+    "year": 2026,
+    "month": "march",
+    "title": "Dynamic parameters in the new SQL editor",
+    "slug": "dynamic-parameters-in-the-new-sql-editor",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/march#dynamic-parameters-in-the-new-sql-editor",
+    "bucket": "databricks-sql"
+  },
+  {
+    "date": "March 19, 2026",
+    "year": 2026,
+    "month": "march",
+    "title": "Create alerts for anomaly detection in the Data Quality Monitoring UI (Beta)",
+    "slug": "create-alerts-for-anomaly-detection-in-the-data-quality-monitoring-ui-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/march#create-alerts-for-anomaly-detection-in-the-data-quality-monitoring-ui-beta",
+    "bucket": "other"
+  },
+  {
+    "date": "March 19, 2026",
+    "year": 2026,
+    "month": "march",
+    "title": "SQL alert task for jobs (Beta)",
+    "slug": "sql-alert-task-for-jobs-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/march#sql-alert-task-for-jobs-beta",
+    "bucket": "databricks-sql"
+  },
+  {
+    "date": "March 18, 2026",
+    "year": 2026,
+    "month": "march",
+    "title": "Databricks JDBC driver 2.8.0 is available",
+    "slug": "databricks-jdbc-driver-280-is-available",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/march#databricks-jdbc-driver-280-is-available",
+    "bucket": "other"
+  },
+  {
+    "date": "March 17, 2026",
+    "year": 2026,
+    "month": "march",
+    "title": "Search in metric views fix",
+    "slug": "search-in-metric-views-fix",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/march#search-in-metric-views-fix",
+    "bucket": "other"
+  },
+  {
+    "date": "March 17, 2026",
+    "year": 2026,
+    "month": "march",
+    "title": "OpenAI GPT-5.4 mini and GPT-5.4 nano now available as Databricks-hosted models",
+    "slug": "openai-gpt-54-mini-and-gpt-54-nano-now-available-as-databricks-hosted-models",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/march#openai-gpt-54-mini-and-gpt-54-nano-now-available-as-databricks-hosted-models",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "March 13, 2026",
+    "year": 2026,
+    "month": "march",
+    "title": "Health indicators for tables in Catalog Explorer (Public Preview)",
+    "slug": "health-indicators-for-tables-in-catalog-explorer-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/march#health-indicators-for-tables-in-catalog-explorer-public-preview",
+    "bucket": "other"
+  },
+  {
+    "date": "March 13, 2026",
+    "year": 2026,
+    "month": "march",
+    "title": "ABAC policy functions now use snake_case naming",
+    "slug": "abac-policy-functions-now-use-snake_case-naming",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/march#abac-policy-functions-now-use-snake_case-naming",
+    "bucket": "unity-catalog"
+  },
+  {
+    "date": "March 13, 2026",
+    "year": 2026,
+    "month": "march",
+    "title": "Some partner-powered AI features are now available in-country for Brazil, Canada, Japan, Korea, Singapore, and the UK",
+    "slug": "some-partner-powered-ai-features-are-now-available-in-country-for-brazil-canada-japan-korea-singapore-and-the-uk",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/march#some-partner-powered-ai-features-are-now-available-in-country-for-brazil-canada-japan-korea-singapore-and-the-uk",
+    "bucket": "other"
+  },
+  {
+    "date": "March 13, 2026",
+    "year": 2026,
+    "month": "march",
+    "title": "Empty vector search endpoints no longer incur charges",
+    "slug": "empty-vector-search-endpoints-no-longer-incur-charges",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/march#empty-vector-search-endpoints-no-longer-incur-charges",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "March 13, 2026",
+    "year": 2026,
+    "month": "march",
+    "title": "5X-Large SQL warehouse size (Beta)",
+    "slug": "5x-large-sql-warehouse-size-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/march#5x-large-sql-warehouse-size-beta",
+    "bucket": "databricks-sql"
+  },
+  {
+    "date": "March 12, 2026",
+    "year": 2026,
+    "month": "march",
+    "title": "Lakebase Autoscaling updates: OAuth role management, budget policies and tags, and Lakehouse sync",
+    "slug": "lakebase-autoscaling-updates-oauth-role-management-budget-policies-and-tags-and-lakehouse-sync",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/march#lakebase-autoscaling-updates-oauth-role-management-budget-policies-and-tags-and-lakehouse-sync",
+    "bucket": "lakebase"
+  },
+  {
+    "date": "March 12, 2026",
+    "year": 2026,
+    "month": "march",
+    "title": "Data quality monitoring documentation moved to Data governance (Unity Catalog)",
+    "slug": "data-quality-monitoring-documentation-moved-to-data-governance-unity-catalog",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/march#data-quality-monitoring-documentation-moved-to-data-governance-unity-catalog",
+    "bucket": "unity-catalog"
+  },
+  {
+    "date": "March 12, 2026",
+    "year": 2026,
+    "month": "march",
+    "title": "New Lakebase instances are created as Autoscaling projects by default",
+    "slug": "new-lakebase-instances-are-created-as-autoscaling-projects-by-default",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/march#new-lakebase-instances-are-created-as-autoscaling-projects-by-default",
+    "bucket": "lakebase"
+  },
+  {
+    "date": "March 9, 2026",
+    "year": 2026,
+    "month": "march",
+    "title": "Workday HCM connector (Beta)",
+    "slug": "workday-hcm-connector-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/march#workday-hcm-connector-beta",
+    "bucket": "other"
+  },
+  {
+    "date": "March 9, 2026",
+    "year": 2026,
+    "month": "march",
+    "title": "Declarative Feature Engineering APIs (Beta)",
+    "slug": "declarative-feature-engineering-apis-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/march#declarative-feature-engineering-apis-beta",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "March 9, 2026",
+    "year": 2026,
+    "month": "march",
+    "title": "BI compatibility mode for metric views in Power BI (Beta)",
+    "slug": "bi-compatibility-mode-for-metric-views-in-power-bi-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/march#bi-compatibility-mode-for-metric-views-in-power-bi-beta",
+    "bucket": "other"
+  },
+  {
+    "date": "March 9, 2026",
+    "year": 2026,
+    "month": "march",
+    "title": "Multi-table transactions are now in Public Preview",
+    "slug": "multi-table-transactions-are-now-in-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/march#multi-table-transactions-are-now-in-public-preview",
+    "bucket": "other"
+  },
+  {
+    "date": "March 6, 2026",
+    "year": 2026,
+    "month": "march",
+    "title": "Google Gemini 3.1 Flash Lite now available as a Databricks-hosted model",
+    "slug": "google-gemini-31-flash-lite-now-available-as-a-databricks-hosted-model",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/march#google-gemini-31-flash-lite-now-available-as-a-databricks-hosted-model",
+    "bucket": "other"
+  },
+  {
+    "date": "March 6, 2026",
+    "year": 2026,
+    "month": "march",
+    "title": "Endpoint telemetry for custom model serving endpoints (Beta)",
+    "slug": "endpoint-telemetry-for-custom-model-serving-endpoints-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/march#endpoint-telemetry-for-custom-model-serving-endpoints-beta",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "March 5, 2026",
+    "year": 2026,
+    "month": "march",
+    "title": "OpenAI GPT-5.4 now available as a Databricks-hosted model",
+    "slug": "openai-gpt-54-now-available-as-a-databricks-hosted-model",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/march#openai-gpt-54-now-available-as-a-databricks-hosted-model",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "March 5, 2026",
+    "year": 2026,
+    "month": "march",
+    "title": "Tree view of the workspace browser side panel (Public Preview)",
+    "slug": "tree-view-of-the-workspace-browser-side-panel-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/march#tree-view-of-the-workspace-browser-side-panel-public-preview",
+    "bucket": "other"
+  },
+  {
+    "date": "March 4, 2026",
+    "year": 2026,
+    "month": "march",
+    "title": "Lakebase is now generally available with compliance security profile",
+    "slug": "lakebase-is-now-generally-available-with-compliance-security-profile",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/march#lakebase-is-now-generally-available-with-compliance-security-profile",
+    "bucket": "lakebase"
+  },
+  {
+    "date": "March 2, 2026",
+    "year": 2026,
+    "month": "march",
+    "title": "Managed OAuth flows for external MCP servers",
+    "slug": "managed-oauth-flows-for-external-mcp-servers",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/march#managed-oauth-flows-for-external-mcp-servers",
+    "bucket": "security"
+  },
+  {
+    "date": "March 2, 2026",
+    "year": 2026,
+    "month": "march",
+    "title": "Notebook tagging (Public Preview)",
+    "slug": "notebook-tagging-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/march#notebook-tagging-public-preview",
+    "bucket": "workspace"
+  },
+  {
+    "date": "March 2, 2026",
+    "year": 2026,
+    "month": "march",
+    "title": "Lakebase Autoscaling now includes high availability",
+    "slug": "lakebase-autoscaling-now-includes-high-availability",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/march#lakebase-autoscaling-now-includes-high-availability",
+    "bucket": "lakebase"
+  },
+  {
+    "date": "March 2, 2026",
+    "year": 2026,
+    "month": "march",
+    "title": "Lakebase Autoscaling now available in three additional regions",
+    "slug": "lakebase-autoscaling-now-available-in-three-additional-regions",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/march#lakebase-autoscaling-now-available-in-three-additional-regions",
+    "bucket": "lakebase"
+  },
+  {
+    "date": "March 2, 2026",
+    "year": 2026,
+    "month": "march",
+    "title": "Schedule data refreshes in Google Sheets (Public Preview)",
+    "slug": "schedule-data-refreshes-in-google-sheets-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/march#schedule-data-refreshes-in-google-sheets-public-preview",
+    "bucket": "workspace"
+  },
+  {
+    "date": "April 30, 2026",
+    "year": 2026,
+    "month": "april",
+    "title": "Disabling tasks in Lakeflow Jobs is now GA",
+    "slug": "disabling-tasks-in-lakeflow-jobs-is-now-ga",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/april#disabling-tasks-in-lakeflow-jobs-is-now-ga",
+    "bucket": "lakeflow"
+  },
+  {
+    "date": "April 28, 2026",
+    "year": 2026,
+    "month": "april",
+    "title": "Attribute-based access control (ABAC) is now generally available",
+    "slug": "attribute-based-access-control-abac-is-now-generally-available",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/april#attribute-based-access-control-abac-is-now-generally-available",
+    "bucket": "unity-catalog"
+  },
+  {
+    "date": "April 28, 2026",
+    "year": 2026,
+    "month": "april",
+    "title": "5X-Large SQL warehouse size (Public Preview)",
+    "slug": "5x-large-sql-warehouse-size-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/april#5x-large-sql-warehouse-size-public-preview",
+    "bucket": "databricks-sql"
+  },
+  {
+    "date": "April 28, 2026",
+    "year": 2026,
+    "month": "april",
+    "title": "Tag Unity Catalog functions",
+    "slug": "tag-unity-catalog-functions",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/april#tag-unity-catalog-functions",
+    "bucket": "unity-catalog"
+  },
+  {
+    "date": "April 28, 2026",
+    "year": 2026,
+    "month": "april",
+    "title": "Zendesk Support connector (GA)",
+    "slug": "zendesk-support-connector-ga",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/april#zendesk-support-connector-ga",
+    "bucket": "other"
+  },
+  {
+    "date": "April 27, 2026",
+    "year": 2026,
+    "month": "april",
+    "title": "Recently Resolved Incidents section in Data Quality Monitoring (Beta)",
+    "slug": "recently-resolved-incidents-section-in-data-quality-monitoring-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/april#recently-resolved-incidents-section-in-data-quality-monitoring-beta",
+    "bucket": "other"
+  },
+  {
+    "date": "April 25, 2026",
+    "year": 2026,
+    "month": "april",
+    "title": "Confluence connector (GA)",
+    "slug": "confluence-connector-ga",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/april#confluence-connector-ga",
+    "bucket": "other"
+  },
+  {
+    "date": "April 24, 2026",
+    "year": 2026,
+    "month": "april",
+    "title": "OpenAI GPT-5.5 and GPT-5.5 Pro now available as Databricks-hosted models",
+    "slug": "openai-gpt-55-and-gpt-55-pro-now-available-as-databricks-hosted-models",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/april#openai-gpt-55-and-gpt-55-pro-now-available-as-databricks-hosted-models",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "April 24, 2026",
+    "year": 2026,
+    "month": "april",
+    "title": "Workspace base environments are now generally available",
+    "slug": "workspace-base-environments-are-now-generally-available",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/april#workspace-base-environments-are-now-generally-available",
+    "bucket": "other"
+  },
+  {
+    "date": "April 22, 2026",
+    "year": 2026,
+    "month": "april",
+    "title": "Language selector for AI-generated comments in Catalog Explorer",
+    "slug": "language-selector-for-ai-generated-comments-in-catalog-explorer",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/april#language-selector-for-ai-generated-comments-in-catalog-explorer",
+    "bucket": "other"
+  },
+  {
+    "date": "April 20, 2026",
+    "year": 2026,
+    "month": "april",
+    "title": "Databricks Data Classification is now GA",
+    "slug": "databricks-data-classification-is-now-ga",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/april#databricks-data-classification-is-now-ga",
+    "bucket": "other"
+  },
+  {
+    "date": "April 20, 2026",
+    "year": 2026,
+    "month": "april",
+    "title": "Supervisor API for building agents (Beta)",
+    "slug": "supervisor-api-for-building-agents-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/april#supervisor-api-for-building-agents-beta",
+    "bucket": "other"
+  },
+  {
+    "date": "April 17, 2026",
+    "year": 2026,
+    "month": "april",
+    "title": "BI compatibility mode removed from Power BI connector",
+    "slug": "bi-compatibility-mode-removed-from-power-bi-connector",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/april#bi-compatibility-mode-removed-from-power-bi-connector",
+    "bucket": "other"
+  },
+  {
+    "date": "April 17, 2026",
+    "year": 2026,
+    "month": "april",
+    "title": "Altering a catalog or schema's managed storage location is now GA",
+    "slug": "altering-a-catalog-or-schemas-managed-storage-location-is-now-ga",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/april#altering-a-catalog-or-schemas-managed-storage-location-is-now-ga",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "April 16, 2026",
+    "year": 2026,
+    "month": "april",
+    "title": "Databricks Connector for Google Sheets is now generally available",
+    "slug": "databricks-connector-for-google-sheets-is-now-generally-available",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/april#databricks-connector-for-google-sheets-is-now-generally-available",
+    "bucket": "compute"
+  },
+  {
+    "date": "April 16, 2026",
+    "year": 2026,
+    "month": "april",
+    "title": "Anthropic Claude Opus 4.7 now available as a Databricks-hosted model",
+    "slug": "anthropic-claude-opus-47-now-available-as-a-databricks-hosted-model",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/april#anthropic-claude-opus-47-now-available-as-a-databricks-hosted-model",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "April 16, 2026",
+    "year": 2026,
+    "month": "april",
+    "title": "Compute log delivery to volumes is now GA",
+    "slug": "compute-log-delivery-to-volumes-is-now-ga",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/april#compute-log-delivery-to-volumes-is-now-ga",
+    "bucket": "other"
+  },
+  {
+    "date": "April 16, 2026",
+    "year": 2026,
+    "month": "april",
+    "title": "Customer-managed keys now support model serving",
+    "slug": "customer-managed-keys-now-support-model-serving",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/april#customer-managed-keys-now-support-model-serving",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "April 15, 2026",
+    "year": 2026,
+    "month": "april",
+    "title": "Query-based connectors for Lakeflow Connect (Public Preview)",
+    "slug": "query-based-connectors-for-lakeflow-connect-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/april#query-based-connectors-for-lakeflow-connect-public-preview",
+    "bucket": "lakeflow"
+  },
+  {
+    "date": "April 15, 2026",
+    "year": 2026,
+    "month": "april",
+    "title": "Sample Data Explorer is generally available",
+    "slug": "sample-data-explorer-is-generally-available",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/april#sample-data-explorer-is-generally-available",
+    "bucket": "other"
+  },
+  {
+    "date": "April 15, 2026",
+    "year": 2026,
+    "month": "april",
+    "title": "AI Gateway now governs MCP servers (Beta)",
+    "slug": "ai-gateway-now-governs-mcp-servers-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/april#ai-gateway-now-governs-mcp-servers-beta",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "April 15, 2026",
+    "year": 2026,
+    "month": "april",
+    "title": "Updated AWS tag character restrictions",
+    "slug": "updated-aws-tag-character-restrictions",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/april#updated-aws-tag-character-restrictions",
+    "bucket": "other"
+  },
+  {
+    "date": "April 14, 2026",
+    "year": 2026,
+    "month": "april",
+    "title": "Lakebase Autoscaling: Customer-managed keys",
+    "slug": "lakebase-autoscaling-customer-managed-keys",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/april#lakebase-autoscaling-customer-managed-keys",
+    "bucket": "lakebase"
+  },
+  {
+    "date": "April 14, 2026",
+    "year": 2026,
+    "month": "april",
+    "title": "Create and write to Unity Catalog tables from external Delta clients (Beta)",
+    "slug": "create-and-write-to-unity-catalog-tables-from-external-delta-clients-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/april#create-and-write-to-unity-catalog-tables-from-external-delta-clients-beta",
+    "bucket": "unity-catalog"
+  },
+  {
+    "date": "April 13, 2026",
+    "year": 2026,
+    "month": "april",
+    "title": "Vector Search retrieval quality (Beta)",
+    "slug": "vector-search-retrieval-quality-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/april#vector-search-retrieval-quality-beta",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "April 13, 2026",
+    "year": 2026,
+    "month": "april",
+    "title": "SQL reference documentation for managing governed tags",
+    "slug": "sql-reference-documentation-for-managing-governed-tags",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/april#sql-reference-documentation-for-managing-governed-tags",
+    "bucket": "other"
+  },
+  {
+    "date": "April 8, 2026",
+    "year": 2026,
+    "month": "april",
+    "title": "Scoped personal access tokens are now generally available",
+    "slug": "scoped-personal-access-tokens-are-now-generally-available",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/april#scoped-personal-access-tokens-are-now-generally-available",
+    "bucket": "security"
+  },
+  {
+    "date": "April 7, 2026",
+    "year": 2026,
+    "month": "april",
+    "title": "Git-backed app deployments are now generally available",
+    "slug": "git-backed-app-deployments-are-now-generally-available",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/april#git-backed-app-deployments-are-now-generally-available",
+    "bucket": "other"
+  },
+  {
+    "date": "April 6, 2026",
+    "year": 2026,
+    "month": "april",
+    "title": "Databricks Marketplace listing creation wizard",
+    "slug": "databricks-marketplace-listing-creation-wizard",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/april#databricks-marketplace-listing-creation-wizard",
+    "bucket": "apps-ecosystem"
+  },
+  {
+    "date": "April 2, 2026",
+    "year": 2026,
+    "month": "april",
+    "title": "Governed tags are generally available",
+    "slug": "governed-tags-are-generally-available",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/april#governed-tags-are-generally-available",
+    "bucket": "other"
+  },
+  {
+    "date": "May 18, 2026",
+    "year": 2026,
+    "month": "may",
+    "title": "Unified runs list is generally available",
+    "slug": "unified-runs-list-is-generally-available",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/may#unified-runs-list-is-generally-available",
+    "bucket": "workspace"
+  },
+  {
+    "date": "May 15, 2026",
+    "year": 2026,
+    "month": "may",
+    "title": "Recover a deleted Lakebase project within 7 days",
+    "slug": "recover-a-deleted-lakebase-project-within-7-days",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/may#recover-a-deleted-lakebase-project-within-7-days",
+    "bucket": "lakebase"
+  },
+  {
+    "date": "May 14, 2026",
+    "year": 2026,
+    "month": "may",
+    "title": "View run history for scheduled refreshes in Google Sheets",
+    "slug": "view-run-history-for-scheduled-refreshes-in-google-sheets",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/may#view-run-history-for-scheduled-refreshes-in-google-sheets",
+    "bucket": "workspace"
+  },
+  {
+    "date": "May 14, 2026",
+    "year": 2026,
+    "month": "may",
+    "title": "Configure an additional recipient for workspace operational emails",
+    "slug": "configure-an-additional-recipient-for-workspace-operational-emails",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/may#configure-an-additional-recipient-for-workspace-operational-emails",
+    "bucket": "unity-catalog"
+  },
+  {
+    "date": "May 14, 2026",
+    "year": 2026,
+    "month": "may",
+    "title": "SQL alert task in Lakeflow Jobs is now in Public Preview",
+    "slug": "sql-alert-task-in-lakeflow-jobs-is-now-in-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/may#sql-alert-task-in-lakeflow-jobs-is-now-in-public-preview",
+    "bucket": "lakeflow"
+  },
+  {
+    "date": "May 13, 2026",
+    "year": 2026,
+    "month": "may",
+    "title": "New Lakebase Autoscaling instances now scale to zero by default",
+    "slug": "new-lakebase-autoscaling-instances-now-scale-to-zero-by-default",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/may#new-lakebase-autoscaling-instances-now-scale-to-zero-by-default",
+    "bucket": "lakebase"
+  },
+  {
+    "date": "May 12, 2026",
+    "year": 2026,
+    "month": "may",
+    "title": "Lakebase Autoscaling: Lakehouse Sync is now in Public Preview",
+    "slug": "lakebase-autoscaling-lakehouse-sync-is-now-in-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/may#lakebase-autoscaling-lakehouse-sync-is-now-in-public-preview",
+    "bucket": "lakebase"
+  },
+  {
+    "date": "May 11, 2026",
+    "year": 2026,
+    "month": "may",
+    "title": "HubSpot connector (GA)",
+    "slug": "hubspot-connector-ga",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/may#hubspot-connector-ga",
+    "bucket": "other"
+  },
+  {
+    "date": "May 8, 2026",
+    "year": 2026,
+    "month": "may",
+    "title": "Catalog commits are now generally available",
+    "slug": "catalog-commits-are-now-generally-available",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/may#catalog-commits-are-now-generally-available",
+    "bucket": "unity-catalog"
+  },
+  {
+    "date": "May 7, 2026",
+    "year": 2026,
+    "month": "may",
+    "title": "Standalone pipelines on serverless general compute (Beta)",
+    "slug": "standalone-pipelines-on-serverless-general-compute-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/may#standalone-pipelines-on-serverless-general-compute-beta",
+    "bucket": "compute"
+  },
+  {
+    "date": "May 5, 2026",
+    "year": 2026,
+    "month": "may",
+    "title": "Outlook managed ingestion connector (Beta)",
+    "slug": "outlook-managed-ingestion-connector-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/may#outlook-managed-ingestion-connector-beta",
+    "bucket": "lakeflow"
+  },
+  {
+    "date": "May 5, 2026",
+    "year": 2026,
+    "month": "may",
+    "title": "Alibaba Cloud Qwen3.5 122B A10B now available as a Databricks-hosted model in Public Preview",
+    "slug": "alibaba-cloud-qwen35-122b-a10b-now-available-as-a-databricks-hosted-model-in-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/may#alibaba-cloud-qwen35-122b-a10b-now-available-as-a-databricks-hosted-model-in-public-preview",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "May 5, 2026",
+    "year": 2026,
+    "month": "may",
+    "title": "GitHub managed ingestion connector (Beta)",
+    "slug": "github-managed-ingestion-connector-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/may#github-managed-ingestion-connector-beta",
+    "bucket": "lakeflow"
+  },
+  {
+    "date": "May 5, 2026",
+    "year": 2026,
+    "month": "may",
+    "title": "Automatic identity management",
+    "slug": "automatic-identity-management",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/may#automatic-identity-management",
+    "bucket": "security"
+  },
+  {
+    "date": "May 5, 2026",
+    "year": 2026,
+    "month": "may",
+    "title": "Smartsheet managed ingestion connector (Beta)",
+    "slug": "smartsheet-managed-ingestion-connector-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/may#smartsheet-managed-ingestion-connector-beta",
+    "bucket": "lakeflow"
+  },
+  {
+    "date": "May 4, 2026",
+    "year": 2026,
+    "month": "may",
+    "title": "Lakeflow Pipelines Editor is now generally available",
+    "slug": "lakeflow-pipelines-editor-is-now-generally-available",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/may#lakeflow-pipelines-editor-is-now-generally-available",
+    "bucket": "lakeflow"
+  },
+  {
+    "date": "May 1, 2026",
+    "year": 2026,
+    "month": "may",
+    "title": "Native data profiling for notebook results tables",
+    "slug": "native-data-profiling-for-notebook-results-tables",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/may#native-data-profiling-for-notebook-results-tables",
+    "bucket": "workspace"
+  },
+  {
+    "date": "May 1, 2026",
+    "year": 2026,
+    "month": "may",
+    "title": "Community connectors (Beta)",
+    "slug": "community-connectors-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/may#community-connectors-beta",
+    "bucket": "other"
+  }
+]

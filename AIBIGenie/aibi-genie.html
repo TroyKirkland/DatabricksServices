@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>AI/BI Genie — L100 to L400</title><link rel="stylesheet" href="../_style.css"></head><body>
+<h1>AI/BI Genie</h1>
+
+<div class="toc"><h4>Contents</h4><ul>
+<li><a href="#l100">L100 — What it is</a></li>
+<li><a href="#l200">L200 — Product surface</a></li>
+<li><a href="#l300">L300 — Architecture</a></li>
+<li><a href="#l400">L400 — Deep internals</a></li>
+<li><a href="#anti">Anti-patterns</a></li>
+<li><a href="#weak">Weaknesses</a></li>
+<li><a href="#sources">Sources</a></li>
+</ul></div>
+
+<h2 id="l100"><span class="level-badge">L100</span>What it is</h2>
+<p>Genie is the <strong>natural-language interface to SQL data</strong>. Define a Genie Space (bounded UC tables + instructions + example queries); users ask in English; Genie generates SQL, executes on a warehouse, returns results + charts.</p>
+<ul>
+<li><strong>NL → SQL</strong>, scoped to a curated space.</li>
+<li><strong>Curated, not "ask anything".</strong></li>
+<li><strong>Self-serve analytics</strong> without SQL knowledge.</li>
+</ul>
+
+<h2 id="l200"><span class="level-badge">L200</span>The product surface</h2>
+<ul>
+<li><strong>Genie Space</strong>: name + warehouse + UC tables/views + instructions + example query pairs + trusted assets.</li>
+<li><strong>Instructions</strong>: column definitions, business rules, avoidances.</li>
+<li><strong>Example queries</strong>: few-shot NL/SQL pairs.</li>
+<li><strong>Trusted assets</strong>: certified SQL Genie can reuse.</li>
+<li><strong>Conversation</strong>: multi-turn thread.</li>
+<li><strong>Conversation API</strong> for embedding.</li>
+<li>Permissions: VIEW/EDIT/MANAGE.</li>
+<li>Dashboards can launch a Genie space pre-loaded with context.</li>
+</ul>
+
+<h2 id="l300"><span class="level-badge">L300</span>Architecture</h2>
+<pre><code>User question ──► [Genie LLM]
+                      │  context: tables/views, instructions, examples, trusted assets
+                      ▼
+                 Generated SQL  →  [SQL Warehouse]  →  Result + chart proposal</code></pre>
+<p>Databricks-hosted FM. Generated SQL shown + editable. Warehouse runs with user identity → UC policies apply. Trust score per response.</p>
+
+<h2 id="l400"><span class="level-badge">L400</span>Deep internals</h2>
+
+<h3>Space = trust boundary</h3>
+<ul>
+<li>Tables/views in the space are Genie's universe.</li>
+<li>Instructions injected in prompt; prose quality matters.</li>
+<li>5–20 example pairs is the sweet spot.</li>
+<li>Trusted assets preferred over fresh generation.</li>
+</ul>
+
+<h3>Generation pipeline</h3>
+<ul>
+<li>Parse question + history.</li>
+<li>Resolve entities against schemas + instructions.</li>
+<li>Plan: certified asset reuse → modify → fresh generation.</li>
+<li>Validate via dry-run.</li>
+<li>Execute with user identity.</li>
+<li>Compose answer: chart + summary + rows.</li>
+</ul>
+
+<h3>Execution semantics</h3>
+<ul>
+<li>One question = one SQL.</li>
+<li>Follow-ups can inject filters into prior SQL.</li>
+<li>Result-cache hits if SQL matches.</li>
+<li>UC enforces; fail-closed on perms.</li>
+</ul>
+
+<h3>Trust signals</h3>
+<ul>
+<li>Trusted-asset use → high confidence.</li>
+<li>Unfamiliar columns → lower confidence + disclosure.</li>
+<li>Multiple draft attempts shown.</li>
+</ul>
+
+<h3>Multi-turn handling</h3>
+<ul>
+<li>Per-user per-space conversation state.</li>
+<li>Follow-up resolution is heuristic.</li>
+</ul>
+
+<h3>Conversation API</h3>
+<ul>
+<li><code>start-conversation</code> + <code>send-message</code>.</li>
+<li>Returns generated SQL, query ID, results, chart proposal.</li>
+</ul>
+
+<h3>Curation lifecycle</h3>
+<ul>
+<li>Monitor thumbs-down → add examples / instructions → promote good queries to trusted assets.</li>
+<li>Quality is continuous curation, not setup.</li>
+</ul>
+
+<h3>Limits / realities</h3>
+<ul>
+<li>~20–30 tables per space ceiling for quality.</li>
+<li>Multi-table joins hard without supporting views.</li>
+<li>Cohort / window patterns need examples.</li>
+<li>Hallucination still possible.</li>
+<li>Cost = LLM call + warehouse query per question.</li>
+</ul>
+
+<h3>Mental model</h3>
+<p><strong>"NL → SQL bounded by curation."</strong> The product is the Space + instructions + certified queries, not the model.</p>
+
+<hr>
+
+<h2 id="anti"><span class="level-badge">Anti-patterns</span>Where you should not use Genie</h2>
+<ul>
+<li><strong>Ask-anything sprawling space.</strong> Build domain spaces.</li>
+<li><strong>Replace dashboards entirely.</strong> Complement, don't replace.</li>
+<li><strong>DBA tool.</strong> Not for DDL.</li>
+<li><strong>Real-time decisions.</strong> Multi-second latency.</li>
+<li><strong>Behind a customer app expecting deterministic SQL.</strong></li>
+<li><strong>Uncurated data.</strong></li>
+<li><strong>No steward.</strong> Spaces rot.</li>
+<li><strong>Cross-space federation.</strong></li>
+<li><strong>Compliance-grade auditing via NL.</strong></li>
+<li><strong>Long-form analytical reports.</strong> Use notebooks/AI functions.</li>
+</ul>
+
+<h2 id="weak"><span class="level-badge">Weaknesses</span>Where it does not do well</h2>
+<ul>
+<li><strong>Quality = curation.</strong></li>
+<li><strong>Complex multi-table joins.</strong></li>
+<li><strong>Stateful follow-up drift.</strong></li>
+<li><strong>Occasional hallucinated columns.</strong></li>
+<li><strong>Limited self-correction.</strong></li>
+<li><strong>No first-class explanation.</strong></li>
+<li><strong>Per-user RLS → per-user variability.</strong></li>
+<li><strong>Opaque per-question cost at scale.</strong></li>
+<li><strong>Basic chart proposals.</strong></li>
+<li><strong>Underlying model evolves.</strong></li>
+<li><strong>No native A/B of instruction changes.</strong></li>
+<li><strong>Cryptic column names defeat it.</strong></li>
+</ul>
+
+<hr>
+
+<h2 id="sources">Sources</h2>
+<ul class="sources">
+<li><a href="https://docs.databricks.com/aws/en/genie/">Genie docs</a></li>
+<li><a href="https://docs.databricks.com/api/workspace/genie">Conversation API</a></li>
+<li><a href="https://docs.databricks.com/aws/en/genie/trusted-assets">Trusted assets</a></li>
+<li><a href="https://www.databricks.com/product/machine-learning/mosaic-ai">Mosaic AI FMs</a></li>
+<li><a href="../Glossary/glossary.html">Glossary</a></li>
+</ul>
+</body></html>
