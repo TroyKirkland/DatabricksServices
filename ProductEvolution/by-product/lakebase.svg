@@ -15,7 +15,7 @@
   <rect width="2400" height="448" fill="url(#bg)"/>
   <rect x="0" y="0" width="2400" height="80" fill="url(#headerBg)"/>
   <text x="40" y="44" fill="#FFFFFF" font-size="28" font-weight="700">Lakebase <tspan fill="#9CB0CC" font-size="18" font-weight="400">— feature timeline</tspan></text>
-  <text x="40" y="68" fill="#9CB0CC" font-size="13">20 events  ·  Jun 2025 → May 2026  ·  refresh 2026-05-19</text>
+  <text x="40" y="68" fill="#9CB0CC" font-size="13">20 events  ·  Jun 2025 → May 2026  ·  data through 2026-05-15</text>
   <rect x="2270" y="22" width="92" height="28" fill="#FF3621" rx="4"/><text x="2316" y="41" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">lakebase</text>
   <g font-size="14" font-weight="600" fill="#0B1E36" text-anchor="middle">
     <text x="155.0" y="124">Jun 25</text>

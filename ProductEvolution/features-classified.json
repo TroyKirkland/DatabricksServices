@@ -1,5 +1,285 @@
 [
   {
+    "date": "May 30, 2025",
+    "year": 2025,
+    "month": "may",
+    "title": "Improved UI for managing notebook dashboards",
+    "slug": "improved-ui-for-managing-notebook-dashboards",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/may#improved-ui-for-managing-notebook-dashboards",
+    "bucket": "aibi"
+  },
+  {
+    "date": "May 30, 2025",
+    "year": 2025,
+    "month": "may",
+    "title": "SQL authoring improvements",
+    "slug": "sql-authoring-improvements",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/may#sql-authoring-improvements",
+    "bucket": "other"
+  },
+  {
+    "date": "May 29, 2025",
+    "year": 2025,
+    "month": "may",
+    "title": "Metric views are in Public Preview",
+    "slug": "metric-views-are-in-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/may#metric-views-are-in-public-preview",
+    "bucket": "other"
+  },
+  {
+    "date": "May 28, 2025",
+    "year": 2025,
+    "month": "may",
+    "title": "Workspaces system table now available (Public Preview)",
+    "slug": "workspaces-system-table-now-available-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/may#workspaces-system-table-now-available-public-preview",
+    "bucket": "unity-catalog"
+  },
+  {
+    "date": "May 27, 2025",
+    "year": 2025,
+    "month": "may",
+    "title": "Claude Sonnet 4 and Claude Opus models now available on Mosaic AI Model Serving",
+    "slug": "claude-sonnet-4-and-claude-opus-models-now-available-on-mosaic-ai-model-serving",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/may#claude-sonnet-4-and-claude-opus-models-now-available-on-mosaic-ai-model-serving",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "May 23, 2025",
+    "year": 2025,
+    "month": "may",
+    "title": "FedRAMP Moderate support in additional AWS regions",
+    "slug": "fedramp-moderate-support-in-additional-aws-regions",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/may#fedramp-moderate-support-in-additional-aws-regions",
+    "bucket": "other"
+  },
+  {
+    "date": "May 22, 2025",
+    "year": 2025,
+    "month": "may",
+    "title": "New alerts in Beta",
+    "slug": "new-alerts-in-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/may#new-alerts-in-beta",
+    "bucket": "other"
+  },
+  {
+    "date": "May 21, 2025",
+    "year": 2025,
+    "month": "may",
+    "title": "Improved admin billing settings",
+    "slug": "improved-admin-billing-settings",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/may#improved-admin-billing-settings",
+    "bucket": "other"
+  },
+  {
+    "date": "May 20, 2025",
+    "year": 2025,
+    "month": "may",
+    "title": "Dashboards, alerts, and queries are supported as workspace files",
+    "slug": "dashboards-alerts-and-queries-are-supported-as-workspace-files",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/may#dashboards-alerts-and-queries-are-supported-as-workspace-files",
+    "bucket": "aibi"
+  },
+  {
+    "date": "May 20, 2025",
+    "year": 2025,
+    "month": "may",
+    "title": "Pipelines system table is now available (Public Preview)",
+    "slug": "pipelines-system-table-is-now-available-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/may#pipelines-system-table-is-now-available-public-preview",
+    "bucket": "unity-catalog"
+  },
+  {
+    "date": "May 19, 2025",
+    "year": 2025,
+    "month": "may",
+    "title": "Workflow task repair now respects transitive dependencies",
+    "slug": "workflow-task-repair-now-respects-transitive-dependencies",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/may#workflow-task-repair-now-respects-transitive-dependencies",
+    "bucket": "lakeflow"
+  },
+  {
+    "date": "May 14, 2024",
+    "year": 2025,
+    "month": "may",
+    "title": "Korean Financial Security Institute (K-FSI) compliance controls",
+    "slug": "korean-financial-security-institute-k-fsi-compliance-controls",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/may#korean-financial-security-institute-k-fsi-compliance-controls",
+    "bucket": "other"
+  },
+  {
+    "date": "May 13, 2025",
+    "year": 2025,
+    "month": "may",
+    "title": "Databricks Apps (Generally Available)",
+    "slug": "databricks-apps-generally-available",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/may#databricks-apps-generally-available",
+    "bucket": "apps-ecosystem"
+  },
+  {
+    "date": "May 13, 2025",
+    "year": 2025,
+    "month": "may",
+    "title": "Databricks Runtime 16.4 LTS is GA",
+    "slug": "databricks-runtime-164-lts-is-ga",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/may#databricks-runtime-164-lts-is-ga",
+    "bucket": "compute"
+  },
+  {
+    "date": "May 13, 2025",
+    "year": 2025,
+    "month": "may",
+    "title": "Model Serving CPU and GPU workloads now support compliance security profile standards",
+    "slug": "model-serving-cpu-and-gpu-workloads-now-support-compliance-security-profile-standards",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/may#model-serving-cpu-and-gpu-workloads-now-support-compliance-security-profile-standards",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "May 13, 2025",
+    "year": 2025,
+    "month": "may",
+    "title": "Provisioned throughput workloads now support compliance security profile standards",
+    "slug": "provisioned-throughput-workloads-now-support-compliance-security-profile-standards",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/may#provisioned-throughput-workloads-now-support-compliance-security-profile-standards",
+    "bucket": "security"
+  },
+  {
+    "date": "May 13, 2025",
+    "year": 2025,
+    "month": "may",
+    "title": "Databricks multi-factor authentication (MFA) is now generally available",
+    "slug": "databricks-multi-factor-authentication-mfa-is-now-generally-available",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/may#databricks-multi-factor-authentication-mfa-is-now-generally-available",
+    "bucket": "other"
+  },
+  {
+    "date": "May 12, 2025",
+    "year": 2025,
+    "month": "may",
+    "title": "Databricks JDBC driver 2.7.3",
+    "slug": "databricks-jdbc-driver-273",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/may#databricks-jdbc-driver-273",
+    "bucket": "other"
+  },
+  {
+    "date": "May 11, 2025",
+    "year": 2025,
+    "month": "may",
+    "title": "Updated lineage system tables schema",
+    "slug": "updated-lineage-system-tables-schema",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/may#updated-lineage-system-tables-schema",
+    "bucket": "unity-catalog"
+  },
+  {
+    "date": "May 9, 2025",
+    "year": 2025,
+    "month": "may",
+    "title": "Automatically provision users (JIT) GA",
+    "slug": "automatically-provision-users-jit-ga",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/may#automatically-provision-users-jit-ga",
+    "bucket": "other"
+  },
+  {
+    "date": "May 9, 2025",
+    "year": 2025,
+    "month": "may",
+    "title": "Query snippets are now available in the new SQL editor, notebooks, files, and dashboards",
+    "slug": "query-snippets-are-now-available-in-the-new-sql-editor-notebooks-files-and-dashboards",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/may#query-snippets-are-now-available-in-the-new-sql-editor-notebooks-files-and-dashboards",
+    "bucket": "databricks-sql"
+  },
+  {
+    "date": "May 8, 2025",
+    "year": 2025,
+    "month": "may",
+    "title": "You can now create views in ETL pipelines",
+    "slug": "you-can-now-create-views-in-etl-pipelines",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/may#you-can-now-create-views-in-etl-pipelines",
+    "bucket": "other"
+  },
+  {
+    "date": "May 8, 2025",
+    "year": 2025,
+    "month": "may",
+    "title": "Configure Python syntax highlighting in Databricks notebooks",
+    "slug": "configure-python-syntax-highlighting-in-databricks-notebooks",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/may#configure-python-syntax-highlighting-in-databricks-notebooks",
+    "bucket": "workspace"
+  },
+  {
+    "date": "May 7, 2025",
+    "year": 2025,
+    "month": "may",
+    "title": "Jobs and pipelines now share a single, unified view (Public Preview)",
+    "slug": "jobs-and-pipelines-now-share-a-single-unified-view-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/may#jobs-and-pipelines-now-share-a-single-unified-view-public-preview",
+    "bucket": "other"
+  },
+  {
+    "date": "May 5, 2025",
+    "year": 2025,
+    "month": "may",
+    "title": "Llama 4 Maverick is now supported on provisioned throughput workloads (Public Preview)",
+    "slug": "llama-4-maverick-is-now-supported-on-provisioned-throughput-workloads-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/may#llama-4-maverick-is-now-supported-on-provisioned-throughput-workloads-public-preview",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "May 5, 2025",
+    "year": 2025,
+    "month": "may",
+    "title": "Mosaic AI Model Serving region expansion",
+    "slug": "mosaic-ai-model-serving-region-expansion",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/may#mosaic-ai-model-serving-region-expansion",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "May 2, 2025",
+    "year": 2025,
+    "month": "may",
+    "title": "Llama 4 Maverick now available in EU regions where pay-per-token is supported",
+    "slug": "llama-4-maverick-now-available-in-eu-regions-where-pay-per-token-is-supported",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/may#llama-4-maverick-now-available-in-eu-regions-where-pay-per-token-is-supported",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "May 1, 2025",
+    "year": 2025,
+    "month": "may",
+    "title": "The jobs system tables (Public Preview) are enabled by default",
+    "slug": "the-jobs-system-tables-public-preview-are-enabled-by-default",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/may#the-jobs-system-tables-public-preview-are-enabled-by-default",
+    "bucket": "unity-catalog"
+  },
+  {
     "date": "June 27, 2025",
     "year": 2025,
     "month": "june",
