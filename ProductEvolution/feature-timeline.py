@@ -85,7 +85,9 @@ def xml_escape(s: str) -> str:
 # ============================================================
 # SVG builder
 # ============================================================
-def build_svg(bucket: str, events: list[dict], refresh_date: str) -> str:
+def build_svg(bucket: str, events: list[dict]) -> str:
+    """Build SVG. Header stamp uses the latest event date in the bucket so
+    output is deterministic per-input (no diff when no new events arrived)."""
     if not events:
         return ""
 
@@ -93,6 +95,7 @@ def build_svg(bucket: str, events: list[dict], refresh_date: str) -> str:
     for e in events:
         e["_dt"] = parse_date(e["date"])
     events.sort(key=lambda e: e["_dt"])
+    data_through = events[-1]["_dt"].strftime("%Y-%m-%d")
     months = month_range(month_index(events[0]["_dt"]), month_index(events[-1]["_dt"]))
     n_months = len(months)
 
@@ -160,7 +163,7 @@ def build_svg(bucket: str, events: list[dict], refresh_date: str) -> str:
     )
     out.append(
         f'  <text x="40" y="68" fill="#9CB0CC" font-size="13">'
-        f'{len(events)} events  ·  {date_lo} → {date_hi}  ·  refresh {xml_escape(refresh_date)}'
+        f'{len(events)} events  ·  {date_lo} → {date_hi}  ·  data through {data_through}'
         f'</text>'
     )
     out.append(
@@ -264,7 +267,6 @@ def main():
     args = ap.parse_args()
 
     events = json.load(open(args.input))
-    refresh_date = datetime.now().strftime("%Y-%m-%d")
 
     by_bucket: dict[str, list[dict]] = defaultdict(list)
     for e in events:
@@ -277,7 +279,7 @@ def main():
         if len(evs) < args.min_events:
             skipped.append((bucket, len(evs)))
             continue
-        svg = build_svg(bucket, evs, refresh_date)
+        svg = build_svg(bucket, evs)
         svg_path = os.path.join(args.out_dir, f"{bucket}.svg")
         with open(svg_path, "w") as f:
             f.write(svg)
