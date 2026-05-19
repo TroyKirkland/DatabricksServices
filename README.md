@@ -3,7 +3,7 @@
 An L100 → L400 reference set for every major Databricks product — written by a field engineer, for field engineers. Anti-patterns and weaknesses called out next to capabilities. No marketing fluff.
 
 > **Author:** Troy Kirkland · troy.kirkland@databricks.com
-> **License:** Internal Databricks reference. Do not distribute externally without review.
+> **Status:** Personal field-engineering notebook. Based on public Databricks documentation. Not an official Databricks publication and does not represent Databricks' positions.
 
 ## 🌐 Read it as a site
 
@@ -71,7 +71,7 @@ The doc set is controlled by `_control.yaml`. To add a product or topic:
 4. Add a card to `index.html` (Cross-cutting Topics or the appropriate category) and a matching line to `index.md`.
 5. If the new product belongs to an existing feature-timeline bucket, add a `Feature timeline ↗` link to its card pointing at `ProductEvolution/by-product/{bucket}.png`. If it's a new bucket, also extend `feature-classifier.py:TAXONOMY` and `feature-timeline.py:BUCKET_TITLES`.
 
-PRs welcome from anyone in `databricks-field-eng`. Sources should be public Databricks docs only — no internal Slack quotes, customer details, or unreleased product info.
+PRs welcome — fork freely. Sources should be public Databricks docs only — no internal Slack quotes, customer details, or unreleased product info.
 
 ## 🛠 Tooling notes
 
