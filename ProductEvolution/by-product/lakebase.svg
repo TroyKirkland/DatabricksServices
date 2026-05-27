@@ -15,7 +15,7 @@
   <rect width="2400" height="448" fill="url(#bg)"/>
   <rect x="0" y="0" width="2400" height="80" fill="url(#headerBg)"/>
   <text x="40" y="44" fill="#FFFFFF" font-size="28" font-weight="700">Lakebase <tspan fill="#9CB0CC" font-size="18" font-weight="400">— feature timeline</tspan></text>
-  <text x="40" y="68" fill="#9CB0CC" font-size="13">20 events  ·  Jun 2025 → May 2026  ·  data through 2026-05-15</text>
+  <text x="40" y="68" fill="#9CB0CC" font-size="13">22 events  ·  Jun 2025 → May 2026  ·  data through 2026-05-21</text>
   <rect x="2270" y="22" width="92" height="28" fill="#FF3621" rx="4"/><text x="2316" y="41" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">lakebase</text>
   <g font-size="14" font-weight="600" fill="#0B1E36" text-anchor="middle">
     <text x="155.0" y="124">Jun 25</text>
@@ -100,14 +100,20 @@
     <text x="2055.0" y="158" text-anchor="middle" font-weight="600">Lakebase Autoscaling: Cus…</text>
     <text x="2055.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">4/14  ·  Update</text>
     <rect x="2158.0" y="144" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="2245.0" y="158" text-anchor="middle" font-weight="600">Recover a deleted Lakebas…</text>
-    <text x="2245.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">5/15  ·  Update</text>
+    <text x="2245.0" y="158" text-anchor="middle" font-weight="600">Postgres password authent…</text>
+    <text x="2245.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">5/21  ·  Update</text>
     <rect x="2158.0" y="180" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="2245.0" y="194" text-anchor="middle" font-weight="600">New Lakebase Autoscaling…</text>
-    <text x="2245.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">5/13  ·  Update</text>
-    <rect x="2158.0" y="216" width="174.0" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="2245.0" y="230" text-anchor="middle" font-weight="600">Lakebase Autoscaling: Lak…</text>
-    <text x="2245.0" y="242" text-anchor="middle" font-size="9" fill="#5A7088">5/12  ·  Public Preview</text>
+    <text x="2245.0" y="194" text-anchor="middle" font-weight="600">Lakebase Autoscaling now…</text>
+    <text x="2245.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">5/20  ·  Update</text>
+    <rect x="2158.0" y="216" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="2245.0" y="230" text-anchor="middle" font-weight="600">Recover a deleted Lakebas…</text>
+    <text x="2245.0" y="242" text-anchor="middle" font-size="9" fill="#5A7088">5/15  ·  Update</text>
+    <rect x="2158.0" y="252" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="2245.0" y="266" text-anchor="middle" font-weight="600">New Lakebase Autoscaling…</text>
+    <text x="2245.0" y="278" text-anchor="middle" font-size="9" fill="#5A7088">5/13  ·  Update</text>
+    <rect x="2158.0" y="288" width="174.0" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="2245.0" y="302" text-anchor="middle" font-weight="600">Lakebase Autoscaling: Lak…</text>
+    <text x="2245.0" y="314" text-anchor="middle" font-size="9" fill="#5A7088">5/12  ·  Public Preview</text>
   </g>
   <g font-size="13" fill="#0B1E36">
     <text x="40" y="358" font-weight="700" font-size="14">Status</text>

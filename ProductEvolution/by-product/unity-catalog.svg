@@ -15,7 +15,7 @@
   <rect width="2400" height="412" fill="url(#bg)"/>
   <rect x="0" y="0" width="2400" height="80" fill="url(#headerBg)"/>
   <text x="40" y="44" fill="#FFFFFF" font-size="28" font-weight="700">Unity Catalog <tspan fill="#9CB0CC" font-size="18" font-weight="400">— feature timeline</tspan></text>
-  <text x="40" y="68" fill="#9CB0CC" font-size="13">24 events  ·  May 2025 → May 2026  ·  data through 2026-05-14</text>
+  <text x="40" y="68" fill="#9CB0CC" font-size="13">25 events  ·  May 2025 → May 2026  ·  data through 2026-05-21</text>
   <rect x="2270" y="22" width="92" height="28" fill="#FF3621" rx="4"/><text x="2316" y="41" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">unity-catalog</text>
   <g font-size="14" font-weight="600" fill="#0B1E36" text-anchor="middle">
     <text x="147.7" y="124">May 25</text>
@@ -116,12 +116,15 @@
     <rect x="1997.2" y="216" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
     <text x="2076.9" y="230" text-anchor="middle" font-weight="600">Create and write to Uni…</text>
     <text x="2076.9" y="242" text-anchor="middle" font-size="9" fill="#5A7088">4/14  ·  Beta</text>
-    <rect x="2172.6" y="144" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="2252.3" y="158" text-anchor="middle" font-weight="600">Configure an additional…</text>
-    <text x="2252.3" y="170" text-anchor="middle" font-size="9" fill="#5A7088">5/14  ·  Update</text>
-    <rect x="2172.6" y="180" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="2252.3" y="194" text-anchor="middle" font-weight="600">Catalog commits are now…</text>
-    <text x="2252.3" y="206" text-anchor="middle" font-size="9" fill="#5A7088">5/8  ·  GA</text>
+    <rect x="2172.6" y="144" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="2252.3" y="158" text-anchor="middle" font-weight="600">Instance events and ins…</text>
+    <text x="2252.3" y="170" text-anchor="middle" font-size="9" fill="#5A7088">5/21  ·  Public Preview</text>
+    <rect x="2172.6" y="180" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="2252.3" y="194" text-anchor="middle" font-weight="600">Configure an additional…</text>
+    <text x="2252.3" y="206" text-anchor="middle" font-size="9" fill="#5A7088">5/14  ·  Update</text>
+    <rect x="2172.6" y="216" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
+    <text x="2252.3" y="230" text-anchor="middle" font-weight="600">Catalog commits are now…</text>
+    <text x="2252.3" y="242" text-anchor="middle" font-size="9" fill="#5A7088">5/8  ·  GA</text>
   </g>
   <g font-size="13" fill="#0B1E36">
     <text x="40" y="322" font-weight="700" font-size="14">Status</text>

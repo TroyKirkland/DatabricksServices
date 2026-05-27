@@ -3300,6 +3300,126 @@
     "bucket": "other"
   },
   {
+    "date": "May 22, 2026",
+    "year": 2026,
+    "month": "may",
+    "title": "Account access denylist for automatic identity management (Public Preview)",
+    "slug": "account-access-denylist-for-automatic-identity-management-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/may#account-access-denylist-for-automatic-identity-management-public-preview",
+    "bucket": "security"
+  },
+  {
+    "date": "May 21, 2026",
+    "year": 2026,
+    "month": "may",
+    "title": "Postgres password authentication is now disabled by default for new Lakebase Autoscaling projects",
+    "slug": "postgres-password-authentication-is-now-disabled-by-default-for-new-lakebase-autoscaling-projects",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/may#postgres-password-authentication-is-now-disabled-by-default-for-new-lakebase-autoscaling-projects",
+    "bucket": "lakebase"
+  },
+  {
+    "date": "May 21, 2026",
+    "year": 2026,
+    "month": "may",
+    "title": "Databricks CLI is now GA",
+    "slug": "databricks-cli-is-now-ga",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/may#databricks-cli-is-now-ga",
+    "bucket": "other"
+  },
+  {
+    "date": "May 21, 2026",
+    "year": 2026,
+    "month": "may",
+    "title": "Instance events and instance pools system tables are now available (Public Preview)",
+    "slug": "instance-events-and-instance-pools-system-tables-are-now-available-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/may#instance-events-and-instance-pools-system-tables-are-now-available-public-preview",
+    "bucket": "unity-catalog"
+  },
+  {
+    "date": "May 20, 2026",
+    "year": 2026,
+    "month": "may",
+    "title": "Vector Search storage-optimized endpoints are GA",
+    "slug": "vector-search-storage-optimized-endpoints-are-ga",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/may#vector-search-storage-optimized-endpoints-are-ga",
+    "bucket": "delta-lake"
+  },
+  {
+    "date": "May 20, 2026",
+    "year": 2026,
+    "month": "may",
+    "title": "Fixed LOD expression syntax update for metric views",
+    "slug": "fixed-lod-expression-syntax-update-for-metric-views",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/may#fixed-lod-expression-syntax-update-for-metric-views",
+    "bucket": "other"
+  },
+  {
+    "date": "May 20, 2026",
+    "year": 2026,
+    "month": "may",
+    "title": "Serve custom LLMs with Custom Model Serving (Beta)",
+    "slug": "serve-custom-llms-with-custom-model-serving-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/may#serve-custom-llms-with-custom-model-serving-beta",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "May 20, 2026",
+    "year": 2026,
+    "month": "may",
+    "title": "Lakebase Autoscaling now supports compute sizes up to 64 CU (128 GB)",
+    "slug": "lakebase-autoscaling-now-supports-compute-sizes-up-to-64-cu-128-gb",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/may#lakebase-autoscaling-now-supports-compute-sizes-up-to-64-cu-128-gb",
+    "bucket": "lakebase"
+  },
+  {
+    "date": "May 20, 2026",
+    "year": 2026,
+    "month": "may",
+    "title": "Authenticate as a service principal using OAuth U2M (Beta)",
+    "slug": "authenticate-as-a-service-principal-using-oauth-u2m-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/may#authenticate-as-a-service-principal-using-oauth-u2m-beta",
+    "bucket": "security"
+  },
+  {
+    "date": "May 19, 2026",
+    "year": 2026,
+    "month": "may",
+    "title": "Databricks Container Services for standard compute is now available (Beta)",
+    "slug": "databricks-container-services-for-standard-compute-is-now-available-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/may#databricks-container-services-for-standard-compute-is-now-available-beta",
+    "bucket": "other"
+  },
+  {
+    "date": "May 19, 2026",
+    "year": 2026,
+    "month": "may",
+    "title": "Google Gemini 3.5 Flash now available as a Databricks-hosted model",
+    "slug": "google-gemini-35-flash-now-available-as-a-databricks-hosted-model",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/may#google-gemini-35-flash-now-available-as-a-databricks-hosted-model",
+    "bucket": "other"
+  },
+  {
+    "date": "May 19, 2026",
+    "year": 2026,
+    "month": "may",
+    "title": "Edits to resources in the UI now automatically update YAML",
+    "slug": "edits-to-resources-in-the-ui-now-automatically-update-yaml",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/may#edits-to-resources-in-the-ui-now-automatically-update-yaml",
+    "bucket": "other"
+  },
+  {
     "date": "May 18, 2026",
     "year": 2026,
     "month": "may",
