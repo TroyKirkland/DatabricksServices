@@ -1,7 +1,7 @@
 # Databricks Product Evolution
 
 > Visual reference of the product map: launches, renames, sunsets, and acquisitions. Source for [product-evolution.png](product-evolution.png) (the rendered timeline).
-> Last refresh: 2026-05-18.
+> Last refresh: 2026-06-04.
 
 ---
 
@@ -63,6 +63,15 @@ timeline
              : Zerobus Ingest
              : Agent Bricks (Knowledge Assistants, Multi-Agent Supervisor)
              : Clean Rooms GA
+    section 2026 — Lakebase GA wave, AI Search, governance GA
+        2026 : Serverless workspaces GA
+             : ABAC GA · Governed Tags GA · Data Classification GA
+             : Catalog commits GA
+             : Lakeflow Pipelines Editor GA
+             : Vector Search → AI Search (rename)
+             : Simba Spark ODBC → Databricks ODBC (rename)
+             : Power BI compatibility mode removed (sunset)
+             : Legacy Assistant slash commands removed (sunset)
 ```
 
 ---

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1500" width="2400" height="1500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2640 1500" width="2640" height="1500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#FBFCFD"/>
@@ -15,14 +15,14 @@
   </defs>
 
   <!-- Background -->
-  <rect width="2400" height="1500" fill="url(#bg)"/>
+  <rect width="2640" height="1500" fill="url(#bg)"/>
 
   <!-- Header bar -->
-  <rect x="0" y="0" width="2400" height="70" fill="url(#headerBg)"/>
+  <rect x="0" y="0" width="2640" height="70" fill="url(#headerBg)"/>
   <text x="40" y="42" fill="#FFFFFF" font-size="26" font-weight="700">Databricks Product Evolution</text>
-  <text x="40" y="61" fill="#9CB0CC" font-size="12">Launches · Renames · Sunsets · Acquisitions  ·  through 2025  ·  refresh 2026-05-18</text>
-  <rect x="2280" y="22" width="92" height="28" fill="#FF3621" rx="4"/>
-  <text x="2326" y="41" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">L100-400</text>
+  <text x="40" y="61" fill="#9CB0CC" font-size="12">Launches · Renames · Sunsets · Acquisitions  ·  through 2026-06  ·  refresh 2026-06-04</text>
+  <rect x="2520" y="22" width="92" height="28" fill="#FF3621" rx="4"/>
+  <text x="2566" y="41" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">L100-400</text>
 
   <!-- Year axis -->
   <g font-size="18" font-weight="700" fill="#0B1E36" text-anchor="middle">
@@ -35,6 +35,7 @@
     <text x="1710" y="106">2023</text>
     <text x="1950" y="106">2024</text>
     <text x="2190" y="106">2025</text>
+    <text x="2430" y="106">2026</text>
   </g>
   <g stroke="#0B1E36" stroke-width="1">
     <line x1="270"  y1="78" x2="270"  y2="92"/>
@@ -46,6 +47,7 @@
     <line x1="1710" y1="78" x2="1710" y2="92"/>
     <line x1="1950" y1="78" x2="1950" y2="92"/>
     <line x1="2190" y1="78" x2="2190" y2="92"/>
+    <line x1="2430" y1="78" x2="2430" y2="92"/>
   </g>
 
   <!-- Year column dividers -->
@@ -60,21 +62,22 @@
     <line x1="1830" y1="120" x2="1830" y2="1180"/>
     <line x1="2070" y1="120" x2="2070" y2="1180"/>
     <line x1="2310" y1="120" x2="2310" y2="1180"/>
+    <line x1="2550" y1="120" x2="2550" y2="1180"/>
   </g>
 
   <!-- Lane backgrounds -->
-  <rect x="150" y="120" width="2160" height="310" fill="#1E3A8A" fill-opacity="0.04"/>
-  <rect x="150" y="430" width="2160" height="230" fill="#B45309" fill-opacity="0.05"/>
-  <rect x="150" y="660" width="2160" height="190" fill="#991B1B" fill-opacity="0.04"/>
-  <rect x="150" y="850" width="2160" height="330" fill="#166534" fill-opacity="0.05"/>
+  <rect x="150" y="120" width="2400" height="310" fill="#1E3A8A" fill-opacity="0.04"/>
+  <rect x="150" y="430" width="2400" height="230" fill="#B45309" fill-opacity="0.05"/>
+  <rect x="150" y="660" width="2400" height="190" fill="#991B1B" fill-opacity="0.04"/>
+  <rect x="150" y="850" width="2400" height="330" fill="#166534" fill-opacity="0.05"/>
 
   <!-- Lane separators -->
   <g stroke="#C8D0DC" stroke-width="1">
-    <line x1="0" y1="120"  x2="2400" y2="120"/>
-    <line x1="0" y1="430"  x2="2400" y2="430"/>
-    <line x1="0" y1="660"  x2="2400" y2="660"/>
-    <line x1="0" y1="850"  x2="2400" y2="850"/>
-    <line x1="0" y1="1180" x2="2400" y2="1180"/>
+    <line x1="0" y1="120"  x2="2640" y2="120"/>
+    <line x1="0" y1="430"  x2="2640" y2="430"/>
+    <line x1="0" y1="660"  x2="2640" y2="660"/>
+    <line x1="0" y1="850"  x2="2640" y2="850"/>
+    <line x1="0" y1="1180" x2="2640" y2="1180"/>
   </g>
 
   <!-- Lane labels (left panel) -->
@@ -170,6 +173,20 @@
     <text x="2190" y="257">Agent Bricks</text>
     <rect x="2080" y="274" width="220" height="30" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
     <text x="2190" y="293">Clean Rooms GA</text>
+
+    <!-- 2026 -->
+    <rect x="2320" y="130" width="220" height="30" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="2430" y="149">Serverless workspaces GA</text>
+    <rect x="2320" y="166" width="220" height="30" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="2430" y="185">ABAC GA</text>
+    <rect x="2320" y="202" width="220" height="30" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="2430" y="221">Governed Tags GA</text>
+    <rect x="2320" y="238" width="220" height="30" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="2430" y="257">Data Classification GA</text>
+    <rect x="2320" y="274" width="220" height="30" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="2430" y="293">Catalog Commits GA</text>
+    <rect x="2320" y="310" width="220" height="30" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="2430" y="329">Lakeflow Pipelines Editor GA</text>
   </g>
 
   <!-- ============================================================ -->
@@ -198,6 +215,12 @@
     <text x="2190" y="495">Workflows → Lakeflow Jobs</text>
     <rect x="2080" y="512" width="220" height="30" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
     <text x="2190" y="531">Arcion → Lakeflow Connect</text>
+
+    <!-- 2026 -->
+    <rect x="2320" y="440" width="220" height="30" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="2430" y="459">Vector Search → AI Search</text>
+    <rect x="2320" y="476" width="220" height="30" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="2430" y="495">Simba Spark → Databricks ODBC</text>
   </g>
 
   <!-- ============================================================ -->
@@ -224,6 +247,12 @@
     <text x="2190" y="689">PARTITIONED BY → legacy default</text>
     <rect x="2080" y="706" width="220" height="30" rx="6" fill="#F8E3E3" stroke="#991B1B" stroke-width="1.5"/>
     <text x="2190" y="725">HMS → UC migration push</text>
+
+    <!-- 2026 -->
+    <rect x="2320" y="670" width="220" height="30" rx="6" fill="#F8E3E3" stroke="#991B1B" stroke-width="1.5"/>
+    <text x="2430" y="689">Power BI compat mode removed</text>
+    <rect x="2320" y="706" width="220" height="30" rx="6" fill="#F8E3E3" stroke="#991B1B" stroke-width="1.5"/>
+    <text x="2430" y="725">Legacy Assistant slash commands</text>
   </g>
 
   <!-- ============================================================ -->
@@ -263,8 +292,8 @@
   <!-- ============================================================ -->
   <!-- Multi-rename chains (y=1180 to 1400)                         -->
   <!-- ============================================================ -->
-  <rect x="0" y="1180" width="2400" height="220" fill="#B45309" fill-opacity="0.04"/>
-  <line x1="0" y1="1400" x2="2400" y2="1400" stroke="#C8D0DC" stroke-width="1"/>
+  <rect x="0" y="1180" width="2640" height="220" fill="#B45309" fill-opacity="0.04"/>
+  <line x1="0" y1="1400" x2="2640" y2="1400" stroke="#C8D0DC" stroke-width="1"/>
 
   <text x="40" y="1212" fill="#B45309" font-size="18" font-weight="800">Multi-rename chains</text>
   <text x="240" y="1212" fill="#5A7088" font-size="12">— product lines that were renamed more than once. Pills show name in use; arrows labelled with year of next rename.</text>
@@ -353,5 +382,5 @@
 
   <!-- Footer -->
   <text x="40" y="1490" font-size="11" fill="#5A7088">Source: companion docs in /Services/* (per-product L100-L400). See product-evolution.md for full tables.</text>
-  <text x="2360" y="1490" font-size="11" fill="#5A7088" text-anchor="end">Approximate timing; some events span quarters around year boundaries.</text>
+  <text x="2600" y="1490" font-size="11" fill="#5A7088" text-anchor="end">Approximate timing; some events span quarters around year boundaries.</text>
 </svg>
