@@ -15,30 +15,25 @@
   <rect width="2400" height="304" fill="url(#bg)"/>
   <rect x="0" y="0" width="2400" height="80" fill="url(#headerBg)"/>
   <text x="40" y="44" fill="#FFFFFF" font-size="28" font-weight="700">AI/BI (Dashboards &amp; Genie) <tspan fill="#9CB0CC" font-size="18" font-weight="400">— feature timeline</tspan></text>
-  <text x="40" y="68" fill="#9CB0CC" font-size="13">3 events  ·  Oct 2025 → Dec 2025  ·  data through 2025-12-18</text>
+  <text x="40" y="68" fill="#9CB0CC" font-size="13">2 events  ·  Oct 2025 → Nov 2025  ·  data through 2025-11-14</text>
   <rect x="2270" y="22" width="92" height="28" fill="#FF3621" rx="4"/><text x="2316" y="41" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">aibi</text>
   <g font-size="14" font-weight="600" fill="#0B1E36" text-anchor="middle">
-    <text x="440.0" y="124">Oct 25</text>
-    <text x="1200.0" y="124">Nov 25</text>
-    <text x="1960.0" y="124">Dec 25</text>
+    <text x="630.0" y="124">Oct 25</text>
+    <text x="1770.0" y="124">Nov 25</text>
   </g>
   <g stroke="#DDE3EB" stroke-width="1">
     <line x1="60.0" y1="130" x2="60.0" y2="194"/>
-    <line x1="820.0" y1="130" x2="820.0" y2="194"/>
-    <line x1="1580.0" y1="130" x2="1580.0" y2="194"/>
+    <line x1="1200.0" y1="130" x2="1200.0" y2="194"/>
     <line x1="2340.0" y1="130" x2="2340.0" y2="194"/>
   </g>
   <rect x="0" y="130" width="2400" height="64" fill="#0B1E36" fill-opacity="0.02"/>
   <g font-size="11" fill="#0B1E36">
-    <rect x="280.0" y="144" width="320.0" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="440.0" y="158" text-anchor="middle" font-weight="600">Dashboard and Genie spaces tagging (Public Prev…</text>
-    <text x="440.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">10/16  ·  Public Preview</text>
-    <rect x="1040.0" y="144" width="320.0" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="1200.0" y="158" text-anchor="middle" font-weight="600">Connect Genie spaces to Microsoft Copilot Studi…</text>
-    <text x="1200.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">11/14  ·  Public Preview</text>
-    <rect x="1800.0" y="144" width="320.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1960.0" y="158" text-anchor="middle" font-weight="600">Lakebase Autoscaling metrics dashboard</text>
-    <text x="1960.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">12/18  ·  Update</text>
+    <rect x="470.0" y="144" width="320.0" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="630.0" y="158" text-anchor="middle" font-weight="600">Dashboard and Genie spaces tagging (Public Prev…</text>
+    <text x="630.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">10/16  ·  Public Preview</text>
+    <rect x="1610.0" y="144" width="320.0" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="1770.0" y="158" text-anchor="middle" font-weight="600">Connect Genie spaces to Microsoft Copilot Studi…</text>
+    <text x="1770.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">11/14  ·  Public Preview</text>
   </g>
   <g font-size="13" fill="#0B1E36">
     <text x="40" y="214" font-weight="700" font-size="14">Status</text>

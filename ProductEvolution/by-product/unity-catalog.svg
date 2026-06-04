@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 412" width="2400" height="412" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 592" width="2400" height="592" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
 
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
@@ -12,10 +12,10 @@
     </linearGradient>
   </defs>
 
-  <rect width="2400" height="412" fill="url(#bg)"/>
+  <rect width="2400" height="592" fill="url(#bg)"/>
   <rect x="0" y="0" width="2400" height="80" fill="url(#headerBg)"/>
   <text x="40" y="44" fill="#FFFFFF" font-size="28" font-weight="700">Unity Catalog <tspan fill="#9CB0CC" font-size="18" font-weight="400">— feature timeline</tspan></text>
-  <text x="40" y="68" fill="#9CB0CC" font-size="13">22 events  ·  Jun 2025 → Jun 2026  ·  data through 2026-06-03</text>
+  <text x="40" y="68" fill="#9CB0CC" font-size="13">38 events  ·  Jun 2025 → Jun 2026  ·  data through 2026-06-01</text>
   <rect x="2270" y="22" width="92" height="28" fill="#FF3621" rx="4"/><text x="2316" y="41" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">unity-catalog</text>
   <g font-size="14" font-weight="600" fill="#0B1E36" text-anchor="middle">
     <text x="147.7" y="124">Jun 25</text>
@@ -33,68 +33,101 @@
     <text x="2252.3" y="124">Jun 26</text>
   </g>
   <g stroke="#DDE3EB" stroke-width="1">
-    <line x1="60.0" y1="130" x2="60.0" y2="302"/>
-    <line x1="235.4" y1="130" x2="235.4" y2="302"/>
-    <line x1="410.8" y1="130" x2="410.8" y2="302"/>
-    <line x1="586.2" y1="130" x2="586.2" y2="302"/>
-    <line x1="761.5" y1="130" x2="761.5" y2="302"/>
-    <line x1="936.9" y1="130" x2="936.9" y2="302"/>
-    <line x1="1112.3" y1="130" x2="1112.3" y2="302"/>
-    <line x1="1287.7" y1="130" x2="1287.7" y2="302"/>
-    <line x1="1463.1" y1="130" x2="1463.1" y2="302"/>
-    <line x1="1638.5" y1="130" x2="1638.5" y2="302"/>
-    <line x1="1813.8" y1="130" x2="1813.8" y2="302"/>
-    <line x1="1989.2" y1="130" x2="1989.2" y2="302"/>
-    <line x1="2164.6" y1="130" x2="2164.6" y2="302"/>
-    <line x1="2340.0" y1="130" x2="2340.0" y2="302"/>
+    <line x1="60.0" y1="130" x2="60.0" y2="482"/>
+    <line x1="235.4" y1="130" x2="235.4" y2="482"/>
+    <line x1="410.8" y1="130" x2="410.8" y2="482"/>
+    <line x1="586.2" y1="130" x2="586.2" y2="482"/>
+    <line x1="761.5" y1="130" x2="761.5" y2="482"/>
+    <line x1="936.9" y1="130" x2="936.9" y2="482"/>
+    <line x1="1112.3" y1="130" x2="1112.3" y2="482"/>
+    <line x1="1287.7" y1="130" x2="1287.7" y2="482"/>
+    <line x1="1463.1" y1="130" x2="1463.1" y2="482"/>
+    <line x1="1638.5" y1="130" x2="1638.5" y2="482"/>
+    <line x1="1813.8" y1="130" x2="1813.8" y2="482"/>
+    <line x1="1989.2" y1="130" x2="1989.2" y2="482"/>
+    <line x1="2164.6" y1="130" x2="2164.6" y2="482"/>
+    <line x1="2340.0" y1="130" x2="2340.0" y2="482"/>
   </g>
-  <rect x="0" y="130" width="2400" height="172" fill="#0B1E36" fill-opacity="0.02"/>
+  <rect x="0" y="130" width="2400" height="352" fill="#0B1E36" fill-opacity="0.02"/>
   <g font-size="11" fill="#0B1E36">
     <rect x="68.0" y="144" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
     <text x="147.7" y="158" text-anchor="middle" font-weight="600">Bring your own data lin…</text>
     <text x="147.7" y="170" text-anchor="middle" font-size="9" fill="#5A7088">6/27  ·  Public Preview</text>
-    <rect x="243.4" y="144" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="323.1" y="158" text-anchor="middle" font-weight="600">New columns available i…</text>
-    <text x="323.1" y="170" text-anchor="middle" font-size="9" fill="#5A7088">7/24  ·  Update</text>
-    <rect x="418.8" y="144" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="498.5" y="158" text-anchor="middle" font-weight="600">Column masks now retain…</text>
-    <text x="498.5" y="170" text-anchor="middle" font-size="9" fill="#5A7088">8/12  ·  Update</text>
+    <rect x="68.0" y="180" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
+    <text x="147.7" y="194" text-anchor="middle" font-weight="600">Cross-platform view sha…</text>
+    <text x="147.7" y="206" text-anchor="middle" font-size="9" fill="#5A7088">6/9  ·  GA</text>
+    <rect x="68.0" y="216" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="147.7" y="230" text-anchor="middle" font-weight="600">Tag policies is in Beta</text>
+    <text x="147.7" y="242" text-anchor="middle" font-size="9" fill="#5A7088">6/9  ·  Beta</text>
+    <rect x="68.0" y="252" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="147.7" y="266" text-anchor="middle" font-weight="600">Salesforce Data Cloud F…</text>
+    <text x="147.7" y="278" text-anchor="middle" font-size="9" fill="#5A7088">6/4  ·  Public Preview</text>
+    <rect x="243.4" y="144" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
+    <text x="323.1" y="158" text-anchor="middle" font-weight="600">Sharing streaming table…</text>
+    <text x="323.1" y="170" text-anchor="middle" font-size="9" fill="#5A7088">7/30  ·  GA</text>
+    <rect x="418.8" y="144" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="498.5" y="158" text-anchor="middle" font-weight="600">Governed tags are Publi…</text>
+    <text x="498.5" y="170" text-anchor="middle" font-size="9" fill="#5A7088">8/26  ·  Public Preview</text>
+    <rect x="418.8" y="180" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
+    <text x="498.5" y="194" text-anchor="middle" font-weight="600">Salesforce Data Cloud F…</text>
+    <text x="498.5" y="206" text-anchor="middle" font-size="9" fill="#5A7088">8/22  ·  GA</text>
+    <rect x="418.8" y="216" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="498.5" y="230" text-anchor="middle" font-weight="600">Column masks now retain…</text>
+    <text x="498.5" y="242" text-anchor="middle" font-size="9" fill="#5A7088">8/12  ·  Update</text>
+    <rect x="418.8" y="252" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="498.5" y="266" text-anchor="middle" font-weight="600">Path credential vending…</text>
+    <text x="498.5" y="278" text-anchor="middle" font-size="9" fill="#5A7088">8/8  ·  Public Preview</text>
     <rect x="594.2" y="144" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
     <text x="673.8" y="158" text-anchor="middle" font-weight="600">Data classification sys…</text>
     <text x="673.8" y="170" text-anchor="middle" font-size="9" fill="#5A7088">9/30  ·  Beta</text>
-    <rect x="594.2" y="180" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="673.8" y="194" text-anchor="middle" font-weight="600">MLflow metadata is now…</text>
-    <text x="673.8" y="206" text-anchor="middle" font-size="9" fill="#5A7088">9/5  ·  Public Preview</text>
+    <rect x="594.2" y="180" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="673.8" y="194" text-anchor="middle" font-weight="600">Mount Delta shares to a…</text>
+    <text x="673.8" y="206" text-anchor="middle" font-size="9" fill="#5A7088">9/12  ·  Update</text>
     <rect x="594.2" y="216" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
     <text x="673.8" y="230" text-anchor="middle" font-weight="600">Tables backed by defaul…</text>
     <text x="673.8" y="242" text-anchor="middle" font-size="9" fill="#5A7088">9/2  ·  Beta</text>
-    <rect x="944.9" y="144" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1024.6" y="158" text-anchor="middle" font-weight="600">Delta Sharing views aut…</text>
-    <text x="1024.6" y="170" text-anchor="middle" font-size="9" fill="#5A7088">11/17  ·  Update</text>
+    <rect x="769.5" y="144" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="849.2" y="158" text-anchor="middle" font-weight="600">Data Classification (Pu…</text>
+    <text x="849.2" y="170" text-anchor="middle" font-size="9" fill="#5A7088">10/13  ·  Public Preview</text>
+    <rect x="769.5" y="180" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="849.2" y="194" text-anchor="middle" font-weight="600">The billable usage tabl…</text>
+    <text x="849.2" y="206" text-anchor="middle" font-size="9" fill="#5A7088">10/9  ·  Update</text>
+    <rect x="769.5" y="216" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="849.2" y="230" text-anchor="middle" font-weight="600">Certification status sy…</text>
+    <text x="849.2" y="242" text-anchor="middle" font-size="9" fill="#5A7088">10/6  ·  Public Preview</text>
+    <rect x="944.9" y="144" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="1024.6" y="158" text-anchor="middle" font-weight="600">Convert foreign tables…</text>
+    <text x="1024.6" y="170" text-anchor="middle" font-size="9" fill="#5A7088">11/13  ·  Public Preview</text>
     <rect x="944.9" y="180" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="1024.6" y="194" text-anchor="middle" font-weight="600">Convert foreign tables…</text>
-    <text x="1024.6" y="206" text-anchor="middle" font-size="9" fill="#5A7088">11/13  ·  Public Preview</text>
-    <rect x="944.9" y="216" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="1024.6" y="230" text-anchor="middle" font-weight="600">Attribute-based access…</text>
-    <text x="1024.6" y="242" text-anchor="middle" font-size="9" fill="#5A7088">11/3  ·  Public Preview</text>
-    <rect x="944.9" y="252" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1024.6" y="266" text-anchor="middle" font-weight="600">Audit logs for request-…</text>
-    <text x="1024.6" y="278" text-anchor="middle" font-size="9" fill="#5A7088">11/3  ·  Update</text>
-    <rect x="1471.1" y="144" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1550.8" y="158" text-anchor="middle" font-weight="600">File events enabled by…</text>
-    <text x="1550.8" y="170" text-anchor="middle" font-size="9" fill="#5A7088">2/12  ·  Update</text>
-    <rect x="1471.1" y="180" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="1550.8" y="194" text-anchor="middle" font-weight="600">Decrypt query history s…</text>
-    <text x="1550.8" y="206" text-anchor="middle" font-size="9" fill="#5A7088">2/5  ·  Public Preview</text>
+    <text x="1024.6" y="194" text-anchor="middle" font-weight="600">Attribute-based access…</text>
+    <text x="1024.6" y="206" text-anchor="middle" font-size="9" fill="#5A7088">11/3  ·  Public Preview</text>
+    <rect x="944.9" y="216" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="1024.6" y="230" text-anchor="middle" font-weight="600">Audit logs for request-…</text>
+    <text x="1024.6" y="242" text-anchor="middle" font-size="9" fill="#5A7088">11/3  ·  Update</text>
+    <rect x="1471.1" y="144" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="1550.8" y="158" text-anchor="middle" font-weight="600">Discover page and domai…</text>
+    <text x="1550.8" y="170" text-anchor="middle" font-size="9" fill="#5A7088">2/18  ·  Beta</text>
+    <rect x="1471.1" y="180" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="1550.8" y="194" text-anchor="middle" font-weight="600">File events enabled by…</text>
+    <text x="1550.8" y="206" text-anchor="middle" font-size="9" fill="#5A7088">2/12  ·  Update</text>
+    <rect x="1471.1" y="216" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="1550.8" y="230" text-anchor="middle" font-weight="600">Data Quality Monitoring…</text>
+    <text x="1550.8" y="242" text-anchor="middle" font-size="9" fill="#5A7088">2/2  ·  Public Preview</text>
     <rect x="1646.5" y="144" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
     <text x="1726.2" y="158" text-anchor="middle" font-weight="600">New fields in lineage s…</text>
     <text x="1726.2" y="170" text-anchor="middle" font-size="9" fill="#5A7088">3/25  ·  Update</text>
-    <rect x="1646.5" y="180" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1726.2" y="194" text-anchor="middle" font-weight="600">ABAC policy functions n…</text>
-    <text x="1726.2" y="206" text-anchor="middle" font-size="9" fill="#5A7088">3/13  ·  Update</text>
-    <rect x="1646.5" y="216" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1726.2" y="230" text-anchor="middle" font-weight="600">Data quality monitoring…</text>
-    <text x="1726.2" y="242" text-anchor="middle" font-size="9" fill="#5A7088">3/12  ·  Update</text>
+    <rect x="1646.5" y="180" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="1726.2" y="194" text-anchor="middle" font-weight="600">Create alerts for anoma…</text>
+    <text x="1726.2" y="206" text-anchor="middle" font-size="9" fill="#5A7088">3/19  ·  Beta</text>
+    <rect x="1646.5" y="216" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="1726.2" y="230" text-anchor="middle" font-weight="600">Health indicators for t…</text>
+    <text x="1726.2" y="242" text-anchor="middle" font-size="9" fill="#5A7088">3/13  ·  Public Preview</text>
+    <rect x="1646.5" y="252" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="1726.2" y="266" text-anchor="middle" font-weight="600">ABAC policy functions n…</text>
+    <text x="1726.2" y="278" text-anchor="middle" font-size="9" fill="#5A7088">3/13  ·  Update</text>
+    <rect x="1646.5" y="288" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="1726.2" y="302" text-anchor="middle" font-weight="600">Data quality monitoring…</text>
+    <text x="1726.2" y="314" text-anchor="middle" font-size="9" fill="#5A7088">3/12  ·  Update</text>
     <rect x="1821.8" y="144" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
     <text x="1901.5" y="158" text-anchor="middle" font-weight="600">Attribute-based access…</text>
     <text x="1901.5" y="170" text-anchor="middle" font-size="9" fill="#5A7088">4/28  ·  GA</text>
@@ -102,33 +135,48 @@
     <text x="1901.5" y="194" text-anchor="middle" font-weight="600">Tag Unity Catalog funct…</text>
     <text x="1901.5" y="206" text-anchor="middle" font-size="9" fill="#5A7088">4/28  ·  Update</text>
     <rect x="1821.8" y="216" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="1901.5" y="230" text-anchor="middle" font-weight="600">Create and write to Uni…</text>
-    <text x="1901.5" y="242" text-anchor="middle" font-size="9" fill="#5A7088">4/14  ·  Beta</text>
-    <rect x="1997.2" y="144" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="2076.9" y="158" text-anchor="middle" font-weight="600">Instance events and ins…</text>
-    <text x="2076.9" y="170" text-anchor="middle" font-size="9" fill="#5A7088">5/21  ·  Public Preview</text>
-    <rect x="1997.2" y="180" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="2076.9" y="194" text-anchor="middle" font-weight="600">Configure an additional…</text>
-    <text x="2076.9" y="206" text-anchor="middle" font-size="9" fill="#5A7088">5/14  ·  Update</text>
-    <rect x="1997.2" y="216" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="2076.9" y="230" text-anchor="middle" font-weight="600">Catalog commits are now…</text>
-    <text x="2076.9" y="242" text-anchor="middle" font-size="9" fill="#5A7088">5/8  ·  GA</text>
-    <rect x="2172.6" y="144" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="2252.3" y="158" text-anchor="middle" font-weight="600">Table update triggers o…</text>
-    <text x="2252.3" y="170" text-anchor="middle" font-size="9" fill="#5A7088">6/3  ·  Beta</text>
+    <text x="1901.5" y="230" text-anchor="middle" font-weight="600">Recently Resolved Incid…</text>
+    <text x="1901.5" y="242" text-anchor="middle" font-size="9" fill="#5A7088">4/27  ·  Beta</text>
+    <rect x="1821.8" y="252" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="1901.5" y="266" text-anchor="middle" font-weight="600">Language selector for A…</text>
+    <text x="1901.5" y="278" text-anchor="middle" font-size="9" fill="#5A7088">4/22  ·  Update</text>
+    <rect x="1821.8" y="288" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
+    <text x="1901.5" y="302" text-anchor="middle" font-weight="600">Databricks Data Classif…</text>
+    <text x="1901.5" y="314" text-anchor="middle" font-size="9" fill="#5A7088">4/20  ·  GA</text>
+    <rect x="1821.8" y="324" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
+    <text x="1901.5" y="338" text-anchor="middle" font-weight="600">Altering a catalog or s…</text>
+    <text x="1901.5" y="350" text-anchor="middle" font-size="9" fill="#5A7088">4/17  ·  GA</text>
+    <rect x="1821.8" y="360" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="1901.5" y="374" text-anchor="middle" font-weight="600">Create and write to Uni…</text>
+    <text x="1901.5" y="386" text-anchor="middle" font-size="9" fill="#5A7088">4/14  ·  Beta</text>
+    <rect x="1821.8" y="396" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="1901.5" y="410" text-anchor="middle" font-weight="600">SQL reference documenta…</text>
+    <text x="1901.5" y="422" text-anchor="middle" font-size="9" fill="#5A7088">4/13  ·  Update</text>
+    <rect x="1821.8" y="432" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
+    <text x="1901.5" y="446" text-anchor="middle" font-weight="600">Governed tags are gener…</text>
+    <text x="1901.5" y="458" text-anchor="middle" font-size="9" fill="#5A7088">4/2  ·  GA</text>
+    <rect x="1997.2" y="144" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="2076.9" y="158" text-anchor="middle" font-weight="600">Cross-engine attribute-…</text>
+    <text x="2076.9" y="170" text-anchor="middle" font-size="9" fill="#5A7088">5/28  ·  Beta</text>
+    <rect x="1997.2" y="180" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
+    <text x="2076.9" y="194" text-anchor="middle" font-weight="600">Catalog commits are now…</text>
+    <text x="2076.9" y="206" text-anchor="middle" font-size="9" fill="#5A7088">5/8  ·  GA</text>
+    <rect x="2172.6" y="144" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="2252.3" y="158" text-anchor="middle" font-weight="600">Column popularity is no…</text>
+    <text x="2252.3" y="170" text-anchor="middle" font-size="9" fill="#5A7088">6/1  ·  Update</text>
   </g>
   <g font-size="13" fill="#0B1E36">
-    <text x="40" y="322" font-weight="700" font-size="14">Status</text>
-    <rect x="130" y="306" width="20" height="20" rx="4" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="158" y="322">GA</text>
-    <rect x="202" y="306" width="20" height="20" rx="4" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="230" y="322">Public Preview</text>
-    <rect x="370" y="306" width="20" height="20" rx="4" fill="#FDE8E0" stroke="#9A3412" stroke-width="1.5"/>
-    <text x="398" y="322">Private Preview</text>
-    <rect x="546" y="306" width="20" height="20" rx="4" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="574" y="322">Beta</text>
-    <rect x="634" y="306" width="20" height="20" rx="4" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="662" y="322">Update</text>
+    <text x="40" y="502" font-weight="700" font-size="14">Status</text>
+    <rect x="130" y="486" width="20" height="20" rx="4" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
+    <text x="158" y="502">GA</text>
+    <rect x="202" y="486" width="20" height="20" rx="4" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="230" y="502">Public Preview</text>
+    <rect x="370" y="486" width="20" height="20" rx="4" fill="#FDE8E0" stroke="#9A3412" stroke-width="1.5"/>
+    <text x="398" y="502">Private Preview</text>
+    <rect x="546" y="486" width="20" height="20" rx="4" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="574" y="502">Beta</text>
+    <rect x="634" y="486" width="20" height="20" rx="4" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="662" y="502">Update</text>
   </g>
-  <text x="40" y="400" font-size="11" fill="#5A7088">Source: docs.databricks.com/aws/en/release-notes/product/  ·  classified into "unity-catalog" bucket  ·  generated by feature-timeline.py</text>
+  <text x="40" y="580" font-size="11" fill="#5A7088">Source: docs.databricks.com/aws/en/release-notes/product/  ·  classified into "unity-catalog" bucket  ·  generated by feature-timeline.py</text>
 </svg>

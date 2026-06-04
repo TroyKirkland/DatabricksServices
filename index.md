@@ -76,17 +76,17 @@ GA / Public Preview / Beta / Update events for each product bucket, scraped from
 
 | Product | Events | Covers |
 |---|---:|---|
-| [Mosaic AI](./ProductEvolution/by-product/mosaic-ai.png) | 59 | Model Serving · Vector Search · FMAPI · Agent Bricks · Gateway · MLflow · Feature Eng |
-| [Workspace & Notebooks](./ProductEvolution/by-product/workspace.png) | 22 | Notebooks · Git folders · workspace files · Excel/Sheets · unified runs |
-| [Unity Catalog](./ProductEvolution/by-product/unity-catalog.png) | 20 | Governance · Volumes · Clean Rooms · Delta Sharing · Catalog Commits · system tables |
-| [Compute & Runtime](./ProductEvolution/by-product/compute.png) | 20 | DBR · Photon · serverless · Databricks Connect · access modes · GPU |
-| [Lakebase](./ProductEvolution/by-product/lakebase.png) | 20 | Managed Postgres · autoscale · branching · Lakehouse Sync |
-| [Lakeflow](./ProductEvolution/by-product/lakeflow.png) | 16 | Jobs (was Workflows) · SDP/LDP (was DLT) · Connect · Auto Loader · Zerobus |
-| [Security & Networking](./ProductEvolution/by-product/security.png) | 12 | Auth · PrivateLink · NCC · audit · identity management · PAT |
-| [Databricks SQL](./ProductEvolution/by-product/databricks-sql.png) | 11 | SQL Warehouses · alerts · Statement Execution · AI functions · materialized views |
-| [Delta Lake](./ProductEvolution/by-product/delta-lake.png) | 8 | Liquid clustering · Predictive Optimization · Deletion Vectors · UniForm · CDF |
-| [AI/BI](./ProductEvolution/by-product/aibi.png) | 3 | AI/BI Dashboards (was Lakeview) · AI/BI Genie (was Lakehouse IQ) |
-| [Apps & Ecosystem](./ProductEvolution/by-product/apps-ecosystem.png) | 3 | Databricks Apps · Asset Bundles · Marketplace |
+| [Mosaic AI](./ProductEvolution/by-product/mosaic-ai.png) | 86 | Model Serving · Vector Search · FMAPI · Agent Bricks · Gateway · MLflow · Feature Eng |
+| [Lakeflow](./ProductEvolution/by-product/lakeflow.png) | 57 | Jobs (was Workflows) · SDP/LDP (was DLT) · Connect · Auto Loader · Zerobus |
+| [Unity Catalog](./ProductEvolution/by-product/unity-catalog.png) | 38 | Governance · Volumes · Clean Rooms · Delta Sharing · Catalog Commits · system tables |
+| [Workspace & Notebooks](./ProductEvolution/by-product/workspace.png) | 37 | Notebooks · Git folders · workspace files · Excel/Sheets · unified runs |
+| [Security & Networking](./ProductEvolution/by-product/security.png) | 29 | Auth · PrivateLink · NCC · audit · identity management · PAT |
+| [Compute & Runtime](./ProductEvolution/by-product/compute.png) | 28 | DBR · Photon · serverless · Databricks Connect · access modes · GPU |
+| [Lakebase](./ProductEvolution/by-product/lakebase.png) | 27 | Managed Postgres · autoscale · branching · Lakehouse Sync |
+| [Databricks SQL](./ProductEvolution/by-product/databricks-sql.png) | 23 | SQL Warehouses · alerts · Statement Execution · AI functions · materialized views |
+| [Delta Lake](./ProductEvolution/by-product/delta-lake.png) | 9 | Liquid clustering · Predictive Optimization · Deletion Vectors · UniForm · CDF |
+| [Apps & Ecosystem](./ProductEvolution/by-product/apps-ecosystem.png) | 4 | Databricks Apps · Asset Bundles · Marketplace |
+| [AI/BI](./ProductEvolution/by-product/aibi.png) | 2 | AI/BI Dashboards (was Lakeview) · AI/BI Genie (was Lakehouse IQ) |
 
 Refresh with `ProductEvolution/refresh.sh`. Pipeline: [`feature-scraper.py`](./ProductEvolution/feature-scraper.py) → [`feature-classifier.py`](./ProductEvolution/feature-classifier.py) → [`feature-timeline.py`](./ProductEvolution/feature-timeline.py). Raw JSON: [`features-classified.json`](./ProductEvolution/features-classified.json).
 

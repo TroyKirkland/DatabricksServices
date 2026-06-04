@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 880" width="2400" height="880" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 304" width="2400" height="304" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
 
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
@@ -12,459 +12,68 @@
     </linearGradient>
   </defs>
 
-  <rect width="2400" height="880" fill="url(#bg)"/>
+  <rect width="2400" height="304" fill="url(#bg)"/>
   <rect x="0" y="0" width="2400" height="80" fill="url(#headerBg)"/>
   <text x="40" y="44" fill="#FFFFFF" font-size="28" font-weight="700">Other <tspan fill="#9CB0CC" font-size="18" font-weight="400">— feature timeline</tspan></text>
-  <text x="40" y="68" fill="#9CB0CC" font-size="13">134 events  ·  Jun 2025 → Jun 2026  ·  data through 2026-06-01</text>
+  <text x="40" y="68" fill="#9CB0CC" font-size="13">5 events  ·  Jul 2025 → May 2026  ·  data through 2026-05-21</text>
   <rect x="2270" y="22" width="92" height="28" fill="#FF3621" rx="4"/><text x="2316" y="41" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">other</text>
   <g font-size="14" font-weight="600" fill="#0B1E36" text-anchor="middle">
-    <text x="147.7" y="124">Jun 25</text>
-    <text x="323.1" y="124">Jul 25</text>
-    <text x="498.5" y="124">Aug 25</text>
-    <text x="673.8" y="124">Sep 25</text>
-    <text x="849.2" y="124">Oct 25</text>
-    <text x="1024.6" y="124">Nov 25</text>
+    <text x="163.6" y="124">Jul 25</text>
+    <text x="370.9" y="124">Aug 25</text>
+    <text x="578.2" y="124">Sep 25</text>
+    <text x="785.5" y="124">Oct 25</text>
+    <text x="992.7" y="124">Nov 25</text>
     <text x="1200.0" y="124">Dec 25</text>
-    <text x="1375.4" y="124">Jan 26</text>
-    <text x="1550.8" y="124">Feb 26</text>
-    <text x="1726.2" y="124">Mar 26</text>
-    <text x="1901.5" y="124">Apr 26</text>
-    <text x="2076.9" y="124">May 26</text>
-    <text x="2252.3" y="124">Jun 26</text>
+    <text x="1407.3" y="124">Jan 26</text>
+    <text x="1614.5" y="124">Feb 26</text>
+    <text x="1821.8" y="124">Mar 26</text>
+    <text x="2029.1" y="124">Apr 26</text>
+    <text x="2236.4" y="124">May 26</text>
   </g>
   <g stroke="#DDE3EB" stroke-width="1">
-    <line x1="60.0" y1="130" x2="60.0" y2="770"/>
-    <line x1="235.4" y1="130" x2="235.4" y2="770"/>
-    <line x1="410.8" y1="130" x2="410.8" y2="770"/>
-    <line x1="586.2" y1="130" x2="586.2" y2="770"/>
-    <line x1="761.5" y1="130" x2="761.5" y2="770"/>
-    <line x1="936.9" y1="130" x2="936.9" y2="770"/>
-    <line x1="1112.3" y1="130" x2="1112.3" y2="770"/>
-    <line x1="1287.7" y1="130" x2="1287.7" y2="770"/>
-    <line x1="1463.1" y1="130" x2="1463.1" y2="770"/>
-    <line x1="1638.5" y1="130" x2="1638.5" y2="770"/>
-    <line x1="1813.8" y1="130" x2="1813.8" y2="770"/>
-    <line x1="1989.2" y1="130" x2="1989.2" y2="770"/>
-    <line x1="2164.6" y1="130" x2="2164.6" y2="770"/>
-    <line x1="2340.0" y1="130" x2="2340.0" y2="770"/>
+    <line x1="60.0" y1="130" x2="60.0" y2="194"/>
+    <line x1="267.3" y1="130" x2="267.3" y2="194"/>
+    <line x1="474.5" y1="130" x2="474.5" y2="194"/>
+    <line x1="681.8" y1="130" x2="681.8" y2="194"/>
+    <line x1="889.1" y1="130" x2="889.1" y2="194"/>
+    <line x1="1096.4" y1="130" x2="1096.4" y2="194"/>
+    <line x1="1303.6" y1="130" x2="1303.6" y2="194"/>
+    <line x1="1510.9" y1="130" x2="1510.9" y2="194"/>
+    <line x1="1718.2" y1="130" x2="1718.2" y2="194"/>
+    <line x1="1925.5" y1="130" x2="1925.5" y2="194"/>
+    <line x1="2132.7" y1="130" x2="2132.7" y2="194"/>
+    <line x1="2340.0" y1="130" x2="2340.0" y2="194"/>
   </g>
-  <rect x="0" y="130" width="2400" height="640" fill="#0B1E36" fill-opacity="0.02"/>
+  <rect x="0" y="130" width="2400" height="64" fill="#0B1E36" fill-opacity="0.02"/>
   <g font-size="11" fill="#0B1E36">
-    <rect x="68.0" y="144" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="147.7" y="158" text-anchor="middle" font-weight="600">New Databricks JDBC Dri…</text>
-    <text x="147.7" y="170" text-anchor="middle" font-size="9" fill="#5A7088">6/26  ·  Update</text>
-    <rect x="68.0" y="180" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="147.7" y="194" text-anchor="middle" font-weight="600">File arrival triggers w…</text>
-    <text x="147.7" y="206" text-anchor="middle" font-size="9" fill="#5A7088">6/25  ·  GA</text>
-    <rect x="68.0" y="216" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="147.7" y="230" text-anchor="middle" font-weight="600">Expanded feature suppor…</text>
-    <text x="147.7" y="242" text-anchor="middle" font-size="9" fill="#5A7088">6/20  ·  Update</text>
-    <rect x="68.0" y="252" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="147.7" y="266" text-anchor="middle" font-weight="600">Jobs &amp; Pipelines in the…</text>
-    <text x="147.7" y="278" text-anchor="middle" font-size="9" fill="#5A7088">6/18  ·  Update</text>
-    <rect x="68.0" y="288" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="147.7" y="302" text-anchor="middle" font-weight="600">Deployment jobs (Public…</text>
-    <text x="147.7" y="314" text-anchor="middle" font-size="9" fill="#5A7088">6/10  ·  Public Preview</text>
-    <rect x="68.0" y="324" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="147.7" y="338" text-anchor="middle" font-weight="600">Serverless performance…</text>
-    <text x="147.7" y="350" text-anchor="middle" font-size="9" fill="#5A7088">6/10  ·  GA</text>
-    <rect x="68.0" y="360" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="147.7" y="374" text-anchor="middle" font-weight="600">Model Context Protocol…</text>
-    <text x="147.7" y="386" text-anchor="middle" font-size="9" fill="#5A7088">6/10  ·  Beta</text>
-    <rect x="68.0" y="396" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="147.7" y="410" text-anchor="middle" font-weight="600">Cross-platform view sha…</text>
-    <text x="147.7" y="422" text-anchor="middle" font-size="9" fill="#5A7088">6/9  ·  GA</text>
-    <rect x="68.0" y="432" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="147.7" y="446" text-anchor="middle" font-weight="600">Tag policies is in Beta</text>
-    <text x="147.7" y="458" text-anchor="middle" font-size="9" fill="#5A7088">6/9  ·  Beta</text>
-    <rect x="68.0" y="468" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="147.7" y="482" text-anchor="middle" font-weight="600">New consumer entitlemen…</text>
-    <text x="147.7" y="494" text-anchor="middle" font-size="9" fill="#5A7088">6/5  ·  GA</text>
-    <rect x="68.0" y="504" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="147.7" y="518" text-anchor="middle" font-weight="600">Salesforce Data Cloud F…</text>
-    <text x="147.7" y="530" text-anchor="middle" font-size="9" fill="#5A7088">6/4  ·  Public Preview</text>
-    <rect x="243.4" y="144" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="323.1" y="158" text-anchor="middle" font-weight="600">Synced tables are now m…</text>
-    <text x="323.1" y="170" text-anchor="middle" font-size="9" fill="#5A7088">7/31  ·  Update</text>
-    <rect x="243.4" y="180" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="323.1" y="194" text-anchor="middle" font-weight="600">Disable DBFS root and m…</text>
-    <text x="323.1" y="206" text-anchor="middle" font-size="9" fill="#5A7088">7/28  ·  Public Preview</text>
-    <rect x="243.4" y="216" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="323.1" y="230" text-anchor="middle" font-weight="600">Dynamic partition overw…</text>
-    <text x="323.1" y="242" text-anchor="middle" font-size="9" fill="#5A7088">7/23  ·  Public Preview</text>
-    <rect x="243.4" y="252" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="323.1" y="266" text-anchor="middle" font-weight="600">Selectively replace dat…</text>
-    <text x="323.1" y="278" text-anchor="middle" font-size="9" fill="#5A7088">7/23  ·  Public Preview</text>
-    <rect x="243.4" y="288" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="323.1" y="302" text-anchor="middle" font-weight="600">Databricks documentatio…</text>
-    <text x="323.1" y="314" text-anchor="middle" font-size="9" fill="#5A7088">7/16  ·  Update</text>
-    <rect x="243.4" y="324" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="323.1" y="338" text-anchor="middle" font-weight="600">Simplified compute form…</text>
-    <text x="323.1" y="350" text-anchor="middle" font-size="9" fill="#5A7088">7/15  ·  Update</text>
-    <rect x="243.4" y="360" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="323.1" y="374" text-anchor="middle" font-weight="600">Enhanced Security and C…</text>
-    <text x="323.1" y="386" text-anchor="middle" font-size="9" fill="#5A7088">7/11  ·  Update</text>
-    <rect x="243.4" y="396" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="323.1" y="410" text-anchor="middle" font-weight="600">Git support for alerts</text>
-    <text x="323.1" y="422" text-anchor="middle" font-size="9" fill="#5A7088">7/11  ·  Update</text>
-    <rect x="243.4" y="432" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="323.1" y="446" text-anchor="middle" font-weight="600">Expanded feature suppor…</text>
-    <text x="323.1" y="458" text-anchor="middle" font-size="9" fill="#5A7088">7/11  ·  Update</text>
-    <rect x="418.8" y="144" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="498.5" y="158" text-anchor="middle" font-weight="600">Account SCIM 2.0 updates</text>
-    <text x="498.5" y="170" text-anchor="middle" font-size="9" fill="#5A7088">8/29  ·  Update</text>
-    <rect x="418.8" y="180" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="498.5" y="194" text-anchor="middle" font-weight="600">Admins can now manage a…</text>
-    <text x="498.5" y="206" text-anchor="middle" font-size="9" fill="#5A7088">8/28  ·  Public Preview</text>
-    <rect x="418.8" y="216" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="498.5" y="230" text-anchor="middle" font-weight="600">External MCP servers ar…</text>
-    <text x="498.5" y="242" text-anchor="middle" font-size="9" fill="#5A7088">8/28  ·  Beta</text>
-    <rect x="418.8" y="252" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="498.5" y="266" text-anchor="middle" font-weight="600">Governed tags are Publi…</text>
-    <text x="498.5" y="278" text-anchor="middle" font-size="9" fill="#5A7088">8/26  ·  Public Preview</text>
-    <rect x="418.8" y="288" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="498.5" y="302" text-anchor="middle" font-weight="600">Microsoft SQL Server co…</text>
-    <text x="498.5" y="314" text-anchor="middle" font-size="9" fill="#5A7088">8/26  ·  GA</text>
-    <rect x="418.8" y="324" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="498.5" y="338" text-anchor="middle" font-weight="600">Salesforce Data Cloud F…</text>
-    <text x="498.5" y="350" text-anchor="middle" font-size="9" fill="#5A7088">8/22  ·  GA</text>
-    <rect x="418.8" y="360" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="498.5" y="374" text-anchor="middle" font-weight="600">Disable legacy features…</text>
-    <text x="498.5" y="386" text-anchor="middle" font-size="9" fill="#5A7088">8/11  ·  Public Preview</text>
-    <rect x="418.8" y="396" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="498.5" y="410" text-anchor="middle" font-weight="600">Serverless workspaces a…</text>
-    <text x="498.5" y="422" text-anchor="middle" font-size="9" fill="#5A7088">8/11  ·  Public Preview</text>
-    <rect x="418.8" y="432" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="498.5" y="446" text-anchor="middle" font-weight="600">Jobs in continuous mode…</text>
-    <text x="498.5" y="458" text-anchor="middle" font-size="9" fill="#5A7088">8/11  ·  Update</text>
-    <rect x="418.8" y="468" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="498.5" y="482" text-anchor="middle" font-weight="600">ServiceNow connector GA</text>
-    <text x="498.5" y="494" text-anchor="middle" font-size="9" fill="#5A7088">8/8  ·  GA</text>
-    <rect x="418.8" y="504" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="498.5" y="518" text-anchor="middle" font-weight="600">Path credential vending…</text>
-    <text x="498.5" y="530" text-anchor="middle" font-size="9" fill="#5A7088">8/8  ·  Public Preview</text>
-    <rect x="418.8" y="540" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="498.5" y="554" text-anchor="middle" font-weight="600">Databricks ODBC driver…</text>
-    <text x="498.5" y="566" text-anchor="middle" font-size="9" fill="#5A7088">8/5  ·  Update</text>
-    <rect x="594.2" y="144" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="673.8" y="158" text-anchor="middle" font-weight="600">Pipeline update timelin…</text>
-    <text x="673.8" y="170" text-anchor="middle" font-size="9" fill="#5A7088">9/30  ·  Public Preview</text>
-    <rect x="594.2" y="180" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="673.8" y="194" text-anchor="middle" font-weight="600">New requirement to crea…</text>
-    <text x="673.8" y="206" text-anchor="middle" font-size="9" fill="#5A7088">9/29  ·  Update</text>
-    <rect x="594.2" y="216" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="673.8" y="230" text-anchor="middle" font-weight="600">Mount Delta shares to a…</text>
-    <text x="673.8" y="242" text-anchor="middle" font-size="9" fill="#5A7088">9/12  ·  Update</text>
-    <rect x="594.2" y="252" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="673.8" y="266" text-anchor="middle" font-weight="600">Google Analytics Raw Da…</text>
-    <text x="673.8" y="278" text-anchor="middle" font-size="9" fill="#5A7088">9/10  ·  GA</text>
-    <rect x="594.2" y="288" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="673.8" y="302" text-anchor="middle" font-weight="600">C5 compliance controls</text>
-    <text x="673.8" y="314" text-anchor="middle" font-size="9" fill="#5A7088">9/2  ·  Update</text>
-    <rect x="594.2" y="324" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="673.8" y="338" text-anchor="middle" font-weight="600">AI agents: Authorize on…</text>
-    <text x="673.8" y="350" text-anchor="middle" font-size="9" fill="#5A7088">9/2  ·  Public Preview</text>
-    <rect x="594.2" y="360" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="673.8" y="374" text-anchor="middle" font-weight="600">SQL Server connector su…</text>
-    <text x="673.8" y="386" text-anchor="middle" font-size="9" fill="#5A7088">9/1  ·  Update</text>
-    <rect x="769.5" y="144" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="849.2" y="158" text-anchor="middle" font-weight="600">Feedback model deprecat…</text>
-    <text x="849.2" y="170" text-anchor="middle" font-size="9" fill="#5A7088">10/29  ·  Update</text>
-    <rect x="769.5" y="180" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="849.2" y="194" text-anchor="middle" font-weight="600">Request logs and assess…</text>
-    <text x="849.2" y="206" text-anchor="middle" font-size="9" fill="#5A7088">10/29  ·  Update</text>
-    <rect x="769.5" y="216" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="849.2" y="230" text-anchor="middle" font-weight="600">Gemini 2.5 Pro and Flas…</text>
-    <text x="849.2" y="242" text-anchor="middle" font-size="9" fill="#5A7088">10/28  ·  Update</text>
-    <rect x="769.5" y="252" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="849.2" y="266" text-anchor="middle" font-weight="600">Configure compute to us…</text>
-    <text x="849.2" y="278" text-anchor="middle" font-size="9" fill="#5A7088">10/24  ·  Update</text>
-    <rect x="769.5" y="288" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="849.2" y="302" text-anchor="middle" font-weight="600">Databricks JDBC Driver…</text>
-    <text x="849.2" y="314" text-anchor="middle" font-size="9" fill="#5A7088">10/23  ·  Update</text>
-    <rect x="769.5" y="324" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="849.2" y="338" text-anchor="middle" font-weight="600">Column drop behavior up…</text>
-    <text x="849.2" y="350" text-anchor="middle" font-size="9" fill="#5A7088">10/22  ·  Update</text>
-    <rect x="769.5" y="360" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="849.2" y="374" text-anchor="middle" font-weight="600">Compatibility Mode (Pub…</text>
-    <text x="849.2" y="386" text-anchor="middle" font-size="9" fill="#5A7088">10/21  ·  Public Preview</text>
-    <rect x="769.5" y="396" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="849.2" y="410" text-anchor="middle" font-weight="600">Zstd is now the default…</text>
-    <text x="849.2" y="422" text-anchor="middle" font-size="9" fill="#5A7088">10/21  ·  Update</text>
-    <rect x="769.5" y="432" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="849.2" y="446" text-anchor="middle" font-weight="600">Jobs can now be trigger…</text>
-    <text x="849.2" y="458" text-anchor="middle" font-size="9" fill="#5A7088">10/16  ·  Update</text>
-    <rect x="769.5" y="468" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="849.2" y="482" text-anchor="middle" font-weight="600">Create backfill job runs</text>
-    <text x="849.2" y="494" text-anchor="middle" font-size="9" fill="#5A7088">10/14  ·  Update</text>
-    <rect x="769.5" y="504" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="849.2" y="518" text-anchor="middle" font-weight="600">Data Classification (Pu…</text>
-    <text x="849.2" y="530" text-anchor="middle" font-size="9" fill="#5A7088">10/13  ·  Public Preview</text>
-    <rect x="769.5" y="540" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="849.2" y="554" text-anchor="middle" font-weight="600">Multimodal support is n…</text>
-    <text x="849.2" y="566" text-anchor="middle" font-size="9" fill="#5A7088">10/13  ·  Update</text>
-    <rect x="769.5" y="576" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="849.2" y="590" text-anchor="middle" font-weight="600">SQL MCP server now avai…</text>
-    <text x="849.2" y="602" text-anchor="middle" font-size="9" fill="#5A7088">10/10  ·  Beta</text>
-    <rect x="769.5" y="612" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="849.2" y="626" text-anchor="middle" font-weight="600">Context based ingress c…</text>
-    <text x="849.2" y="638" text-anchor="middle" font-size="9" fill="#5A7088">10/9  ·  Beta</text>
-    <rect x="769.5" y="648" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="849.2" y="662" text-anchor="middle" font-weight="600">The billable usage tabl…</text>
-    <text x="849.2" y="674" text-anchor="middle" font-size="9" fill="#5A7088">10/9  ·  Update</text>
-    <rect x="769.5" y="684" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="849.2" y="698" text-anchor="middle" font-weight="600">Certification status sy…</text>
-    <text x="849.2" y="710" text-anchor="middle" font-size="9" fill="#5A7088">10/6  ·  Public Preview</text>
-    <rect x="769.5" y="720" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="849.2" y="734" text-anchor="middle" font-weight="600">New permissions for the…</text>
-    <text x="849.2" y="746" text-anchor="middle" font-size="9" fill="#5A7088">10/1  ·  Update</text>
-    <rect x="944.9" y="144" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1024.6" y="158" text-anchor="middle" font-weight="600">Configure full refresh…</text>
-    <text x="1024.6" y="170" text-anchor="middle" font-size="9" fill="#5A7088">11/21  ·  Update</text>
-    <rect x="944.9" y="180" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1024.6" y="194" text-anchor="middle" font-weight="600">Automate classic worksp…</text>
-    <text x="1024.6" y="206" text-anchor="middle" font-size="9" fill="#5A7088">11/21  ·  Update</text>
-    <rect x="944.9" y="216" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1024.6" y="230" text-anchor="middle" font-weight="600">Google Gemini 3 Pro Pre…</text>
-    <text x="1024.6" y="242" text-anchor="middle" font-size="9" fill="#5A7088">11/19  ·  Update</text>
-    <rect x="944.9" y="252" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1024.6" y="266" text-anchor="middle" font-weight="600">Jobs can now be trigger…</text>
-    <text x="1024.6" y="278" text-anchor="middle" font-size="9" fill="#5A7088">11/17  ·  Update</text>
-    <rect x="944.9" y="288" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1024.6" y="302" text-anchor="middle" font-weight="600">Improved full refresh f…</text>
-    <text x="1024.6" y="314" text-anchor="middle" font-size="9" fill="#5A7088">11/14  ·  Update</text>
-    <rect x="944.9" y="324" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="1024.6" y="338" text-anchor="middle" font-weight="600">SFTP connector (Public…</text>
-    <text x="1024.6" y="350" text-anchor="middle" font-size="9" fill="#5A7088">11/13  ·  Public Preview</text>
-    <rect x="944.9" y="360" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="1024.6" y="374" text-anchor="middle" font-weight="600">Migrate Community Editi…</text>
-    <text x="1024.6" y="386" text-anchor="middle" font-size="9" fill="#5A7088">11/7  ·  Public Preview</text>
-    <rect x="944.9" y="396" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1024.6" y="410" text-anchor="middle" font-weight="600">New MCP server tab</text>
-    <text x="1024.6" y="422" text-anchor="middle" font-size="9" fill="#5A7088">11/6  ·  Update</text>
-    <rect x="944.9" y="432" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1024.6" y="446" text-anchor="middle" font-weight="600">Updated tag search synt…</text>
-    <text x="1024.6" y="458" text-anchor="middle" font-size="9" fill="#5A7088">11/5  ·  Update</text>
-    <rect x="944.9" y="468" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1024.6" y="482" text-anchor="middle" font-weight="600">TISAX compliance contro…</text>
-    <text x="1024.6" y="494" text-anchor="middle" font-size="9" fill="#5A7088">11/3  ·  Update</text>
-    <rect x="1120.3" y="144" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="1200.0" y="158" text-anchor="middle" font-weight="600">Meta Ads connector (Bet…</text>
-    <text x="1200.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">12/18  ·  Beta</text>
-    <rect x="1120.3" y="180" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="1200.0" y="194" text-anchor="middle" font-weight="600">Context based ingress c…</text>
-    <text x="1200.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">12/17  ·  Public Preview</text>
-    <rect x="1120.3" y="216" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1200.0" y="230" text-anchor="middle" font-weight="600">Login required to downl…</text>
-    <text x="1200.0" y="242" text-anchor="middle" font-size="9" fill="#5A7088">12/17  ·  Update</text>
-    <rect x="1120.3" y="252" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="1200.0" y="266" text-anchor="middle" font-weight="600">Flexible node types are…</text>
-    <text x="1200.0" y="278" text-anchor="middle" font-size="9" fill="#5A7088">12/17  ·  GA</text>
-    <rect x="1120.3" y="288" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="1200.0" y="302" text-anchor="middle" font-weight="600">Confluence connector (B…</text>
-    <text x="1200.0" y="314" text-anchor="middle" font-size="9" fill="#5A7088">12/16  ·  Beta</text>
-    <rect x="1120.3" y="324" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="1200.0" y="338" text-anchor="middle" font-weight="600">Disable legacy features…</text>
-    <text x="1200.0" y="350" text-anchor="middle" font-size="9" fill="#5A7088">12/11  ·  GA</text>
-    <rect x="1120.3" y="360" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="1200.0" y="374" text-anchor="middle" font-weight="600">NetSuite connector (Pub…</text>
-    <text x="1200.0" y="386" text-anchor="middle" font-size="9" fill="#5A7088">12/10  ·  Public Preview</text>
-    <rect x="1120.3" y="396" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="1200.0" y="410" text-anchor="middle" font-weight="600">Jira connector (Beta)</text>
-    <text x="1200.0" y="422" text-anchor="middle" font-size="9" fill="#5A7088">12/10  ·  Beta</text>
-    <rect x="1120.3" y="432" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="1200.0" y="446" text-anchor="middle" font-weight="600">Microsoft Dynamics 365…</text>
-    <text x="1200.0" y="458" text-anchor="middle" font-size="9" fill="#5A7088">12/10  ·  Public Preview</text>
-    <rect x="1120.3" y="468" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1200.0" y="482" text-anchor="middle" font-weight="600">Expanded regional avail…</text>
-    <text x="1200.0" y="494" text-anchor="middle" font-size="9" fill="#5A7088">12/8  ·  Update</text>
-    <rect x="1120.3" y="504" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="1200.0" y="518" text-anchor="middle" font-weight="600">Built-in Excel file for…</text>
-    <text x="1200.0" y="530" text-anchor="middle" font-size="9" fill="#5A7088">12/2  ·  Beta</text>
-    <rect x="1295.7" y="144" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="1375.4" y="158" text-anchor="middle" font-weight="600">Trigger on update for p…</text>
-    <text x="1375.4" y="170" text-anchor="middle" font-size="9" fill="#5A7088">1/30  ·  GA</text>
-    <rect x="1295.7" y="180" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1375.4" y="194" text-anchor="middle" font-weight="600">View and restore your r…</text>
-    <text x="1375.4" y="206" text-anchor="middle" font-size="9" fill="#5A7088">1/30  ·  Update</text>
-    <rect x="1295.7" y="216" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="1375.4" y="230" text-anchor="middle" font-weight="600">Serverless workspaces a…</text>
-    <text x="1375.4" y="242" text-anchor="middle" font-size="9" fill="#5A7088">1/29  ·  GA</text>
-    <rect x="1295.7" y="252" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="1375.4" y="266" text-anchor="middle" font-weight="600">Managed MCP servers is…</text>
-    <text x="1375.4" y="278" text-anchor="middle" font-size="9" fill="#5A7088">1/27  ·  Public Preview</text>
-    <rect x="1295.7" y="288" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="1375.4" y="302" text-anchor="middle" font-weight="600">Google Drive connector…</text>
-    <text x="1375.4" y="314" text-anchor="middle" font-size="9" fill="#5A7088">1/23  ·  Beta</text>
-    <rect x="1295.7" y="324" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="1375.4" y="338" text-anchor="middle" font-weight="600">Ingest Salesforce formu…</text>
-    <text x="1375.4" y="350" text-anchor="middle" font-size="9" fill="#5A7088">1/13  ·  Beta</text>
-    <rect x="1471.1" y="144" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1550.8" y="158" text-anchor="middle" font-weight="600">ISMAP compliance support</text>
-    <text x="1550.8" y="170" text-anchor="middle" font-size="9" fill="#5A7088">2/26  ·  Update</text>
-    <rect x="1471.1" y="180" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="1550.8" y="194" text-anchor="middle" font-weight="600">HITRUST compliance cont…</text>
-    <text x="1550.8" y="206" text-anchor="middle" font-size="9" fill="#5A7088">2/26  ·  Public Preview</text>
-    <rect x="1471.1" y="216" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1550.8" y="230" text-anchor="middle" font-weight="600">Python unit testing in…</text>
-    <text x="1550.8" y="242" text-anchor="middle" font-size="9" fill="#5A7088">2/26  ·  Update</text>
-    <rect x="1471.1" y="252" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="1550.8" y="266" text-anchor="middle" font-weight="600">Serverless outbound IPs…</text>
-    <text x="1550.8" y="278" text-anchor="middle" font-size="9" fill="#5A7088">2/25  ·  Public Preview</text>
-    <rect x="1471.1" y="288" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1550.8" y="302" text-anchor="middle" font-weight="600">Databricks ODBC Driver…</text>
-    <text x="1550.8" y="314" text-anchor="middle" font-size="9" fill="#5A7088">2/25  ·  Update</text>
-    <rect x="1471.1" y="324" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="1550.8" y="338" text-anchor="middle" font-weight="600">COMMENT ON streaming ta…</text>
-    <text x="1550.8" y="350" text-anchor="middle" font-size="9" fill="#5A7088">2/23  ·  GA</text>
-    <rect x="1471.1" y="360" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1550.8" y="374" text-anchor="middle" font-weight="600">ADBC driver is now the…</text>
-    <text x="1550.8" y="386" text-anchor="middle" font-size="9" fill="#5A7088">2/20  ·  Update</text>
-    <rect x="1471.1" y="396" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1550.8" y="410" text-anchor="middle" font-weight="600">Google Gemini 3.1 Pro P…</text>
-    <text x="1550.8" y="422" text-anchor="middle" font-size="9" fill="#5A7088">2/19  ·  Update</text>
-    <rect x="1471.1" y="432" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="1550.8" y="446" text-anchor="middle" font-weight="600">TikTok Ads connector (B…</text>
-    <text x="1550.8" y="458" text-anchor="middle" font-size="9" fill="#5A7088">2/18  ·  Beta</text>
-    <rect x="1471.1" y="468" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="1550.8" y="482" text-anchor="middle" font-weight="600">Discover page and domai…</text>
-    <text x="1550.8" y="494" text-anchor="middle" font-size="9" fill="#5A7088">2/18  ·  Beta</text>
-    <rect x="1471.1" y="504" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="1550.8" y="518" text-anchor="middle" font-weight="600">HubSpot connector (Beta)</text>
-    <text x="1550.8" y="530" text-anchor="middle" font-size="9" fill="#5A7088">2/12  ·  Beta</text>
-    <rect x="1471.1" y="540" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="1550.8" y="554" text-anchor="middle" font-weight="600">Google Ads connector (B…</text>
-    <text x="1550.8" y="566" text-anchor="middle" font-size="9" fill="#5A7088">2/5  ·  Beta</text>
-    <rect x="1471.1" y="576" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="1550.8" y="590" text-anchor="middle" font-weight="600">Applying filters, masks…</text>
-    <text x="1550.8" y="602" text-anchor="middle" font-size="9" fill="#5A7088">2/5  ·  GA</text>
-    <rect x="1471.1" y="612" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="1550.8" y="626" text-anchor="middle" font-weight="600">View warehouse activity…</text>
-    <text x="1550.8" y="638" text-anchor="middle" font-size="9" fill="#5A7088">2/5  ·  Beta</text>
-    <rect x="1471.1" y="648" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="1550.8" y="662" text-anchor="middle" font-weight="600">Zendesk Support connect…</text>
-    <text x="1550.8" y="674" text-anchor="middle" font-size="9" fill="#5A7088">2/2  ·  Beta</text>
-    <rect x="1471.1" y="684" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="1550.8" y="698" text-anchor="middle" font-weight="600">Data Quality Monitoring…</text>
-    <text x="1550.8" y="710" text-anchor="middle" font-size="9" fill="#5A7088">2/2  ·  Public Preview</text>
-    <rect x="1646.5" y="144" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1726.2" y="158" text-anchor="middle" font-weight="600">Databricks Documentatio…</text>
-    <text x="1726.2" y="170" text-anchor="middle" font-size="9" fill="#5A7088">3/31  ·  Update</text>
-    <rect x="1646.5" y="180" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="1726.2" y="194" text-anchor="middle" font-weight="600">Create alerts for anoma…</text>
-    <text x="1726.2" y="206" text-anchor="middle" font-size="9" fill="#5A7088">3/19  ·  Beta</text>
-    <rect x="1646.5" y="216" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1726.2" y="230" text-anchor="middle" font-weight="600">Databricks JDBC driver…</text>
-    <text x="1726.2" y="242" text-anchor="middle" font-size="9" fill="#5A7088">3/18  ·  Update</text>
-    <rect x="1646.5" y="252" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1726.2" y="266" text-anchor="middle" font-weight="600">Search in metric views…</text>
-    <text x="1726.2" y="278" text-anchor="middle" font-size="9" fill="#5A7088">3/17  ·  Update</text>
-    <rect x="1646.5" y="288" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="1726.2" y="302" text-anchor="middle" font-weight="600">Health indicators for t…</text>
-    <text x="1726.2" y="314" text-anchor="middle" font-size="9" fill="#5A7088">3/13  ·  Public Preview</text>
-    <rect x="1646.5" y="324" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1726.2" y="338" text-anchor="middle" font-weight="600">Some partner-powered AI…</text>
-    <text x="1726.2" y="350" text-anchor="middle" font-size="9" fill="#5A7088">3/13  ·  Update</text>
-    <rect x="1646.5" y="360" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="1726.2" y="374" text-anchor="middle" font-weight="600">Workday HCM connector (…</text>
-    <text x="1726.2" y="386" text-anchor="middle" font-size="9" fill="#5A7088">3/9  ·  Beta</text>
-    <rect x="1646.5" y="396" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="1726.2" y="410" text-anchor="middle" font-weight="600">BI compatibility mode f…</text>
-    <text x="1726.2" y="422" text-anchor="middle" font-size="9" fill="#5A7088">3/9  ·  Beta</text>
-    <rect x="1646.5" y="432" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="1726.2" y="446" text-anchor="middle" font-weight="600">Multi-table transaction…</text>
-    <text x="1726.2" y="458" text-anchor="middle" font-size="9" fill="#5A7088">3/9  ·  Public Preview</text>
-    <rect x="1646.5" y="468" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1726.2" y="482" text-anchor="middle" font-weight="600">Google Gemini 3.1 Flash…</text>
-    <text x="1726.2" y="494" text-anchor="middle" font-size="9" fill="#5A7088">3/6  ·  Update</text>
-    <rect x="1646.5" y="504" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="1726.2" y="518" text-anchor="middle" font-weight="600">Tree view of the worksp…</text>
-    <text x="1726.2" y="530" text-anchor="middle" font-size="9" fill="#5A7088">3/5  ·  Public Preview</text>
-    <rect x="1821.8" y="144" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="1901.5" y="158" text-anchor="middle" font-weight="600">Zendesk Support connect…</text>
-    <text x="1901.5" y="170" text-anchor="middle" font-size="9" fill="#5A7088">4/28  ·  GA</text>
-    <rect x="1821.8" y="180" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="1901.5" y="194" text-anchor="middle" font-weight="600">Recently Resolved Incid…</text>
-    <text x="1901.5" y="206" text-anchor="middle" font-size="9" fill="#5A7088">4/27  ·  Beta</text>
-    <rect x="1821.8" y="216" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="1901.5" y="230" text-anchor="middle" font-weight="600">Confluence connector (G…</text>
-    <text x="1901.5" y="242" text-anchor="middle" font-size="9" fill="#5A7088">4/25  ·  GA</text>
-    <rect x="1821.8" y="252" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="1901.5" y="266" text-anchor="middle" font-weight="600">Workspace base environm…</text>
-    <text x="1901.5" y="278" text-anchor="middle" font-size="9" fill="#5A7088">4/24  ·  GA</text>
-    <rect x="1821.8" y="288" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1901.5" y="302" text-anchor="middle" font-weight="600">Language selector for A…</text>
-    <text x="1901.5" y="314" text-anchor="middle" font-size="9" fill="#5A7088">4/22  ·  Update</text>
-    <rect x="1821.8" y="324" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="1901.5" y="338" text-anchor="middle" font-weight="600">Databricks Data Classif…</text>
-    <text x="1901.5" y="350" text-anchor="middle" font-size="9" fill="#5A7088">4/20  ·  GA</text>
-    <rect x="1821.8" y="360" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="1901.5" y="374" text-anchor="middle" font-weight="600">Supervisor API for buil…</text>
-    <text x="1901.5" y="386" text-anchor="middle" font-size="9" fill="#5A7088">4/20  ·  Beta</text>
-    <rect x="1821.8" y="396" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1901.5" y="410" text-anchor="middle" font-weight="600">BI compatibility mode r…</text>
-    <text x="1901.5" y="422" text-anchor="middle" font-size="9" fill="#5A7088">4/17  ·  Update</text>
-    <rect x="1821.8" y="432" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="1901.5" y="446" text-anchor="middle" font-weight="600">Compute log delivery to…</text>
-    <text x="1901.5" y="458" text-anchor="middle" font-size="9" fill="#5A7088">4/16  ·  GA</text>
-    <rect x="1821.8" y="468" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="1901.5" y="482" text-anchor="middle" font-weight="600">Sample Data Explorer is…</text>
-    <text x="1901.5" y="494" text-anchor="middle" font-size="9" fill="#5A7088">4/15  ·  GA</text>
-    <rect x="1821.8" y="504" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1901.5" y="518" text-anchor="middle" font-weight="600">Updated AWS tag charact…</text>
-    <text x="1901.5" y="530" text-anchor="middle" font-size="9" fill="#5A7088">4/15  ·  Update</text>
-    <rect x="1821.8" y="540" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1901.5" y="554" text-anchor="middle" font-weight="600">SQL reference documenta…</text>
-    <text x="1901.5" y="566" text-anchor="middle" font-size="9" fill="#5A7088">4/13  ·  Update</text>
-    <rect x="1821.8" y="576" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="1901.5" y="590" text-anchor="middle" font-weight="600">Git-backed app deployme…</text>
-    <text x="1901.5" y="602" text-anchor="middle" font-size="9" fill="#5A7088">4/7  ·  GA</text>
-    <rect x="1821.8" y="612" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="1901.5" y="626" text-anchor="middle" font-weight="600">Governed tags are gener…</text>
-    <text x="1901.5" y="638" text-anchor="middle" font-size="9" fill="#5A7088">4/2  ·  GA</text>
-    <rect x="1997.2" y="144" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="2076.9" y="158" text-anchor="middle" font-weight="600">Cross-engine attribute-…</text>
-    <text x="2076.9" y="170" text-anchor="middle" font-size="9" fill="#5A7088">5/28  ·  Beta</text>
-    <rect x="1997.2" y="180" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="2076.9" y="194" text-anchor="middle" font-weight="600">Workspace sidebar navig…</text>
-    <text x="2076.9" y="206" text-anchor="middle" font-size="9" fill="#5A7088">5/21  ·  Update</text>
-    <rect x="1997.2" y="216" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="2076.9" y="230" text-anchor="middle" font-weight="600">Databricks CLI is now GA</text>
-    <text x="2076.9" y="242" text-anchor="middle" font-size="9" fill="#5A7088">5/21  ·  GA</text>
-    <rect x="1997.2" y="252" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="2076.9" y="266" text-anchor="middle" font-weight="600">Fixed LOD expression sy…</text>
-    <text x="2076.9" y="278" text-anchor="middle" font-size="9" fill="#5A7088">5/20  ·  Update</text>
-    <rect x="1997.2" y="288" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="2076.9" y="302" text-anchor="middle" font-weight="600">Databricks Container Se…</text>
-    <text x="2076.9" y="314" text-anchor="middle" font-size="9" fill="#5A7088">5/19  ·  Beta</text>
-    <rect x="1997.2" y="324" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="2076.9" y="338" text-anchor="middle" font-weight="600">Google Gemini 3.5 Flash…</text>
-    <text x="2076.9" y="350" text-anchor="middle" font-size="9" fill="#5A7088">5/19  ·  Update</text>
-    <rect x="1997.2" y="360" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="2076.9" y="374" text-anchor="middle" font-weight="600">Edits to resources in t…</text>
-    <text x="2076.9" y="386" text-anchor="middle" font-size="9" fill="#5A7088">5/19  ·  Update</text>
-    <rect x="1997.2" y="396" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="2076.9" y="410" text-anchor="middle" font-weight="600">HubSpot connector (GA)</text>
-    <text x="2076.9" y="422" text-anchor="middle" font-size="9" fill="#5A7088">5/11  ·  GA</text>
-    <rect x="1997.2" y="432" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="2076.9" y="446" text-anchor="middle" font-weight="600">Community connectors (B…</text>
-    <text x="2076.9" y="458" text-anchor="middle" font-size="9" fill="#5A7088">5/1  ·  Beta</text>
-    <rect x="2172.6" y="144" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="2252.3" y="158" text-anchor="middle" font-weight="600">Column popularity is no…</text>
-    <text x="2252.3" y="170" text-anchor="middle" font-size="9" fill="#5A7088">6/1  ·  Update</text>
+    <rect x="68.0" y="144" width="191.3" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="163.6" y="158" text-anchor="middle" font-weight="600">Databricks documentation re…</text>
+    <text x="163.6" y="170" text-anchor="middle" font-size="9" fill="#5A7088">7/16  ·  Update</text>
+    <rect x="1104.4" y="144" width="191.3" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="1200.0" y="158" text-anchor="middle" font-weight="600">Built-in Excel file format…</text>
+    <text x="1200.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">12/2  ·  Beta</text>
+    <rect x="1726.2" y="144" width="191.3" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="1821.8" y="158" text-anchor="middle" font-weight="600">Databricks Documentation si…</text>
+    <text x="1821.8" y="170" text-anchor="middle" font-size="9" fill="#5A7088">3/31  ·  Update</text>
+    <rect x="1933.5" y="144" width="191.3" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="2029.1" y="158" text-anchor="middle" font-weight="600">Updated AWS tag character r…</text>
+    <text x="2029.1" y="170" text-anchor="middle" font-size="9" fill="#5A7088">4/15  ·  Update</text>
+    <rect x="2140.7" y="144" width="191.3" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
+    <text x="2236.4" y="158" text-anchor="middle" font-weight="600">Databricks CLI is now GA</text>
+    <text x="2236.4" y="170" text-anchor="middle" font-size="9" fill="#5A7088">5/21  ·  GA</text>
   </g>
   <g font-size="13" fill="#0B1E36">
-    <text x="40" y="790" font-weight="700" font-size="14">Status</text>
-    <rect x="130" y="774" width="20" height="20" rx="4" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="158" y="790">GA</text>
-    <rect x="202" y="774" width="20" height="20" rx="4" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="230" y="790">Public Preview</text>
-    <rect x="370" y="774" width="20" height="20" rx="4" fill="#FDE8E0" stroke="#9A3412" stroke-width="1.5"/>
-    <text x="398" y="790">Private Preview</text>
-    <rect x="546" y="774" width="20" height="20" rx="4" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="574" y="790">Beta</text>
-    <rect x="634" y="774" width="20" height="20" rx="4" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="662" y="790">Update</text>
+    <text x="40" y="214" font-weight="700" font-size="14">Status</text>
+    <rect x="130" y="198" width="20" height="20" rx="4" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
+    <text x="158" y="214">GA</text>
+    <rect x="202" y="198" width="20" height="20" rx="4" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="230" y="214">Public Preview</text>
+    <rect x="370" y="198" width="20" height="20" rx="4" fill="#FDE8E0" stroke="#9A3412" stroke-width="1.5"/>
+    <text x="398" y="214">Private Preview</text>
+    <rect x="546" y="198" width="20" height="20" rx="4" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="574" y="214">Beta</text>
+    <rect x="634" y="198" width="20" height="20" rx="4" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="662" y="214">Update</text>
   </g>
-  <text x="40" y="868" font-size="11" fill="#5A7088">Source: docs.databricks.com/aws/en/release-notes/product/  ·  classified into "other" bucket  ·  generated by feature-timeline.py</text>
+  <text x="40" y="292" font-size="11" fill="#5A7088">Source: docs.databricks.com/aws/en/release-notes/product/  ·  classified into "other" bucket  ·  generated by feature-timeline.py</text>
 </svg>
