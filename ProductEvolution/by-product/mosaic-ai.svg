@@ -15,22 +15,22 @@
   <rect width="2400" height="664" fill="url(#bg)"/>
   <rect x="0" y="0" width="2400" height="80" fill="url(#headerBg)"/>
   <text x="40" y="44" fill="#FFFFFF" font-size="28" font-weight="700">Mosaic AI <tspan fill="#9CB0CC" font-size="18" font-weight="400">— feature timeline</tspan></text>
-  <text x="40" y="68" fill="#9CB0CC" font-size="13">65 events  ·  May 2025 → May 2026  ·  data through 2026-05-20</text>
+  <text x="40" y="68" fill="#9CB0CC" font-size="13">64 events  ·  Jun 2025 → Jun 2026  ·  data through 2026-06-01</text>
   <rect x="2270" y="22" width="92" height="28" fill="#FF3621" rx="4"/><text x="2316" y="41" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">mosaic-ai</text>
   <g font-size="14" font-weight="600" fill="#0B1E36" text-anchor="middle">
-    <text x="147.7" y="124">May 25</text>
-    <text x="323.1" y="124">Jun 25</text>
-    <text x="498.5" y="124">Jul 25</text>
-    <text x="673.8" y="124">Aug 25</text>
-    <text x="849.2" y="124">Sep 25</text>
-    <text x="1024.6" y="124">Oct 25</text>
-    <text x="1200.0" y="124">Nov 25</text>
-    <text x="1375.4" y="124">Dec 25</text>
-    <text x="1550.8" y="124">Jan 26</text>
-    <text x="1726.2" y="124">Feb 26</text>
-    <text x="1901.5" y="124">Mar 26</text>
-    <text x="2076.9" y="124">Apr 26</text>
-    <text x="2252.3" y="124">May 26</text>
+    <text x="147.7" y="124">Jun 25</text>
+    <text x="323.1" y="124">Jul 25</text>
+    <text x="498.5" y="124">Aug 25</text>
+    <text x="673.8" y="124">Sep 25</text>
+    <text x="849.2" y="124">Oct 25</text>
+    <text x="1024.6" y="124">Nov 25</text>
+    <text x="1200.0" y="124">Dec 25</text>
+    <text x="1375.4" y="124">Jan 26</text>
+    <text x="1550.8" y="124">Feb 26</text>
+    <text x="1726.2" y="124">Mar 26</text>
+    <text x="1901.5" y="124">Apr 26</text>
+    <text x="2076.9" y="124">May 26</text>
+    <text x="2252.3" y="124">Jun 26</text>
   </g>
   <g stroke="#DDE3EB" stroke-width="1">
     <line x1="60.0" y1="130" x2="60.0" y2="554"/>
@@ -51,200 +51,197 @@
   <rect x="0" y="130" width="2400" height="424" fill="#0B1E36" fill-opacity="0.02"/>
   <g font-size="11" fill="#0B1E36">
     <rect x="68.0" y="144" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="147.7" y="158" text-anchor="middle" font-weight="600">Claude Sonnet 4 and Cla…</text>
-    <text x="147.7" y="170" text-anchor="middle" font-size="9" fill="#5A7088">5/27  ·  Update</text>
+    <text x="147.7" y="158" text-anchor="middle" font-weight="600">MLfLow support for comp…</text>
+    <text x="147.7" y="170" text-anchor="middle" font-size="9" fill="#5A7088">6/25  ·  Update</text>
     <rect x="68.0" y="180" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="147.7" y="194" text-anchor="middle" font-weight="600">Model Serving CPU and G…</text>
-    <text x="147.7" y="206" text-anchor="middle" font-size="9" fill="#5A7088">5/13  ·  Update</text>
-    <rect x="68.0" y="216" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="147.7" y="230" text-anchor="middle" font-weight="600">Llama 4 Maverick is now…</text>
-    <text x="147.7" y="242" text-anchor="middle" font-size="9" fill="#5A7088">5/5  ·  Public Preview</text>
-    <rect x="68.0" y="252" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="147.7" y="266" text-anchor="middle" font-weight="600">Mosaic AI Model Serving…</text>
-    <text x="147.7" y="278" text-anchor="middle" font-size="9" fill="#5A7088">5/5  ·  Update</text>
-    <rect x="68.0" y="288" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="147.7" y="302" text-anchor="middle" font-weight="600">Llama 4 Maverick now av…</text>
-    <text x="147.7" y="314" text-anchor="middle" font-size="9" fill="#5A7088">5/2  ·  Update</text>
-    <rect x="243.4" y="144" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="323.1" y="158" text-anchor="middle" font-weight="600">MLfLow support for comp…</text>
-    <text x="323.1" y="170" text-anchor="middle" font-size="9" fill="#5A7088">6/25  ·  Update</text>
+    <text x="147.7" y="194" text-anchor="middle" font-weight="600">Custom rate limits for…</text>
+    <text x="147.7" y="206" text-anchor="middle" font-size="9" fill="#5A7088">6/23  ·  Update</text>
+    <rect x="68.0" y="216" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
+    <text x="147.7" y="230" text-anchor="middle" font-weight="600">AI Gateway is now gener…</text>
+    <text x="147.7" y="242" text-anchor="middle" font-size="9" fill="#5A7088">6/11  ·  GA</text>
+    <rect x="68.0" y="252" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
+    <text x="147.7" y="266" text-anchor="middle" font-weight="600">MLflow 3.0 is generally…</text>
+    <text x="147.7" y="278" text-anchor="middle" font-size="9" fill="#5A7088">6/10  ·  GA</text>
+    <rect x="243.4" y="144" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="323.1" y="158" text-anchor="middle" font-weight="600">Explore table data usin…</text>
+    <text x="323.1" y="170" text-anchor="middle" font-size="9" fill="#5A7088">7/16  ·  Beta</text>
     <rect x="243.4" y="180" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="323.1" y="194" text-anchor="middle" font-weight="600">Custom rate limits for…</text>
-    <text x="323.1" y="206" text-anchor="middle" font-size="9" fill="#5A7088">6/23  ·  Update</text>
-    <rect x="243.4" y="216" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="323.1" y="230" text-anchor="middle" font-weight="600">AI Gateway is now gener…</text>
-    <text x="323.1" y="242" text-anchor="middle" font-size="9" fill="#5A7088">6/11  ·  GA</text>
-    <rect x="243.4" y="252" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="323.1" y="266" text-anchor="middle" font-weight="600">MLflow 3.0 is generally…</text>
-    <text x="323.1" y="278" text-anchor="middle" font-size="9" fill="#5A7088">6/10  ·  GA</text>
-    <rect x="418.8" y="144" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="498.5" y="158" text-anchor="middle" font-weight="600">Explore table data usin…</text>
-    <text x="498.5" y="170" text-anchor="middle" font-size="9" fill="#5A7088">7/16  ·  Beta</text>
-    <rect x="418.8" y="180" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="498.5" y="194" text-anchor="middle" font-weight="600">Google Gemma 3 12B now…</text>
-    <text x="498.5" y="206" text-anchor="middle" font-size="9" fill="#5A7088">7/15  ·  Update</text>
+    <text x="323.1" y="194" text-anchor="middle" font-weight="600">Google Gemma 3 12B now…</text>
+    <text x="323.1" y="206" text-anchor="middle" font-size="9" fill="#5A7088">7/15  ·  Update</text>
+    <rect x="418.8" y="144" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="498.5" y="158" text-anchor="middle" font-weight="600">Databricks Assistant in…</text>
+    <text x="498.5" y="170" text-anchor="middle" font-size="9" fill="#5A7088">8/21  ·  Update</text>
+    <rect x="418.8" y="180" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="498.5" y="194" text-anchor="middle" font-weight="600">Mosaic AI Vector Search…</text>
+    <text x="498.5" y="206" text-anchor="middle" font-size="9" fill="#5A7088">8/15  ·  Public Preview</text>
+    <rect x="418.8" y="216" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="498.5" y="230" text-anchor="middle" font-weight="600">Token-based rate limits…</text>
+    <text x="498.5" y="242" text-anchor="middle" font-size="9" fill="#5A7088">8/14  ·  Update</text>
+    <rect x="418.8" y="252" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
+    <text x="498.5" y="266" text-anchor="middle" font-weight="600">Databricks-hosted model…</text>
+    <text x="498.5" y="278" text-anchor="middle" font-size="9" fill="#5A7088">8/14  ·  GA</text>
+    <rect x="418.8" y="288" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="498.5" y="302" text-anchor="middle" font-weight="600">OpenAI GPT OSS models n…</text>
+    <text x="498.5" y="314" text-anchor="middle" font-size="9" fill="#5A7088">8/13  ·  Update</text>
+    <rect x="418.8" y="324" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="498.5" y="338" text-anchor="middle" font-weight="600">OpenAI GPT OSS models n…</text>
+    <text x="498.5" y="350" text-anchor="middle" font-size="9" fill="#5A7088">8/13  ·  Update</text>
+    <rect x="418.8" y="360" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="498.5" y="374" text-anchor="middle" font-weight="600">Databricks Assistant: U…</text>
+    <text x="498.5" y="386" text-anchor="middle" font-size="9" fill="#5A7088">8/12  ·  Update</text>
+    <rect x="418.8" y="396" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="498.5" y="410" text-anchor="middle" font-weight="600">Use OpenAI GPT OSS mode…</text>
+    <text x="498.5" y="422" text-anchor="middle" font-size="9" fill="#5A7088">8/7  ·  Update</text>
+    <rect x="418.8" y="432" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="498.5" y="446" text-anchor="middle" font-weight="600">OpenAI GPT OSS models n…</text>
+    <text x="498.5" y="458" text-anchor="middle" font-size="9" fill="#5A7088">8/5  ·  Update</text>
+    <rect x="418.8" y="468" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
+    <text x="498.5" y="482" text-anchor="middle" font-weight="600">AI Playground is now GA</text>
+    <text x="498.5" y="494" text-anchor="middle" font-size="9" fill="#5A7088">8/1  ·  GA</text>
+    <rect x="418.8" y="504" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="498.5" y="518" text-anchor="middle" font-weight="600">Edit mode in Assistant…</text>
+    <text x="498.5" y="530" text-anchor="middle" font-size="9" fill="#5A7088">8/1  ·  Update</text>
     <rect x="594.2" y="144" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="673.8" y="158" text-anchor="middle" font-weight="600">Databricks Assistant in…</text>
-    <text x="673.8" y="170" text-anchor="middle" font-size="9" fill="#5A7088">8/21  ·  Update</text>
-    <rect x="594.2" y="180" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="673.8" y="194" text-anchor="middle" font-weight="600">Mosaic AI Vector Search…</text>
-    <text x="673.8" y="206" text-anchor="middle" font-size="9" fill="#5A7088">8/15  ·  Public Preview</text>
-    <rect x="594.2" y="216" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="673.8" y="230" text-anchor="middle" font-weight="600">Token-based rate limits…</text>
-    <text x="673.8" y="242" text-anchor="middle" font-size="9" fill="#5A7088">8/14  ·  Update</text>
-    <rect x="594.2" y="252" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="673.8" y="266" text-anchor="middle" font-weight="600">Databricks-hosted model…</text>
-    <text x="673.8" y="278" text-anchor="middle" font-size="9" fill="#5A7088">8/14  ·  GA</text>
-    <rect x="594.2" y="288" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="673.8" y="302" text-anchor="middle" font-weight="600">OpenAI GPT OSS models n…</text>
-    <text x="673.8" y="314" text-anchor="middle" font-size="9" fill="#5A7088">8/13  ·  Update</text>
-    <rect x="594.2" y="324" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="673.8" y="338" text-anchor="middle" font-weight="600">OpenAI GPT OSS models n…</text>
-    <text x="673.8" y="350" text-anchor="middle" font-size="9" fill="#5A7088">8/13  ·  Update</text>
-    <rect x="594.2" y="360" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="673.8" y="374" text-anchor="middle" font-weight="600">Databricks Assistant: U…</text>
-    <text x="673.8" y="386" text-anchor="middle" font-size="9" fill="#5A7088">8/12  ·  Update</text>
-    <rect x="594.2" y="396" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="673.8" y="410" text-anchor="middle" font-weight="600">Use OpenAI GPT OSS mode…</text>
-    <text x="673.8" y="422" text-anchor="middle" font-size="9" fill="#5A7088">8/7  ·  Update</text>
-    <rect x="594.2" y="432" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="673.8" y="446" text-anchor="middle" font-weight="600">OpenAI GPT OSS models n…</text>
-    <text x="673.8" y="458" text-anchor="middle" font-size="9" fill="#5A7088">8/5  ·  Update</text>
-    <rect x="594.2" y="468" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="673.8" y="482" text-anchor="middle" font-weight="600">AI Playground is now GA</text>
-    <text x="673.8" y="494" text-anchor="middle" font-size="9" fill="#5A7088">8/1  ·  GA</text>
-    <rect x="594.2" y="504" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="673.8" y="518" text-anchor="middle" font-weight="600">Edit mode in Assistant…</text>
-    <text x="673.8" y="530" text-anchor="middle" font-size="9" fill="#5A7088">8/1  ·  Update</text>
-    <rect x="769.5" y="144" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="849.2" y="158" text-anchor="middle" font-weight="600">Anthropic Claude Opus 4…</text>
-    <text x="849.2" y="170" text-anchor="middle" font-size="9" fill="#5A7088">9/29  ·  Update</text>
-    <rect x="769.5" y="180" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="849.2" y="194" text-anchor="middle" font-weight="600">Mosaic AI Agent Framewo…</text>
-    <text x="849.2" y="206" text-anchor="middle" font-size="9" fill="#5A7088">9/23  ·  Update</text>
-    <rect x="769.5" y="216" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="849.2" y="230" text-anchor="middle" font-weight="600">Explore table data usin…</text>
-    <text x="849.2" y="242" text-anchor="middle" font-size="9" fill="#5A7088">9/22  ·  Public Preview</text>
+    <text x="673.8" y="158" text-anchor="middle" font-weight="600">Anthropic Claude Opus 4…</text>
+    <text x="673.8" y="170" text-anchor="middle" font-size="9" fill="#5A7088">9/29  ·  Update</text>
+    <rect x="594.2" y="180" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="673.8" y="194" text-anchor="middle" font-weight="600">Mosaic AI Agent Framewo…</text>
+    <text x="673.8" y="206" text-anchor="middle" font-size="9" fill="#5A7088">9/23  ·  Update</text>
+    <rect x="594.2" y="216" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="673.8" y="230" text-anchor="middle" font-weight="600">Explore table data usin…</text>
+    <text x="673.8" y="242" text-anchor="middle" font-size="9" fill="#5A7088">9/22  ·  Public Preview</text>
+    <rect x="594.2" y="252" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="673.8" y="266" text-anchor="middle" font-weight="600">Compliance support for…</text>
+    <text x="673.8" y="278" text-anchor="middle" font-size="9" fill="#5A7088">9/18  ·  Update</text>
+    <rect x="594.2" y="288" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="673.8" y="302" text-anchor="middle" font-weight="600">Databricks Online Featu…</text>
+    <text x="673.8" y="314" text-anchor="middle" font-size="9" fill="#5A7088">9/5  ·  Public Preview</text>
+    <rect x="594.2" y="324" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="673.8" y="338" text-anchor="middle" font-weight="600">Databricks Assistant Ag…</text>
+    <text x="673.8" y="350" text-anchor="middle" font-size="9" fill="#5A7088">9/3  ·  Beta</text>
+    <rect x="769.5" y="144" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
+    <text x="849.2" y="158" text-anchor="middle" font-weight="600">OpenAI GPT 5 models are…</text>
+    <text x="849.2" y="170" text-anchor="middle" font-size="9" fill="#5A7088">10/28  ·  GA</text>
+    <rect x="769.5" y="180" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="849.2" y="194" text-anchor="middle" font-weight="600">Alibaba Cloud Qwen3-Nex…</text>
+    <text x="849.2" y="206" text-anchor="middle" font-size="9" fill="#5A7088">10/22  ·  Beta</text>
+    <rect x="769.5" y="216" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="849.2" y="230" text-anchor="middle" font-weight="600">Improved autoscaling be…</text>
+    <text x="849.2" y="242" text-anchor="middle" font-size="9" fill="#5A7088">10/13  ·  Update</text>
     <rect x="769.5" y="252" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="849.2" y="266" text-anchor="middle" font-weight="600">Compliance support for…</text>
-    <text x="849.2" y="278" text-anchor="middle" font-size="9" fill="#5A7088">9/18  ·  Update</text>
-    <rect x="769.5" y="288" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="849.2" y="302" text-anchor="middle" font-weight="600">Databricks Online Featu…</text>
-    <text x="849.2" y="314" text-anchor="middle" font-size="9" fill="#5A7088">9/5  ·  Public Preview</text>
-    <rect x="769.5" y="324" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="849.2" y="338" text-anchor="middle" font-weight="600">Databricks Assistant Ag…</text>
-    <text x="849.2" y="350" text-anchor="middle" font-size="9" fill="#5A7088">9/3  ·  Beta</text>
-    <rect x="944.9" y="144" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="1024.6" y="158" text-anchor="middle" font-weight="600">OpenAI GPT 5 models are…</text>
-    <text x="1024.6" y="170" text-anchor="middle" font-size="9" fill="#5A7088">10/28  ·  GA</text>
-    <rect x="944.9" y="180" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="1024.6" y="194" text-anchor="middle" font-weight="600">Alibaba Cloud Qwen3-Nex…</text>
-    <text x="1024.6" y="206" text-anchor="middle" font-size="9" fill="#5A7088">10/22  ·  Beta</text>
-    <rect x="944.9" y="216" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1024.6" y="230" text-anchor="middle" font-weight="600">Improved autoscaling be…</text>
-    <text x="1024.6" y="242" text-anchor="middle" font-size="9" fill="#5A7088">10/13  ·  Update</text>
-    <rect x="944.9" y="252" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1024.6" y="266" text-anchor="middle" font-weight="600">Mosaic AI Model Serving…</text>
-    <text x="1024.6" y="278" text-anchor="middle" font-size="9" fill="#5A7088">10/6  ·  Update</text>
-    <rect x="944.9" y="288" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1024.6" y="302" text-anchor="middle" font-weight="600">Prompt caching is now s…</text>
-    <text x="1024.6" y="314" text-anchor="middle" font-size="9" fill="#5A7088">10/3  ·  Update</text>
-    <rect x="944.9" y="324" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1024.6" y="338" text-anchor="middle" font-weight="600">Anthropic Claude Sonnet…</text>
-    <text x="1024.6" y="350" text-anchor="middle" font-size="9" fill="#5A7088">10/3  ·  Update</text>
-    <rect x="944.9" y="360" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1024.6" y="374" text-anchor="middle" font-weight="600">Anthropic Claude Sonnet…</text>
-    <text x="1024.6" y="386" text-anchor="middle" font-size="9" fill="#5A7088">10/3  ·  Update</text>
+    <text x="849.2" y="266" text-anchor="middle" font-weight="600">Mosaic AI Model Serving…</text>
+    <text x="849.2" y="278" text-anchor="middle" font-size="9" fill="#5A7088">10/6  ·  Update</text>
+    <rect x="769.5" y="288" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="849.2" y="302" text-anchor="middle" font-weight="600">Prompt caching is now s…</text>
+    <text x="849.2" y="314" text-anchor="middle" font-size="9" fill="#5A7088">10/3  ·  Update</text>
+    <rect x="769.5" y="324" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="849.2" y="338" text-anchor="middle" font-weight="600">Anthropic Claude Sonnet…</text>
+    <text x="849.2" y="350" text-anchor="middle" font-size="9" fill="#5A7088">10/3  ·  Update</text>
+    <rect x="769.5" y="360" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="849.2" y="374" text-anchor="middle" font-weight="600">Anthropic Claude Sonnet…</text>
+    <text x="849.2" y="386" text-anchor="middle" font-size="9" fill="#5A7088">10/3  ·  Update</text>
+    <rect x="944.9" y="144" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="1024.6" y="158" text-anchor="middle" font-weight="600">Anthropic Claude Opus 4…</text>
+    <text x="1024.6" y="170" text-anchor="middle" font-size="9" fill="#5A7088">11/24  ·  Update</text>
+    <rect x="944.9" y="180" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="1024.6" y="194" text-anchor="middle" font-weight="600">OpenAI GPT-5.1 now avai…</text>
+    <text x="1024.6" y="206" text-anchor="middle" font-size="9" fill="#5A7088">11/14  ·  Update</text>
+    <rect x="944.9" y="216" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="1024.6" y="230" text-anchor="middle" font-weight="600">Function calling and st…</text>
+    <text x="1024.6" y="242" text-anchor="middle" font-size="9" fill="#5A7088">11/4  ·  Beta</text>
     <rect x="1120.3" y="144" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1200.0" y="158" text-anchor="middle" font-weight="600">Anthropic Claude Opus 4…</text>
-    <text x="1200.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">11/24  ·  Update</text>
-    <rect x="1120.3" y="180" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1200.0" y="194" text-anchor="middle" font-weight="600">OpenAI GPT-5.1 now avai…</text>
-    <text x="1200.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">11/14  ·  Update</text>
-    <rect x="1120.3" y="216" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="1200.0" y="230" text-anchor="middle" font-weight="600">Function calling and st…</text>
-    <text x="1200.0" y="242" text-anchor="middle" font-size="9" fill="#5A7088">11/4  ·  Beta</text>
+    <text x="1200.0" y="158" text-anchor="middle" font-weight="600">Databricks Assistant on…</text>
+    <text x="1200.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">12/29  ·  Update</text>
+    <rect x="1120.3" y="180" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="1200.0" y="194" text-anchor="middle" font-weight="600">Databricks Assistant Ag…</text>
+    <text x="1200.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">12/23  ·  Public Preview</text>
+    <rect x="1120.3" y="216" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="1200.0" y="230" text-anchor="middle" font-weight="600">Anthropic Claude Haiku…</text>
+    <text x="1200.0" y="242" text-anchor="middle" font-size="9" fill="#5A7088">12/19  ·  Update</text>
+    <rect x="1120.3" y="252" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="1200.0" y="266" text-anchor="middle" font-weight="600">OpenAI GPT-5.2 now avai…</text>
+    <text x="1200.0" y="278" text-anchor="middle" font-size="9" fill="#5A7088">12/11  ·  Update</text>
+    <rect x="1120.3" y="288" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
+    <text x="1200.0" y="302" text-anchor="middle" font-weight="600">Vector Search reranker…</text>
+    <text x="1200.0" y="314" text-anchor="middle" font-size="9" fill="#5A7088">12/8  ·  GA</text>
     <rect x="1295.7" y="144" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1375.4" y="158" text-anchor="middle" font-weight="600">Databricks Assistant on…</text>
-    <text x="1375.4" y="170" text-anchor="middle" font-size="9" fill="#5A7088">12/29  ·  Update</text>
-    <rect x="1295.7" y="180" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="1375.4" y="194" text-anchor="middle" font-weight="600">Databricks Assistant Ag…</text>
-    <text x="1375.4" y="206" text-anchor="middle" font-size="9" fill="#5A7088">12/23  ·  Public Preview</text>
+    <text x="1375.4" y="158" text-anchor="middle" font-weight="600">OpenAI GPT-5.2 Codex no…</text>
+    <text x="1375.4" y="170" text-anchor="middle" font-size="9" fill="#5A7088">1/29  ·  Update</text>
+    <rect x="1295.7" y="180" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="1375.4" y="194" text-anchor="middle" font-weight="600">OpenAI GPT-5.1 Codex Ma…</text>
+    <text x="1375.4" y="206" text-anchor="middle" font-size="9" fill="#5A7088">1/12  ·  Update</text>
     <rect x="1295.7" y="216" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1375.4" y="230" text-anchor="middle" font-weight="600">Anthropic Claude Haiku…</text>
-    <text x="1375.4" y="242" text-anchor="middle" font-size="9" fill="#5A7088">12/19  ·  Update</text>
-    <rect x="1295.7" y="252" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1375.4" y="266" text-anchor="middle" font-weight="600">OpenAI GPT-5.2 now avai…</text>
-    <text x="1375.4" y="278" text-anchor="middle" font-size="9" fill="#5A7088">12/11  ·  Update</text>
-    <rect x="1295.7" y="288" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="1375.4" y="302" text-anchor="middle" font-weight="600">Vector Search reranker…</text>
-    <text x="1375.4" y="314" text-anchor="middle" font-size="9" fill="#5A7088">12/8  ·  GA</text>
+    <text x="1375.4" y="230" text-anchor="middle" font-weight="600">Create skills for Datab…</text>
+    <text x="1375.4" y="242" text-anchor="middle" font-size="9" fill="#5A7088">1/6  ·  Update</text>
     <rect x="1471.1" y="144" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1550.8" y="158" text-anchor="middle" font-weight="600">OpenAI GPT-5.2 Codex no…</text>
-    <text x="1550.8" y="170" text-anchor="middle" font-size="9" fill="#5A7088">1/29  ·  Update</text>
-    <rect x="1471.1" y="180" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1550.8" y="194" text-anchor="middle" font-weight="600">OpenAI GPT-5.1 Codex Ma…</text>
-    <text x="1550.8" y="206" text-anchor="middle" font-size="9" fill="#5A7088">1/12  ·  Update</text>
+    <text x="1550.8" y="158" text-anchor="middle" font-weight="600">OpenAI GPT-5.3 Codex no…</text>
+    <text x="1550.8" y="170" text-anchor="middle" font-size="9" fill="#5A7088">2/25  ·  Update</text>
+    <rect x="1471.1" y="180" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="1550.8" y="194" text-anchor="middle" font-weight="600">Qwen3-Embedding-0.6B no…</text>
+    <text x="1550.8" y="206" text-anchor="middle" font-size="9" fill="#5A7088">2/17  ·  Public Preview</text>
     <rect x="1471.1" y="216" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1550.8" y="230" text-anchor="middle" font-weight="600">Create skills for Datab…</text>
-    <text x="1550.8" y="242" text-anchor="middle" font-size="9" fill="#5A7088">1/6  ·  Update</text>
+    <text x="1550.8" y="230" text-anchor="middle" font-weight="600">Anthropic Claude Sonnet…</text>
+    <text x="1550.8" y="242" text-anchor="middle" font-size="9" fill="#5A7088">2/17  ·  Update</text>
+    <rect x="1471.1" y="252" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="1550.8" y="266" text-anchor="middle" font-weight="600">AI Gateway (Beta)</text>
+    <text x="1550.8" y="278" text-anchor="middle" font-size="9" fill="#5A7088">2/12  ·  Beta</text>
+    <rect x="1471.1" y="288" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="1550.8" y="302" text-anchor="middle" font-weight="600">Anthropic Claude Opus 4…</text>
+    <text x="1550.8" y="314" text-anchor="middle" font-size="9" fill="#5A7088">2/5  ·  Update</text>
+    <rect x="1471.1" y="324" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="1550.8" y="338" text-anchor="middle" font-weight="600">Connect Databricks Assi…</text>
+    <text x="1550.8" y="350" text-anchor="middle" font-size="9" fill="#5A7088">2/4  ·  Update</text>
     <rect x="1646.5" y="144" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1726.2" y="158" text-anchor="middle" font-weight="600">OpenAI GPT-5.3 Codex no…</text>
-    <text x="1726.2" y="170" text-anchor="middle" font-size="9" fill="#5A7088">2/25  ·  Update</text>
-    <rect x="1646.5" y="180" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="1726.2" y="194" text-anchor="middle" font-weight="600">Qwen3-Embedding-0.6B no…</text>
-    <text x="1726.2" y="206" text-anchor="middle" font-size="9" fill="#5A7088">2/17  ·  Public Preview</text>
-    <rect x="1646.5" y="216" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1726.2" y="230" text-anchor="middle" font-weight="600">Anthropic Claude Sonnet…</text>
-    <text x="1726.2" y="242" text-anchor="middle" font-size="9" fill="#5A7088">2/17  ·  Update</text>
+    <text x="1726.2" y="158" text-anchor="middle" font-weight="600">OpenAI GPT-5.4 mini and…</text>
+    <text x="1726.2" y="170" text-anchor="middle" font-size="9" fill="#5A7088">3/17  ·  Update</text>
+    <rect x="1646.5" y="180" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="1726.2" y="194" text-anchor="middle" font-weight="600">Empty vector search end…</text>
+    <text x="1726.2" y="206" text-anchor="middle" font-size="9" fill="#5A7088">3/13  ·  Update</text>
+    <rect x="1646.5" y="216" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="1726.2" y="230" text-anchor="middle" font-weight="600">Declarative Feature Eng…</text>
+    <text x="1726.2" y="242" text-anchor="middle" font-size="9" fill="#5A7088">3/9  ·  Beta</text>
     <rect x="1646.5" y="252" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="1726.2" y="266" text-anchor="middle" font-weight="600">AI Gateway (Beta)</text>
-    <text x="1726.2" y="278" text-anchor="middle" font-size="9" fill="#5A7088">2/12  ·  Beta</text>
+    <text x="1726.2" y="266" text-anchor="middle" font-weight="600">Endpoint telemetry for…</text>
+    <text x="1726.2" y="278" text-anchor="middle" font-size="9" fill="#5A7088">3/6  ·  Beta</text>
     <rect x="1646.5" y="288" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1726.2" y="302" text-anchor="middle" font-weight="600">Anthropic Claude Opus 4…</text>
-    <text x="1726.2" y="314" text-anchor="middle" font-size="9" fill="#5A7088">2/5  ·  Update</text>
-    <rect x="1646.5" y="324" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1726.2" y="338" text-anchor="middle" font-weight="600">Connect Databricks Assi…</text>
-    <text x="1726.2" y="350" text-anchor="middle" font-size="9" fill="#5A7088">2/4  ·  Update</text>
+    <text x="1726.2" y="302" text-anchor="middle" font-weight="600">OpenAI GPT-5.4 now avai…</text>
+    <text x="1726.2" y="314" text-anchor="middle" font-size="9" fill="#5A7088">3/5  ·  Update</text>
     <rect x="1821.8" y="144" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1901.5" y="158" text-anchor="middle" font-weight="600">OpenAI GPT-5.4 mini and…</text>
-    <text x="1901.5" y="170" text-anchor="middle" font-size="9" fill="#5A7088">3/17  ·  Update</text>
-    <rect x="1821.8" y="180" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1901.5" y="194" text-anchor="middle" font-weight="600">Empty vector search end…</text>
-    <text x="1901.5" y="206" text-anchor="middle" font-size="9" fill="#5A7088">3/13  ·  Update</text>
-    <rect x="1821.8" y="216" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="1901.5" y="230" text-anchor="middle" font-weight="600">Declarative Feature Eng…</text>
-    <text x="1901.5" y="242" text-anchor="middle" font-size="9" fill="#5A7088">3/9  ·  Beta</text>
-    <rect x="1821.8" y="252" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="1901.5" y="266" text-anchor="middle" font-weight="600">Endpoint telemetry for…</text>
-    <text x="1901.5" y="278" text-anchor="middle" font-size="9" fill="#5A7088">3/6  ·  Beta</text>
-    <rect x="1821.8" y="288" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1901.5" y="302" text-anchor="middle" font-weight="600">OpenAI GPT-5.4 now avai…</text>
-    <text x="1901.5" y="314" text-anchor="middle" font-size="9" fill="#5A7088">3/5  ·  Update</text>
+    <text x="1901.5" y="158" text-anchor="middle" font-weight="600">OpenAI GPT-5.5 and GPT-…</text>
+    <text x="1901.5" y="170" text-anchor="middle" font-size="9" fill="#5A7088">4/24  ·  Update</text>
+    <rect x="1821.8" y="180" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
+    <text x="1901.5" y="194" text-anchor="middle" font-weight="600">Altering a catalog or s…</text>
+    <text x="1901.5" y="206" text-anchor="middle" font-size="9" fill="#5A7088">4/17  ·  GA</text>
+    <rect x="1821.8" y="216" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="1901.5" y="230" text-anchor="middle" font-weight="600">Anthropic Claude Opus 4…</text>
+    <text x="1901.5" y="242" text-anchor="middle" font-size="9" fill="#5A7088">4/16  ·  Update</text>
+    <rect x="1821.8" y="252" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="1901.5" y="266" text-anchor="middle" font-weight="600">Customer-managed keys n…</text>
+    <text x="1901.5" y="278" text-anchor="middle" font-size="9" fill="#5A7088">4/16  ·  Update</text>
+    <rect x="1821.8" y="288" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="1901.5" y="302" text-anchor="middle" font-weight="600">AI Gateway now governs…</text>
+    <text x="1901.5" y="314" text-anchor="middle" font-size="9" fill="#5A7088">4/15  ·  Beta</text>
+    <rect x="1821.8" y="324" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="1901.5" y="338" text-anchor="middle" font-weight="600">Vector Search retrieval…</text>
+    <text x="1901.5" y="350" text-anchor="middle" font-size="9" fill="#5A7088">4/13  ·  Beta</text>
     <rect x="1997.2" y="144" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="2076.9" y="158" text-anchor="middle" font-weight="600">OpenAI GPT-5.5 and GPT-…</text>
-    <text x="2076.9" y="170" text-anchor="middle" font-size="9" fill="#5A7088">4/24  ·  Update</text>
-    <rect x="1997.2" y="180" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="2076.9" y="194" text-anchor="middle" font-weight="600">Altering a catalog or s…</text>
-    <text x="2076.9" y="206" text-anchor="middle" font-size="9" fill="#5A7088">4/17  ·  GA</text>
-    <rect x="1997.2" y="216" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="2076.9" y="230" text-anchor="middle" font-weight="600">Anthropic Claude Opus 4…</text>
-    <text x="2076.9" y="242" text-anchor="middle" font-size="9" fill="#5A7088">4/16  ·  Update</text>
+    <text x="2076.9" y="158" text-anchor="middle" font-weight="600">Anthropic Claude Opus 4…</text>
+    <text x="2076.9" y="170" text-anchor="middle" font-size="9" fill="#5A7088">5/28  ·  Update</text>
+    <rect x="1997.2" y="180" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="2076.9" y="194" text-anchor="middle" font-weight="600">Removed legacy Assistan…</text>
+    <text x="2076.9" y="206" text-anchor="middle" font-size="9" fill="#5A7088">5/26  ·  Update</text>
+    <rect x="1997.2" y="216" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="2076.9" y="230" text-anchor="middle" font-weight="600">Serve custom LLMs with…</text>
+    <text x="2076.9" y="242" text-anchor="middle" font-size="9" fill="#5A7088">5/20  ·  Beta</text>
     <rect x="1997.2" y="252" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
     <text x="2076.9" y="266" text-anchor="middle" font-weight="600">Customer-managed keys n…</text>
-    <text x="2076.9" y="278" text-anchor="middle" font-size="9" fill="#5A7088">4/16  ·  Update</text>
-    <rect x="1997.2" y="288" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="2076.9" y="302" text-anchor="middle" font-weight="600">AI Gateway now governs…</text>
-    <text x="2076.9" y="314" text-anchor="middle" font-size="9" fill="#5A7088">4/15  ·  Beta</text>
-    <rect x="1997.2" y="324" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="2076.9" y="338" text-anchor="middle" font-weight="600">Vector Search retrieval…</text>
-    <text x="2076.9" y="350" text-anchor="middle" font-size="9" fill="#5A7088">4/13  ·  Beta</text>
-    <rect x="2172.6" y="144" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="2252.3" y="158" text-anchor="middle" font-weight="600">Serve custom LLMs with…</text>
-    <text x="2252.3" y="170" text-anchor="middle" font-size="9" fill="#5A7088">5/20  ·  Beta</text>
-    <rect x="2172.6" y="180" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="2252.3" y="194" text-anchor="middle" font-weight="600">Alibaba Cloud Qwen3.5 1…</text>
-    <text x="2252.3" y="206" text-anchor="middle" font-size="9" fill="#5A7088">5/5  ·  Public Preview</text>
+    <text x="2076.9" y="278" text-anchor="middle" font-size="9" fill="#5A7088">5/19  ·  Update</text>
+    <rect x="1997.2" y="288" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="2076.9" y="302" text-anchor="middle" font-weight="600">Alibaba Cloud Qwen3.5 1…</text>
+    <text x="2076.9" y="314" text-anchor="middle" font-size="9" fill="#5A7088">5/5  ·  Public Preview</text>
+    <rect x="2172.6" y="144" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="2252.3" y="158" text-anchor="middle" font-weight="600">Vector Search is now AI…</text>
+    <text x="2252.3" y="170" text-anchor="middle" font-size="9" fill="#5A7088">6/1  ·  Update</text>
   </g>
   <g font-size="13" fill="#0B1E36">
     <text x="40" y="574" font-weight="700" font-size="14">Status</text>
