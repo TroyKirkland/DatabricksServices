@@ -48,9 +48,12 @@ Refresh weekly or monthly:
 
 ```bash
 cd ProductEvolution
-./refresh.sh                   # last 12 months ending current month
+./refresh.sh                   # last 12 months; auto-commits + pushes if anything changed
 ./refresh.sh 2025-01 2026-05   # explicit range
+./refresh.sh --local-only      # preview only; skip git commit + push
 ```
+
+The refresh **only commits when the data actually changed** — feature-timeline.py stamps the SVG header with the latest event date in the dataset (not `datetime.now()`), so re-running on identical input produces zero diff. Staging is scoped to `features-*.json` and `by-product/` only, so any in-flight edits elsewhere are left alone.
 
 For **LLM-quality classification** (vs the keyword fallback), set an Anthropic key:
 

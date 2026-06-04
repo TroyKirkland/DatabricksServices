@@ -334,10 +334,16 @@ topics:
       - other
     refresh: |
       cd ProductEvolution && ./refresh.sh
+      # Default: auto-commits + pushes regenerated files to origin (no-op when data unchanged).
+      # --local-only: skip git operations, preview only.
       # For LLM-quality buckets (vs keyword fallback):
       #   export ANTHROPIC_API_KEY=sk-ant-...
       #   ./refresh.sh
     cadence: "Manual weekly or monthly. Cost is ~$0.01 per refresh on Haiku 4.5."
+    determinism: |
+      feature-timeline.py stamps SVG headers with the latest event date in the bucket
+      (not datetime.now()), so identical input -> identical PNG bytes -> zero git diff
+      and no commit. New events on a refresh = real commit + push.
 
 # ------------------------------------------------------------
 # How to regenerate
