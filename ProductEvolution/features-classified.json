@@ -1,265 +1,5 @@
 [
   {
-    "date": "June 27, 2025",
-    "year": 2025,
-    "month": "june",
-    "title": "Bring your own data lineage (Public Preview)",
-    "slug": "bring-your-own-data-lineage-public-preview",
-    "status": "Public Preview",
-    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#bring-your-own-data-lineage-public-preview",
-    "bucket": "unity-catalog"
-  },
-  {
-    "date": "June 26, 2025",
-    "year": 2025,
-    "month": "june",
-    "title": "New Databricks JDBC Driver is open source",
-    "slug": "new-databricks-jdbc-driver-is-open-source",
-    "status": "Update",
-    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#new-databricks-jdbc-driver-is-open-source",
-    "bucket": "databricks-sql"
-  },
-  {
-    "date": "June 25, 2025",
-    "year": 2025,
-    "month": "june",
-    "title": "MLfLow support for compliance security profile standards",
-    "slug": "mlflow-support-for-compliance-security-profile-standards",
-    "status": "Update",
-    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#mlflow-support-for-compliance-security-profile-standards",
-    "bucket": "mosaic-ai"
-  },
-  {
-    "date": "June 25, 2025",
-    "year": 2025,
-    "month": "june",
-    "title": "File arrival triggers with file events is now generally available",
-    "slug": "file-arrival-triggers-with-file-events-is-now-generally-available",
-    "status": "GA",
-    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#file-arrival-triggers-with-file-events-is-now-generally-available",
-    "bucket": "lakeflow"
-  },
-  {
-    "date": "June 24, 2025",
-    "year": 2025,
-    "month": "june",
-    "title": "Databricks Runtime 17.0 is GA",
-    "slug": "databricks-runtime-170-is-ga",
-    "status": "GA",
-    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#databricks-runtime-170-is-ga",
-    "bucket": "compute"
-  },
-  {
-    "date": "June 23, 2025",
-    "year": 2025,
-    "month": "june",
-    "title": "Custom rate limits for model serving endpoints",
-    "slug": "custom-rate-limits-for-model-serving-endpoints",
-    "status": "Update",
-    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#custom-rate-limits-for-model-serving-endpoints",
-    "bucket": "mosaic-ai"
-  },
-  {
-    "date": "June 20, 2025",
-    "year": 2025,
-    "month": "june",
-    "title": "Expanded feature support for FIPS-Compliant environments",
-    "slug": "expanded-feature-support-for-fips-compliant-environments",
-    "status": "Update",
-    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#expanded-feature-support-for-fips-compliant-environments",
-    "bucket": "security"
-  },
-  {
-    "date": "June 18, 2025",
-    "year": 2025,
-    "month": "june",
-    "title": "Jobs & Pipelines in the left navigation menu",
-    "slug": "jobs--pipelines-in-the-left-navigation-menu",
-    "status": "Update",
-    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#jobs--pipelines-in-the-left-navigation-menu",
-    "bucket": "workspace"
-  },
-  {
-    "date": "June 12, 2025",
-    "year": 2025,
-    "month": "june",
-    "title": "Automatic liquid clustering is now GA",
-    "slug": "automatic-liquid-clustering-is-now-ga",
-    "status": "GA",
-    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#automatic-liquid-clustering-is-now-ga",
-    "bucket": "delta-lake"
-  },
-  {
-    "date": "June 11, 2025",
-    "year": 2025,
-    "month": "june",
-    "title": "Lakebase, a managed PostgreSQL OLTP database, is in Public Preview",
-    "slug": "lakebase-a-managed-postgresql-oltp-database-is-in-public-preview",
-    "status": "Public Preview",
-    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#lakebase-a-managed-postgresql-oltp-database-is-in-public-preview",
-    "bucket": "lakebase"
-  },
-  {
-    "date": "June 11, 2025",
-    "year": 2025,
-    "month": "june",
-    "title": "Monitor and revoke personal access tokens in your account (GA)",
-    "slug": "monitor-and-revoke-personal-access-tokens-in-your-account-ga",
-    "status": "GA",
-    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#monitor-and-revoke-personal-access-tokens-in-your-account-ga",
-    "bucket": "security"
-  },
-  {
-    "date": "June 11, 2025",
-    "year": 2025,
-    "month": "june",
-    "title": "Microsoft SharePoint connector (Beta)",
-    "slug": "microsoft-sharepoint-connector-beta",
-    "status": "Beta",
-    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#microsoft-sharepoint-connector-beta",
-    "bucket": "lakeflow"
-  },
-  {
-    "date": "June 11, 2025",
-    "year": 2025,
-    "month": "june",
-    "title": "AI Gateway is now generally available",
-    "slug": "ai-gateway-is-now-generally-available",
-    "status": "GA",
-    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#ai-gateway-is-now-generally-available",
-    "bucket": "mosaic-ai"
-  },
-  {
-    "date": "June 11, 2025",
-    "year": 2025,
-    "month": "june",
-    "title": "AUTO CDC APIs replace APPLY CHANGES",
-    "slug": "auto-cdc-apis-replace-apply-changes",
-    "status": "Update",
-    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#auto-cdc-apis-replace-apply-changes",
-    "bucket": "lakeflow"
-  },
-  {
-    "date": "June 11, 2025",
-    "year": 2025,
-    "month": "june",
-    "title": "Databricks Jobs is now Lakeflow Jobs",
-    "slug": "databricks-jobs-is-now-lakeflow-jobs",
-    "status": "Update",
-    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#databricks-jobs-is-now-lakeflow-jobs",
-    "bucket": "lakeflow"
-  },
-  {
-    "date": "June 10, 2025",
-    "year": 2025,
-    "month": "june",
-    "title": "MLflow 3.0 is generally available",
-    "slug": "mlflow-30-is-generally-available",
-    "status": "GA",
-    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#mlflow-30-is-generally-available",
-    "bucket": "mosaic-ai"
-  },
-  {
-    "date": "June 10, 2025",
-    "year": 2025,
-    "month": "june",
-    "title": "Deployment jobs (Public Preview)",
-    "slug": "deployment-jobs-public-preview",
-    "status": "Public Preview",
-    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#deployment-jobs-public-preview",
-    "bucket": "mosaic-ai"
-  },
-  {
-    "date": "June 10, 2025",
-    "year": 2025,
-    "month": "june",
-    "title": "Serverless performance targets is now GA",
-    "slug": "serverless-performance-targets-is-now-ga",
-    "status": "GA",
-    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#serverless-performance-targets-is-now-ga",
-    "bucket": "compute"
-  },
-  {
-    "date": "June 10, 2025",
-    "year": 2025,
-    "month": "june",
-    "title": "Model Context Protocol (MCP) for AI agents is in Beta",
-    "slug": "model-context-protocol-mcp-for-ai-agents-is-in-beta",
-    "status": "Beta",
-    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#model-context-protocol-mcp-for-ai-agents-is-in-beta",
-    "bucket": "mosaic-ai"
-  },
-  {
-    "date": "June 9, 2025",
-    "year": 2025,
-    "month": "june",
-    "title": "Cross-platform view sharing is now GA",
-    "slug": "cross-platform-view-sharing-is-now-ga",
-    "status": "GA",
-    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#cross-platform-view-sharing-is-now-ga",
-    "bucket": "unity-catalog"
-  },
-  {
-    "date": "June 9, 2025",
-    "year": 2025,
-    "month": "june",
-    "title": "Manage network policies for serverless egress control (Generally Available)",
-    "slug": "manage-network-policies-for-serverless-egress-control-generally-available",
-    "status": "GA",
-    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#manage-network-policies-for-serverless-egress-control-generally-available",
-    "bucket": "security"
-  },
-  {
-    "date": "June 9, 2025",
-    "year": 2025,
-    "month": "june",
-    "title": "Tag policies is in Beta",
-    "slug": "tag-policies-is-in-beta",
-    "status": "Beta",
-    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#tag-policies-is-in-beta",
-    "bucket": "unity-catalog"
-  },
-  {
-    "date": "June 6, 2025",
-    "year": 2025,
-    "month": "june",
-    "title": "Serverless GPU compute is in Beta",
-    "slug": "serverless-gpu-compute-is-in-beta",
-    "status": "Beta",
-    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#serverless-gpu-compute-is-in-beta",
-    "bucket": "compute"
-  },
-  {
-    "date": "June 5, 2025",
-    "year": 2025,
-    "month": "june",
-    "title": "New consumer entitlement is generally available",
-    "slug": "new-consumer-entitlement-is-generally-available",
-    "status": "GA",
-    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#new-consumer-entitlement-is-generally-available",
-    "bucket": "security"
-  },
-  {
-    "date": "June 4, 2025",
-    "year": 2025,
-    "month": "june",
-    "title": "Salesforce Data Cloud File Sharing connector (Public Preview)",
-    "slug": "salesforce-data-cloud-file-sharing-connector-public-preview",
-    "status": "Public Preview",
-    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#salesforce-data-cloud-file-sharing-connector-public-preview",
-    "bucket": "unity-catalog"
-  },
-  {
-    "date": "June 3, 2025",
-    "year": 2025,
-    "month": "june",
-    "title": "Mosaic AI Vector Search storage-optimized endpoints are Public Preview",
-    "slug": "mosaic-ai-vector-search-storage-optimized-endpoints-are-public-preview",
-    "status": "Public Preview",
-    "url": "https://docs.databricks.com/aws/en/release-notes/product/2025/june#mosaic-ai-vector-search-storage-optimized-endpoints-are-public-preview",
-    "bucket": "mosaic-ai"
-  },
-  {
     "date": "July 31, 2025",
     "year": 2025,
     "month": "july",
@@ -3410,6 +3150,356 @@
     "bucket": "lakeflow"
   },
   {
+    "date": "June 23, 2026",
+    "year": 2026,
+    "month": "june",
+    "title": "Data Classification is now available by default for some workspaces with the compliance security profile enabled",
+    "slug": "data-classification-is-now-available-by-default-for-some-workspaces-with-the-compliance-security-profile-enabled",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#data-classification-is-now-available-by-default-for-some-workspaces-with-the-compliance-security-profile-enabled",
+    "bucket": "unity-catalog"
+  },
+  {
+    "date": "June 22, 2026",
+    "year": 2026,
+    "month": "june",
+    "title": "The Discover page is now in Public Preview",
+    "slug": "the-discover-page-is-now-in-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#the-discover-page-is-now-in-public-preview",
+    "bucket": "workspace"
+  },
+  {
+    "date": "June 18, 2026",
+    "year": 2026,
+    "month": "june",
+    "title": "Salesforce Marketing Cloud managed ingestion connector (Beta)",
+    "slug": "salesforce-marketing-cloud-managed-ingestion-connector-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#salesforce-marketing-cloud-managed-ingestion-connector-beta",
+    "bucket": "lakeflow"
+  },
+  {
+    "date": "June 18, 2026",
+    "year": 2026,
+    "month": "june",
+    "title": "Incremental ingestion for Workday Reports (Beta)",
+    "slug": "incremental-ingestion-for-workday-reports-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#incremental-ingestion-for-workday-reports-beta",
+    "bucket": "lakeflow"
+  },
+  {
+    "date": "June 18, 2026",
+    "year": 2026,
+    "month": "june",
+    "title": "Lakebase now supports Postgres 18",
+    "slug": "lakebase-now-supports-postgres-18",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#lakebase-now-supports-postgres-18",
+    "bucket": "lakebase"
+  },
+  {
+    "date": "June 18, 2026",
+    "year": 2026,
+    "month": "june",
+    "title": "Token auto-scoping for personal access tokens is now generally available",
+    "slug": "token-auto-scoping-for-personal-access-tokens-is-now-generally-available",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#token-auto-scoping-for-personal-access-tokens-is-now-generally-available",
+    "bucket": "security"
+  },
+  {
+    "date": "June 17, 2026",
+    "year": 2026,
+    "month": "june",
+    "title": "Redaction of the statement text in the query history system table begins",
+    "slug": "redaction-of-the-statement-text-in-the-query-history-system-table-begins",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#redaction-of-the-statement-text-in-the-query-history-system-table-begins",
+    "bucket": "databricks-sql"
+  },
+  {
+    "date": "June 17, 2026",
+    "year": 2026,
+    "month": "june",
+    "title": "Omnigent coding agent meta-harness is now in Beta",
+    "slug": "omnigent-coding-agent-meta-harness-is-now-in-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#omnigent-coding-agent-meta-harness-is-now-in-beta",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "June 17, 2026",
+    "year": 2026,
+    "month": "june",
+    "title": "Comments on foreign tables (Beta)",
+    "slug": "comments-on-foreign-tables-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#comments-on-foreign-tables-beta",
+    "bucket": "unity-catalog"
+  },
+  {
+    "date": "June 16, 2026",
+    "year": 2026,
+    "month": "june",
+    "title": "Install third-party apps from Databricks Marketplace",
+    "slug": "install-third-party-apps-from-databricks-marketplace",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#install-third-party-apps-from-databricks-marketplace",
+    "bucket": "apps-ecosystem"
+  },
+  {
+    "date": "June 15, 2026",
+    "year": 2026,
+    "month": "june",
+    "title": "Use Universal Commits to purchase Marketplace partner products",
+    "slug": "use-universal-commits-to-purchase-marketplace-partner-products",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#use-universal-commits-to-purchase-marketplace-partner-products",
+    "bucket": "apps-ecosystem"
+  },
+  {
+    "date": "June 15, 2026",
+    "year": 2026,
+    "month": "june",
+    "title": "Share data behind a firewall with SecureConnect (Public Preview)",
+    "slug": "share-data-behind-a-firewall-with-secureconnect-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#share-data-behind-a-firewall-with-secureconnect-public-preview",
+    "bucket": "unity-catalog"
+  },
+  {
+    "date": "June 15, 2026",
+    "year": 2026,
+    "month": "june",
+    "title": "OIDC is now supported for sharing to Iceberg clients",
+    "slug": "oidc-is-now-supported-for-sharing-to-iceberg-clients",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#oidc-is-now-supported-for-sharing-to-iceberg-clients",
+    "bucket": "unity-catalog"
+  },
+  {
+    "date": "June 15, 2026",
+    "year": 2026,
+    "month": "june",
+    "title": "Configure the recovery period for dropped managed tables (Public Preview)",
+    "slug": "configure-the-recovery-period-for-dropped-managed-tables-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#configure-the-recovery-period-for-dropped-managed-tables-public-preview",
+    "bucket": "unity-catalog"
+  },
+  {
+    "date": "June 12, 2026",
+    "year": 2026,
+    "month": "june",
+    "title": "Email notifications for expiring service principal tokens (Beta)",
+    "slug": "email-notifications-for-expiring-service-principal-tokens-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#email-notifications-for-expiring-service-principal-tokens-beta",
+    "bucket": "security"
+  },
+  {
+    "date": "June 12, 2026",
+    "year": 2026,
+    "month": "june",
+    "title": "Managed disaster recovery is now in Public Preview",
+    "slug": "managed-disaster-recovery-is-now-in-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#managed-disaster-recovery-is-now-in-public-preview",
+    "bucket": "security"
+  },
+  {
+    "date": "June 12, 2026",
+    "year": 2026,
+    "month": "june",
+    "title": "Mission Critical add-on is now in Public Preview",
+    "slug": "mission-critical-add-on-is-now-in-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#mission-critical-add-on-is-now-in-public-preview",
+    "bucket": "security"
+  },
+  {
+    "date": "June 12, 2026",
+    "year": 2026,
+    "month": "june",
+    "title": "Auto time-to-live for automatic row deletion is generally available",
+    "slug": "auto-time-to-live-for-automatic-row-deletion-is-generally-available",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#auto-time-to-live-for-automatic-row-deletion-is-generally-available",
+    "bucket": "delta-lake"
+  },
+  {
+    "date": "June 12, 2026",
+    "year": 2026,
+    "month": "june",
+    "title": "Converting a partitioned table to liquid clustering is generally available",
+    "slug": "converting-a-partitioned-table-to-liquid-clustering-is-generally-available",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#converting-a-partitioned-table-to-liquid-clustering-is-generally-available",
+    "bucket": "delta-lake"
+  },
+  {
+    "date": "June 16, 2026",
+    "year": 2026,
+    "month": "june",
+    "title": "Improved workspace files read performance",
+    "slug": "improved-workspace-files-read-performance",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#improved-workspace-files-read-performance",
+    "bucket": "workspace"
+  },
+  {
+    "date": "June 11, 2026",
+    "year": 2026,
+    "month": "june",
+    "title": "ABAC GRANT policies for models (Beta)",
+    "slug": "abac-grant-policies-for-models-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#abac-grant-policies-for-models-beta",
+    "bucket": "unity-catalog"
+  },
+  {
+    "date": "June 10, 2026",
+    "year": 2026,
+    "month": "june",
+    "title": "Schedule deferred policy enforcement for all-purpose compute",
+    "slug": "schedule-deferred-policy-enforcement-for-all-purpose-compute",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#schedule-deferred-policy-enforcement-for-all-purpose-compute",
+    "bucket": "compute"
+  },
+  {
+    "date": "June 10, 2026",
+    "year": 2026,
+    "month": "june",
+    "title": "Lakehouse Replay (Beta)",
+    "slug": "lakehouse-replay-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#lakehouse-replay-beta",
+    "bucket": "security"
+  },
+  {
+    "date": "June 10, 2026",
+    "year": 2026,
+    "month": "june",
+    "title": "Delta Sharing is now OpenSharing",
+    "slug": "delta-sharing-is-now-opensharing",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#delta-sharing-is-now-opensharing",
+    "bucket": "unity-catalog"
+  },
+  {
+    "date": "June 9, 2026",
+    "year": 2026,
+    "month": "june",
+    "title": "Automatic identity management for Okta (Public Preview)",
+    "slug": "automatic-identity-management-for-okta-public-preview",
+    "status": "Public Preview",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#automatic-identity-management-for-okta-public-preview",
+    "bucket": "security"
+  },
+  {
+    "date": "June 9, 2026",
+    "year": 2026,
+    "month": "june",
+    "title": "Anthropic Claude Fable 5 now available as a Databricks-hosted model",
+    "slug": "anthropic-claude-fable-5-now-available-as-a-databricks-hosted-model",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#anthropic-claude-fable-5-now-available-as-a-databricks-hosted-model",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "June 9, 2026",
+    "year": 2026,
+    "month": "june",
+    "title": "Identity federation enabled by default for all new workspaces",
+    "slug": "identity-federation-enabled-by-default-for-all-new-workspaces",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#identity-federation-enabled-by-default-for-all-new-workspaces",
+    "bucket": "security"
+  },
+  {
+    "date": "June 8, 2026",
+    "year": 2026,
+    "month": "june",
+    "title": "Monday.com managed ingestion connector (Beta)",
+    "slug": "mondaycom-managed-ingestion-connector-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#mondaycom-managed-ingestion-connector-beta",
+    "bucket": "lakeflow"
+  },
+  {
+    "date": "June 8, 2026",
+    "year": 2026,
+    "month": "june",
+    "title": "Zoho Books managed ingestion connector (Beta)",
+    "slug": "zoho-books-managed-ingestion-connector-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#zoho-books-managed-ingestion-connector-beta",
+    "bucket": "lakeflow"
+  },
+  {
+    "date": "June 8, 2026",
+    "year": 2026,
+    "month": "june",
+    "title": "External lineage is now generally available",
+    "slug": "external-lineage-is-now-generally-available",
+    "status": "GA",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#external-lineage-is-now-generally-available",
+    "bucket": "unity-catalog"
+  },
+  {
+    "date": "June 8, 2026",
+    "year": 2026,
+    "month": "june",
+    "title": "AI Search supports selected text columns, sorting, and aggregations (Beta)",
+    "slug": "ai-search-supports-selected-text-columns-sorting-and-aggregations-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#ai-search-supports-selected-text-columns-sorting-and-aggregations-beta",
+    "bucket": "mosaic-ai"
+  },
+  {
+    "date": "June 5, 2026",
+    "year": 2026,
+    "month": "june",
+    "title": "Managed SharePoint connector adds structured file ingestion and file metadata support (Beta)",
+    "slug": "managed-sharepoint-connector-adds-structured-file-ingestion-and-file-metadata-support-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#managed-sharepoint-connector-adds-structured-file-ingestion-and-file-metadata-support-beta",
+    "bucket": "lakeflow"
+  },
+  {
+    "date": "June 5, 2026",
+    "year": 2026,
+    "month": "june",
+    "title": "AWS Graviton instances are now supported with the compliance security profile",
+    "slug": "aws-graviton-instances-are-now-supported-with-the-compliance-security-profile",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#aws-graviton-instances-are-now-supported-with-the-compliance-security-profile",
+    "bucket": "compute"
+  },
+  {
+    "date": "June 4, 2026",
+    "year": 2026,
+    "month": "june",
+    "title": "Improved workspace file write performance on classic compute",
+    "slug": "improved-workspace-file-write-performance-on-classic-compute",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#improved-workspace-file-write-performance-on-classic-compute",
+    "bucket": "workspace"
+  },
+  {
+    "date": "June 4, 2026",
+    "year": 2026,
+    "month": "june",
+    "title": "Set budgets for Genie usage",
+    "slug": "set-budgets-for-genie-usage",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#set-budgets-for-genie-usage",
+    "bucket": "aibi"
+  },
+  {
     "date": "June 3, 2026",
     "year": 2026,
     "month": "june",
@@ -3418,6 +3508,56 @@
     "status": "Beta",
     "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#table-update-triggers-on-delta-sharing-and-system-tables-beta",
     "bucket": "lakeflow"
+  },
+  {
+    "date": "June 2, 2026",
+    "year": 2026,
+    "month": "june",
+    "title": "Pendo connector (Beta)",
+    "slug": "pendo-connector-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#pendo-connector-beta",
+    "bucket": "lakeflow"
+  },
+  {
+    "date": "June 2, 2026",
+    "year": 2026,
+    "month": "june",
+    "title": "Zoom Logs managed ingestion connector (Beta)",
+    "slug": "zoom-logs-managed-ingestion-connector-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#zoom-logs-managed-ingestion-connector-beta",
+    "bucket": "lakeflow"
+  },
+  {
+    "date": "June 2, 2026",
+    "year": 2026,
+    "month": "june",
+    "title": "Managed RabbitMQ connector (Beta)",
+    "slug": "managed-rabbitmq-connector-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#managed-rabbitmq-connector-beta",
+    "bucket": "lakeflow"
+  },
+  {
+    "date": "June 2, 2026",
+    "year": 2026,
+    "month": "june",
+    "title": "Slack Access and Integration Logs managed ingestion connector (Beta)",
+    "slug": "slack-access-and-integration-logs-managed-ingestion-connector-beta",
+    "status": "Beta",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#slack-access-and-integration-logs-managed-ingestion-connector-beta",
+    "bucket": "lakeflow"
+  },
+  {
+    "date": "June 1, 2026",
+    "year": 2026,
+    "month": "june",
+    "title": "Lakebase snapshot storage is now billed",
+    "slug": "lakebase-snapshot-storage-is-now-billed",
+    "status": "Update",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#lakebase-snapshot-storage-is-now-billed",
+    "bucket": "lakebase"
   },
   {
     "date": "June 1, 2026",
@@ -3438,15 +3578,5 @@
     "status": "Update",
     "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#column-popularity-is-now-available-in-the-catalog-explorer",
     "bucket": "unity-catalog"
-  },
-  {
-    "date": "June 2, 2026",
-    "year": 2026,
-    "month": "june",
-    "title": "Zoom Logs managed ingestion connector (Beta)",
-    "slug": "zoom-logs-managed-ingestion-connector-beta",
-    "status": "Beta",
-    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/june#zoom-logs-managed-ingestion-connector-beta",
-    "bucket": "lakeflow"
   }
 ]

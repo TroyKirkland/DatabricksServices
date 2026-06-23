@@ -15,212 +15,220 @@
   <rect width="2400" height="628" fill="url(#bg)"/>
   <rect x="0" y="0" width="2400" height="80" fill="url(#headerBg)"/>
   <text x="40" y="44" fill="#FFFFFF" font-size="28" font-weight="700">Lakeflow <tspan fill="#9CB0CC" font-size="18" font-weight="400">— feature timeline</tspan></text>
-  <text x="40" y="68" fill="#9CB0CC" font-size="13">57 events  ·  Jun 2025 → Jun 2026  ·  data through 2026-06-03</text>
+  <text x="40" y="68" fill="#9CB0CC" font-size="13">61 events  ·  Aug 2025 → Jun 2026  ·  data through 2026-06-18</text>
   <rect x="2270" y="22" width="92" height="28" fill="#FF3621" rx="4"/><text x="2316" y="41" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">lakeflow</text>
   <g font-size="14" font-weight="600" fill="#0B1E36" text-anchor="middle">
-    <text x="147.7" y="124">Jun 25</text>
-    <text x="323.1" y="124">Jul 25</text>
-    <text x="498.5" y="124">Aug 25</text>
-    <text x="673.8" y="124">Sep 25</text>
-    <text x="849.2" y="124">Oct 25</text>
-    <text x="1024.6" y="124">Nov 25</text>
-    <text x="1200.0" y="124">Dec 25</text>
-    <text x="1375.4" y="124">Jan 26</text>
-    <text x="1550.8" y="124">Feb 26</text>
-    <text x="1726.2" y="124">Mar 26</text>
-    <text x="1901.5" y="124">Apr 26</text>
-    <text x="2076.9" y="124">May 26</text>
-    <text x="2252.3" y="124">Jun 26</text>
+    <text x="163.6" y="124">Aug 25</text>
+    <text x="370.9" y="124">Sep 25</text>
+    <text x="578.2" y="124">Oct 25</text>
+    <text x="785.5" y="124">Nov 25</text>
+    <text x="992.7" y="124">Dec 25</text>
+    <text x="1200.0" y="124">Jan 26</text>
+    <text x="1407.3" y="124">Feb 26</text>
+    <text x="1614.5" y="124">Mar 26</text>
+    <text x="1821.8" y="124">Apr 26</text>
+    <text x="2029.1" y="124">May 26</text>
+    <text x="2236.4" y="124">Jun 26</text>
   </g>
   <g stroke="#DDE3EB" stroke-width="1">
     <line x1="60.0" y1="130" x2="60.0" y2="518"/>
-    <line x1="235.4" y1="130" x2="235.4" y2="518"/>
-    <line x1="410.8" y1="130" x2="410.8" y2="518"/>
-    <line x1="586.2" y1="130" x2="586.2" y2="518"/>
-    <line x1="761.5" y1="130" x2="761.5" y2="518"/>
-    <line x1="936.9" y1="130" x2="936.9" y2="518"/>
-    <line x1="1112.3" y1="130" x2="1112.3" y2="518"/>
-    <line x1="1287.7" y1="130" x2="1287.7" y2="518"/>
-    <line x1="1463.1" y1="130" x2="1463.1" y2="518"/>
-    <line x1="1638.5" y1="130" x2="1638.5" y2="518"/>
-    <line x1="1813.8" y1="130" x2="1813.8" y2="518"/>
-    <line x1="1989.2" y1="130" x2="1989.2" y2="518"/>
-    <line x1="2164.6" y1="130" x2="2164.6" y2="518"/>
+    <line x1="267.3" y1="130" x2="267.3" y2="518"/>
+    <line x1="474.5" y1="130" x2="474.5" y2="518"/>
+    <line x1="681.8" y1="130" x2="681.8" y2="518"/>
+    <line x1="889.1" y1="130" x2="889.1" y2="518"/>
+    <line x1="1096.4" y1="130" x2="1096.4" y2="518"/>
+    <line x1="1303.6" y1="130" x2="1303.6" y2="518"/>
+    <line x1="1510.9" y1="130" x2="1510.9" y2="518"/>
+    <line x1="1718.2" y1="130" x2="1718.2" y2="518"/>
+    <line x1="1925.5" y1="130" x2="1925.5" y2="518"/>
+    <line x1="2132.7" y1="130" x2="2132.7" y2="518"/>
     <line x1="2340.0" y1="130" x2="2340.0" y2="518"/>
   </g>
   <rect x="0" y="130" width="2400" height="388" fill="#0B1E36" fill-opacity="0.02"/>
   <g font-size="11" fill="#0B1E36">
-    <rect x="68.0" y="144" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="147.7" y="158" text-anchor="middle" font-weight="600">File arrival triggers w…</text>
-    <text x="147.7" y="170" text-anchor="middle" font-size="9" fill="#5A7088">6/25  ·  GA</text>
-    <rect x="68.0" y="180" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="147.7" y="194" text-anchor="middle" font-weight="600">Microsoft SharePoint co…</text>
-    <text x="147.7" y="206" text-anchor="middle" font-size="9" fill="#5A7088">6/11  ·  Beta</text>
-    <rect x="68.0" y="216" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="147.7" y="230" text-anchor="middle" font-weight="600">AUTO CDC APIs replace A…</text>
-    <text x="147.7" y="242" text-anchor="middle" font-size="9" fill="#5A7088">6/11  ·  Update</text>
-    <rect x="68.0" y="252" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="147.7" y="266" text-anchor="middle" font-weight="600">Databricks Jobs is now…</text>
-    <text x="147.7" y="278" text-anchor="middle" font-size="9" fill="#5A7088">6/11  ·  Update</text>
-    <rect x="418.8" y="144" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="498.5" y="158" text-anchor="middle" font-weight="600">Microsoft SQL Server co…</text>
-    <text x="498.5" y="170" text-anchor="middle" font-size="9" fill="#5A7088">8/26  ·  GA</text>
-    <rect x="418.8" y="180" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="498.5" y="194" text-anchor="middle" font-weight="600">Jobs in continuous mode…</text>
-    <text x="498.5" y="206" text-anchor="middle" font-size="9" fill="#5A7088">8/11  ·  Update</text>
-    <rect x="418.8" y="216" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="498.5" y="230" text-anchor="middle" font-weight="600">ServiceNow connector GA</text>
-    <text x="498.5" y="242" text-anchor="middle" font-size="9" fill="#5A7088">8/8  ·  GA</text>
-    <rect x="594.2" y="144" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="673.8" y="158" text-anchor="middle" font-weight="600">Pipeline update timelin…</text>
-    <text x="673.8" y="170" text-anchor="middle" font-size="9" fill="#5A7088">9/30  ·  Public Preview</text>
-    <rect x="594.2" y="180" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="673.8" y="194" text-anchor="middle" font-weight="600">Lakeflow Pipelines Edit…</text>
-    <text x="673.8" y="206" text-anchor="middle" font-size="9" fill="#5A7088">9/29  ·  Public Preview</text>
-    <rect x="594.2" y="216" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="673.8" y="230" text-anchor="middle" font-weight="600">New requirement to crea…</text>
-    <text x="673.8" y="242" text-anchor="middle" font-size="9" fill="#5A7088">9/29  ·  Update</text>
-    <rect x="594.2" y="252" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="673.8" y="266" text-anchor="middle" font-weight="600">Google Analytics Raw Da…</text>
-    <text x="673.8" y="278" text-anchor="middle" font-size="9" fill="#5A7088">9/10  ·  GA</text>
-    <rect x="594.2" y="288" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="673.8" y="302" text-anchor="middle" font-weight="600">SQL Server connector su…</text>
-    <text x="673.8" y="314" text-anchor="middle" font-size="9" fill="#5A7088">9/1  ·  Update</text>
-    <rect x="769.5" y="144" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="849.2" y="158" text-anchor="middle" font-weight="600">Salesforce ingestion co…</text>
-    <text x="849.2" y="170" text-anchor="middle" font-size="9" fill="#5A7088">10/31  ·  Update</text>
-    <rect x="769.5" y="180" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="849.2" y="194" text-anchor="middle" font-weight="600">Jobs can now be trigger…</text>
-    <text x="849.2" y="206" text-anchor="middle" font-size="9" fill="#5A7088">10/16  ·  Update</text>
-    <rect x="769.5" y="216" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="849.2" y="230" text-anchor="middle" font-weight="600">Create backfill job runs</text>
-    <text x="849.2" y="242" text-anchor="middle" font-size="9" fill="#5A7088">10/14  ·  Update</text>
-    <rect x="944.9" y="144" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1024.6" y="158" text-anchor="middle" font-weight="600">Configure full refresh…</text>
-    <text x="1024.6" y="170" text-anchor="middle" font-size="9" fill="#5A7088">11/21  ·  Update</text>
-    <rect x="944.9" y="180" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1024.6" y="194" text-anchor="middle" font-weight="600">Jobs can now be trigger…</text>
-    <text x="1024.6" y="206" text-anchor="middle" font-size="9" fill="#5A7088">11/17  ·  Update</text>
-    <rect x="944.9" y="216" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1024.6" y="230" text-anchor="middle" font-weight="600">Improved full refresh f…</text>
-    <text x="1024.6" y="242" text-anchor="middle" font-size="9" fill="#5A7088">11/14  ·  Update</text>
-    <rect x="944.9" y="252" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="1024.6" y="266" text-anchor="middle" font-weight="600">SFTP connector (Public…</text>
-    <text x="1024.6" y="278" text-anchor="middle" font-size="9" fill="#5A7088">11/13  ·  Public Preview</text>
-    <rect x="944.9" y="288" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1024.6" y="302" text-anchor="middle" font-weight="600">Lakeflow Declarative Pi…</text>
-    <text x="1024.6" y="314" text-anchor="middle" font-size="9" fill="#5A7088">11/12  ·  Update</text>
-    <rect x="944.9" y="324" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1024.6" y="338" text-anchor="middle" font-weight="600">Serverless notebook tas…</text>
-    <text x="1024.6" y="350" text-anchor="middle" font-size="9" fill="#5A7088">11/5  ·  Update</text>
-    <rect x="1120.3" y="144" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="1200.0" y="158" text-anchor="middle" font-weight="600">Meta Ads connector (Bet…</text>
-    <text x="1200.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">12/18  ·  Beta</text>
-    <rect x="1120.3" y="180" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="1200.0" y="194" text-anchor="middle" font-weight="600">Confluence connector (B…</text>
-    <text x="1200.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">12/16  ·  Beta</text>
-    <rect x="1120.3" y="216" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="1200.0" y="230" text-anchor="middle" font-weight="600">Customizable SharePoint…</text>
-    <text x="1200.0" y="242" text-anchor="middle" font-size="9" fill="#5A7088">12/10  ·  Beta</text>
-    <rect x="1120.3" y="252" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="1200.0" y="266" text-anchor="middle" font-weight="600">NetSuite connector (Pub…</text>
-    <text x="1200.0" y="278" text-anchor="middle" font-size="9" fill="#5A7088">12/10  ·  Public Preview</text>
-    <rect x="1120.3" y="288" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="1200.0" y="302" text-anchor="middle" font-weight="600">Jira connector (Beta)</text>
-    <text x="1200.0" y="314" text-anchor="middle" font-size="9" fill="#5A7088">12/10  ·  Beta</text>
-    <rect x="1120.3" y="324" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="1200.0" y="338" text-anchor="middle" font-weight="600">Microsoft Dynamics 365…</text>
-    <text x="1200.0" y="350" text-anchor="middle" font-size="9" fill="#5A7088">12/10  ·  Public Preview</text>
-    <rect x="1120.3" y="360" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="1200.0" y="374" text-anchor="middle" font-weight="600">New columns in Lakeflow…</text>
-    <text x="1200.0" y="386" text-anchor="middle" font-size="9" fill="#5A7088">12/9  ·  Public Preview</text>
-    <rect x="1295.7" y="144" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="1375.4" y="158" text-anchor="middle" font-weight="600">Trigger on update for p…</text>
-    <text x="1375.4" y="170" text-anchor="middle" font-size="9" fill="#5A7088">1/30  ·  GA</text>
-    <rect x="1295.7" y="180" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="1375.4" y="194" text-anchor="middle" font-weight="600">Lakeflow jobs system ta…</text>
-    <text x="1375.4" y="206" text-anchor="middle" font-size="9" fill="#5A7088">1/30  ·  GA</text>
-    <rect x="1295.7" y="216" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="1375.4" y="230" text-anchor="middle" font-weight="600">Google Drive connector…</text>
-    <text x="1375.4" y="242" text-anchor="middle" font-size="9" fill="#5A7088">1/23  ·  Beta</text>
-    <rect x="1295.7" y="252" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="1375.4" y="266" text-anchor="middle" font-weight="600">Ingest Salesforce formu…</text>
-    <text x="1375.4" y="278" text-anchor="middle" font-size="9" fill="#5A7088">1/13  ·  Beta</text>
-    <rect x="1295.7" y="288" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="1375.4" y="302" text-anchor="middle" font-weight="600">Row filtering for manag…</text>
-    <text x="1375.4" y="314" text-anchor="middle" font-size="9" fill="#5A7088">1/13  ·  Beta</text>
-    <rect x="1471.1" y="144" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="1550.8" y="158" text-anchor="middle" font-weight="600">TikTok Ads connector (B…</text>
-    <text x="1550.8" y="170" text-anchor="middle" font-size="9" fill="#5A7088">2/18  ·  Beta</text>
-    <rect x="1471.1" y="180" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="1550.8" y="194" text-anchor="middle" font-weight="600">HubSpot connector (Beta)</text>
-    <text x="1550.8" y="206" text-anchor="middle" font-size="9" fill="#5A7088">2/12  ·  Beta</text>
-    <rect x="1471.1" y="216" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="1550.8" y="230" text-anchor="middle" font-weight="600">Google Ads connector (B…</text>
-    <text x="1550.8" y="242" text-anchor="middle" font-size="9" fill="#5A7088">2/5  ·  Beta</text>
-    <rect x="1471.1" y="252" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="1550.8" y="266" text-anchor="middle" font-weight="600">Applying filters, masks…</text>
-    <text x="1550.8" y="278" text-anchor="middle" font-size="9" fill="#5A7088">2/5  ·  GA</text>
-    <rect x="1471.1" y="288" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="1550.8" y="302" text-anchor="middle" font-weight="600">Zendesk Support connect…</text>
-    <text x="1550.8" y="314" text-anchor="middle" font-size="9" fill="#5A7088">2/2  ·  Beta</text>
-    <rect x="1646.5" y="144" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="1726.2" y="158" text-anchor="middle" font-weight="600">Auto Loader supports au…</text>
-    <text x="1726.2" y="170" text-anchor="middle" font-size="9" fill="#5A7088">3/25  ·  Public Preview</text>
-    <rect x="1646.5" y="180" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="1726.2" y="194" text-anchor="middle" font-weight="600">SQL alert task for jobs…</text>
-    <text x="1726.2" y="206" text-anchor="middle" font-size="9" fill="#5A7088">3/19  ·  Beta</text>
-    <rect x="1646.5" y="216" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="1726.2" y="230" text-anchor="middle" font-weight="600">Workday HCM connector (…</text>
-    <text x="1726.2" y="242" text-anchor="middle" font-size="9" fill="#5A7088">3/9  ·  Beta</text>
-    <rect x="1821.8" y="144" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="1901.5" y="158" text-anchor="middle" font-weight="600">Disabling tasks in Lake…</text>
-    <text x="1901.5" y="170" text-anchor="middle" font-size="9" fill="#5A7088">4/30  ·  GA</text>
-    <rect x="1821.8" y="180" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="1901.5" y="194" text-anchor="middle" font-weight="600">Zendesk Support connect…</text>
-    <text x="1901.5" y="206" text-anchor="middle" font-size="9" fill="#5A7088">4/28  ·  GA</text>
-    <rect x="1821.8" y="216" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="1901.5" y="230" text-anchor="middle" font-weight="600">Confluence connector (G…</text>
-    <text x="1901.5" y="242" text-anchor="middle" font-size="9" fill="#5A7088">4/25  ·  GA</text>
-    <rect x="1821.8" y="252" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="1901.5" y="266" text-anchor="middle" font-weight="600">Query-based connectors…</text>
-    <text x="1901.5" y="278" text-anchor="middle" font-size="9" fill="#5A7088">4/15  ·  Public Preview</text>
-    <rect x="1997.2" y="144" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="2076.9" y="158" text-anchor="middle" font-weight="600">Query-based connectors…</text>
-    <text x="2076.9" y="170" text-anchor="middle" font-size="9" fill="#5A7088">5/29  ·  GA</text>
-    <rect x="1997.2" y="180" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="2076.9" y="194" text-anchor="middle" font-weight="600">Google Drive managed in…</text>
-    <text x="2076.9" y="206" text-anchor="middle" font-size="9" fill="#5A7088">5/27  ·  Beta</text>
-    <rect x="1997.2" y="216" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="2076.9" y="230" text-anchor="middle" font-weight="600">SQL alert task in Lakef…</text>
-    <text x="2076.9" y="242" text-anchor="middle" font-size="9" fill="#5A7088">5/14  ·  Public Preview</text>
-    <rect x="1997.2" y="252" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="2076.9" y="266" text-anchor="middle" font-weight="600">HubSpot connector (GA)</text>
-    <text x="2076.9" y="278" text-anchor="middle" font-size="9" fill="#5A7088">5/11  ·  GA</text>
-    <rect x="1997.2" y="288" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="2076.9" y="302" text-anchor="middle" font-weight="600">Standalone pipelines on…</text>
-    <text x="2076.9" y="314" text-anchor="middle" font-size="9" fill="#5A7088">5/7  ·  Beta</text>
-    <rect x="1997.2" y="324" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="2076.9" y="338" text-anchor="middle" font-weight="600">Outlook managed ingesti…</text>
-    <text x="2076.9" y="350" text-anchor="middle" font-size="9" fill="#5A7088">5/5  ·  Beta</text>
-    <rect x="1997.2" y="360" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="2076.9" y="374" text-anchor="middle" font-weight="600">GitHub managed ingestio…</text>
-    <text x="2076.9" y="386" text-anchor="middle" font-size="9" fill="#5A7088">5/5  ·  Beta</text>
-    <rect x="1997.2" y="396" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="2076.9" y="410" text-anchor="middle" font-weight="600">Smartsheet managed inge…</text>
-    <text x="2076.9" y="422" text-anchor="middle" font-size="9" fill="#5A7088">5/5  ·  Beta</text>
-    <rect x="1997.2" y="432" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="2076.9" y="446" text-anchor="middle" font-weight="600">Lakeflow Pipelines Edit…</text>
-    <text x="2076.9" y="458" text-anchor="middle" font-size="9" fill="#5A7088">5/4  ·  GA</text>
-    <rect x="1997.2" y="468" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="2076.9" y="482" text-anchor="middle" font-weight="600">Community connectors (B…</text>
-    <text x="2076.9" y="494" text-anchor="middle" font-size="9" fill="#5A7088">5/1  ·  Beta</text>
-    <rect x="2172.6" y="144" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="2252.3" y="158" text-anchor="middle" font-weight="600">Table update triggers o…</text>
-    <text x="2252.3" y="170" text-anchor="middle" font-size="9" fill="#5A7088">6/3  ·  Beta</text>
-    <rect x="2172.6" y="180" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="2252.3" y="194" text-anchor="middle" font-weight="600">Zoom Logs managed inges…</text>
-    <text x="2252.3" y="206" text-anchor="middle" font-size="9" fill="#5A7088">6/2  ·  Beta</text>
+    <rect x="68.0" y="144" width="191.3" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
+    <text x="163.6" y="158" text-anchor="middle" font-weight="600">Microsoft SQL Server connec…</text>
+    <text x="163.6" y="170" text-anchor="middle" font-size="9" fill="#5A7088">8/26  ·  GA</text>
+    <rect x="68.0" y="180" width="191.3" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="163.6" y="194" text-anchor="middle" font-weight="600">Jobs in continuous mode can…</text>
+    <text x="163.6" y="206" text-anchor="middle" font-size="9" fill="#5A7088">8/11  ·  Update</text>
+    <rect x="68.0" y="216" width="191.3" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
+    <text x="163.6" y="230" text-anchor="middle" font-weight="600">ServiceNow connector GA</text>
+    <text x="163.6" y="242" text-anchor="middle" font-size="9" fill="#5A7088">8/8  ·  GA</text>
+    <rect x="275.3" y="144" width="191.3" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="370.9" y="158" text-anchor="middle" font-weight="600">Pipeline update timeline ta…</text>
+    <text x="370.9" y="170" text-anchor="middle" font-size="9" fill="#5A7088">9/30  ·  Public Preview</text>
+    <rect x="275.3" y="180" width="191.3" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="370.9" y="194" text-anchor="middle" font-weight="600">Lakeflow Pipelines Editor i…</text>
+    <text x="370.9" y="206" text-anchor="middle" font-size="9" fill="#5A7088">9/29  ·  Public Preview</text>
+    <rect x="275.3" y="216" width="191.3" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="370.9" y="230" text-anchor="middle" font-weight="600">New requirement to create c…</text>
+    <text x="370.9" y="242" text-anchor="middle" font-size="9" fill="#5A7088">9/29  ·  Update</text>
+    <rect x="275.3" y="252" width="191.3" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
+    <text x="370.9" y="266" text-anchor="middle" font-weight="600">Google Analytics Raw Data c…</text>
+    <text x="370.9" y="278" text-anchor="middle" font-size="9" fill="#5A7088">9/10  ·  GA</text>
+    <rect x="275.3" y="288" width="191.3" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="370.9" y="302" text-anchor="middle" font-weight="600">SQL Server connector suppor…</text>
+    <text x="370.9" y="314" text-anchor="middle" font-size="9" fill="#5A7088">9/1  ·  Update</text>
+    <rect x="482.5" y="144" width="191.3" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="578.2" y="158" text-anchor="middle" font-weight="600">Salesforce ingestion connec…</text>
+    <text x="578.2" y="170" text-anchor="middle" font-size="9" fill="#5A7088">10/31  ·  Update</text>
+    <rect x="482.5" y="180" width="191.3" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="578.2" y="194" text-anchor="middle" font-weight="600">Jobs can now be triggered o…</text>
+    <text x="578.2" y="206" text-anchor="middle" font-size="9" fill="#5A7088">10/16  ·  Update</text>
+    <rect x="482.5" y="216" width="191.3" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="578.2" y="230" text-anchor="middle" font-weight="600">Create backfill job runs</text>
+    <text x="578.2" y="242" text-anchor="middle" font-size="9" fill="#5A7088">10/14  ·  Update</text>
+    <rect x="689.8" y="144" width="191.3" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="785.5" y="158" text-anchor="middle" font-weight="600">Configure full refresh beha…</text>
+    <text x="785.5" y="170" text-anchor="middle" font-size="9" fill="#5A7088">11/21  ·  Update</text>
+    <rect x="689.8" y="180" width="191.3" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="785.5" y="194" text-anchor="middle" font-weight="600">Jobs can now be triggered o…</text>
+    <text x="785.5" y="206" text-anchor="middle" font-size="9" fill="#5A7088">11/17  ·  Update</text>
+    <rect x="689.8" y="216" width="191.3" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="785.5" y="230" text-anchor="middle" font-weight="600">Improved full refresh flow…</text>
+    <text x="785.5" y="242" text-anchor="middle" font-size="9" fill="#5A7088">11/14  ·  Update</text>
+    <rect x="689.8" y="252" width="191.3" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="785.5" y="266" text-anchor="middle" font-weight="600">SFTP connector (Public Prev…</text>
+    <text x="785.5" y="278" text-anchor="middle" font-size="9" fill="#5A7088">11/13  ·  Public Preview</text>
+    <rect x="689.8" y="288" width="191.3" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="785.5" y="302" text-anchor="middle" font-weight="600">Lakeflow Declarative Pipeli…</text>
+    <text x="785.5" y="314" text-anchor="middle" font-size="9" fill="#5A7088">11/12  ·  Update</text>
+    <rect x="689.8" y="324" width="191.3" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="785.5" y="338" text-anchor="middle" font-weight="600">Serverless notebook tasks c…</text>
+    <text x="785.5" y="350" text-anchor="middle" font-size="9" fill="#5A7088">11/5  ·  Update</text>
+    <rect x="897.1" y="144" width="191.3" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="992.7" y="158" text-anchor="middle" font-weight="600">Meta Ads connector (Beta)</text>
+    <text x="992.7" y="170" text-anchor="middle" font-size="9" fill="#5A7088">12/18  ·  Beta</text>
+    <rect x="897.1" y="180" width="191.3" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="992.7" y="194" text-anchor="middle" font-weight="600">Confluence connector (Beta)</text>
+    <text x="992.7" y="206" text-anchor="middle" font-size="9" fill="#5A7088">12/16  ·  Beta</text>
+    <rect x="897.1" y="216" width="191.3" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="992.7" y="230" text-anchor="middle" font-weight="600">Customizable SharePoint con…</text>
+    <text x="992.7" y="242" text-anchor="middle" font-size="9" fill="#5A7088">12/10  ·  Beta</text>
+    <rect x="897.1" y="252" width="191.3" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="992.7" y="266" text-anchor="middle" font-weight="600">NetSuite connector (Public…</text>
+    <text x="992.7" y="278" text-anchor="middle" font-size="9" fill="#5A7088">12/10  ·  Public Preview</text>
+    <rect x="897.1" y="288" width="191.3" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="992.7" y="302" text-anchor="middle" font-weight="600">Jira connector (Beta)</text>
+    <text x="992.7" y="314" text-anchor="middle" font-size="9" fill="#5A7088">12/10  ·  Beta</text>
+    <rect x="897.1" y="324" width="191.3" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="992.7" y="338" text-anchor="middle" font-weight="600">Microsoft Dynamics 365 conn…</text>
+    <text x="992.7" y="350" text-anchor="middle" font-size="9" fill="#5A7088">12/10  ·  Public Preview</text>
+    <rect x="897.1" y="360" width="191.3" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="992.7" y="374" text-anchor="middle" font-weight="600">New columns in Lakeflow sys…</text>
+    <text x="992.7" y="386" text-anchor="middle" font-size="9" fill="#5A7088">12/9  ·  Public Preview</text>
+    <rect x="1104.4" y="144" width="191.3" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
+    <text x="1200.0" y="158" text-anchor="middle" font-weight="600">Trigger on update for pipel…</text>
+    <text x="1200.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">1/30  ·  GA</text>
+    <rect x="1104.4" y="180" width="191.3" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
+    <text x="1200.0" y="194" text-anchor="middle" font-weight="600">Lakeflow jobs system tables…</text>
+    <text x="1200.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">1/30  ·  GA</text>
+    <rect x="1104.4" y="216" width="191.3" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="1200.0" y="230" text-anchor="middle" font-weight="600">Google Drive connector (Bet…</text>
+    <text x="1200.0" y="242" text-anchor="middle" font-size="9" fill="#5A7088">1/23  ·  Beta</text>
+    <rect x="1104.4" y="252" width="191.3" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="1200.0" y="266" text-anchor="middle" font-weight="600">Ingest Salesforce formula f…</text>
+    <text x="1200.0" y="278" text-anchor="middle" font-size="9" fill="#5A7088">1/13  ·  Beta</text>
+    <rect x="1104.4" y="288" width="191.3" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="1200.0" y="302" text-anchor="middle" font-weight="600">Row filtering for managed i…</text>
+    <text x="1200.0" y="314" text-anchor="middle" font-size="9" fill="#5A7088">1/13  ·  Beta</text>
+    <rect x="1311.6" y="144" width="191.3" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="1407.3" y="158" text-anchor="middle" font-weight="600">TikTok Ads connector (Beta)</text>
+    <text x="1407.3" y="170" text-anchor="middle" font-size="9" fill="#5A7088">2/18  ·  Beta</text>
+    <rect x="1311.6" y="180" width="191.3" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="1407.3" y="194" text-anchor="middle" font-weight="600">HubSpot connector (Beta)</text>
+    <text x="1407.3" y="206" text-anchor="middle" font-size="9" fill="#5A7088">2/12  ·  Beta</text>
+    <rect x="1311.6" y="216" width="191.3" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="1407.3" y="230" text-anchor="middle" font-weight="600">Google Ads connector (Beta)</text>
+    <text x="1407.3" y="242" text-anchor="middle" font-size="9" fill="#5A7088">2/5  ·  Beta</text>
+    <rect x="1311.6" y="252" width="191.3" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
+    <text x="1407.3" y="266" text-anchor="middle" font-weight="600">Applying filters, masks, ta…</text>
+    <text x="1407.3" y="278" text-anchor="middle" font-size="9" fill="#5A7088">2/5  ·  GA</text>
+    <rect x="1311.6" y="288" width="191.3" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="1407.3" y="302" text-anchor="middle" font-weight="600">Zendesk Support connector (…</text>
+    <text x="1407.3" y="314" text-anchor="middle" font-size="9" fill="#5A7088">2/2  ·  Beta</text>
+    <rect x="1518.9" y="144" width="191.3" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="1614.5" y="158" text-anchor="middle" font-weight="600">Auto Loader supports automa…</text>
+    <text x="1614.5" y="170" text-anchor="middle" font-size="9" fill="#5A7088">3/25  ·  Public Preview</text>
+    <rect x="1518.9" y="180" width="191.3" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="1614.5" y="194" text-anchor="middle" font-weight="600">SQL alert task for jobs (Be…</text>
+    <text x="1614.5" y="206" text-anchor="middle" font-size="9" fill="#5A7088">3/19  ·  Beta</text>
+    <rect x="1518.9" y="216" width="191.3" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="1614.5" y="230" text-anchor="middle" font-weight="600">Workday HCM connector (Beta)</text>
+    <text x="1614.5" y="242" text-anchor="middle" font-size="9" fill="#5A7088">3/9  ·  Beta</text>
+    <rect x="1726.2" y="144" width="191.3" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
+    <text x="1821.8" y="158" text-anchor="middle" font-weight="600">Disabling tasks in Lakeflow…</text>
+    <text x="1821.8" y="170" text-anchor="middle" font-size="9" fill="#5A7088">4/30  ·  GA</text>
+    <rect x="1726.2" y="180" width="191.3" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
+    <text x="1821.8" y="194" text-anchor="middle" font-weight="600">Zendesk Support connector (…</text>
+    <text x="1821.8" y="206" text-anchor="middle" font-size="9" fill="#5A7088">4/28  ·  GA</text>
+    <rect x="1726.2" y="216" width="191.3" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
+    <text x="1821.8" y="230" text-anchor="middle" font-weight="600">Confluence connector (GA)</text>
+    <text x="1821.8" y="242" text-anchor="middle" font-size="9" fill="#5A7088">4/25  ·  GA</text>
+    <rect x="1726.2" y="252" width="191.3" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="1821.8" y="266" text-anchor="middle" font-weight="600">Query-based connectors for…</text>
+    <text x="1821.8" y="278" text-anchor="middle" font-size="9" fill="#5A7088">4/15  ·  Public Preview</text>
+    <rect x="1933.5" y="144" width="191.3" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
+    <text x="2029.1" y="158" text-anchor="middle" font-weight="600">Query-based connectors for…</text>
+    <text x="2029.1" y="170" text-anchor="middle" font-size="9" fill="#5A7088">5/29  ·  GA</text>
+    <rect x="1933.5" y="180" width="191.3" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="2029.1" y="194" text-anchor="middle" font-weight="600">Google Drive managed ingest…</text>
+    <text x="2029.1" y="206" text-anchor="middle" font-size="9" fill="#5A7088">5/27  ·  Beta</text>
+    <rect x="1933.5" y="216" width="191.3" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="2029.1" y="230" text-anchor="middle" font-weight="600">SQL alert task in Lakeflow…</text>
+    <text x="2029.1" y="242" text-anchor="middle" font-size="9" fill="#5A7088">5/14  ·  Public Preview</text>
+    <rect x="1933.5" y="252" width="191.3" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
+    <text x="2029.1" y="266" text-anchor="middle" font-weight="600">HubSpot connector (GA)</text>
+    <text x="2029.1" y="278" text-anchor="middle" font-size="9" fill="#5A7088">5/11  ·  GA</text>
+    <rect x="1933.5" y="288" width="191.3" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="2029.1" y="302" text-anchor="middle" font-weight="600">Standalone pipelines on ser…</text>
+    <text x="2029.1" y="314" text-anchor="middle" font-size="9" fill="#5A7088">5/7  ·  Beta</text>
+    <rect x="1933.5" y="324" width="191.3" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="2029.1" y="338" text-anchor="middle" font-weight="600">Outlook managed ingestion c…</text>
+    <text x="2029.1" y="350" text-anchor="middle" font-size="9" fill="#5A7088">5/5  ·  Beta</text>
+    <rect x="1933.5" y="360" width="191.3" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="2029.1" y="374" text-anchor="middle" font-weight="600">GitHub managed ingestion co…</text>
+    <text x="2029.1" y="386" text-anchor="middle" font-size="9" fill="#5A7088">5/5  ·  Beta</text>
+    <rect x="1933.5" y="396" width="191.3" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="2029.1" y="410" text-anchor="middle" font-weight="600">Smartsheet managed ingestio…</text>
+    <text x="2029.1" y="422" text-anchor="middle" font-size="9" fill="#5A7088">5/5  ·  Beta</text>
+    <rect x="1933.5" y="432" width="191.3" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
+    <text x="2029.1" y="446" text-anchor="middle" font-weight="600">Lakeflow Pipelines Editor i…</text>
+    <text x="2029.1" y="458" text-anchor="middle" font-size="9" fill="#5A7088">5/4  ·  GA</text>
+    <rect x="1933.5" y="468" width="191.3" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="2029.1" y="482" text-anchor="middle" font-weight="600">Community connectors (Beta)</text>
+    <text x="2029.1" y="494" text-anchor="middle" font-size="9" fill="#5A7088">5/1  ·  Beta</text>
+    <rect x="2140.7" y="144" width="191.3" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="2236.4" y="158" text-anchor="middle" font-weight="600">Salesforce Marketing Cloud…</text>
+    <text x="2236.4" y="170" text-anchor="middle" font-size="9" fill="#5A7088">6/18  ·  Beta</text>
+    <rect x="2140.7" y="180" width="191.3" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="2236.4" y="194" text-anchor="middle" font-weight="600">Incremental ingestion for W…</text>
+    <text x="2236.4" y="206" text-anchor="middle" font-size="9" fill="#5A7088">6/18  ·  Beta</text>
+    <rect x="2140.7" y="216" width="191.3" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="2236.4" y="230" text-anchor="middle" font-weight="600">Monday.com managed ingestio…</text>
+    <text x="2236.4" y="242" text-anchor="middle" font-size="9" fill="#5A7088">6/8  ·  Beta</text>
+    <rect x="2140.7" y="252" width="191.3" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="2236.4" y="266" text-anchor="middle" font-weight="600">Zoho Books managed ingestio…</text>
+    <text x="2236.4" y="278" text-anchor="middle" font-size="9" fill="#5A7088">6/8  ·  Beta</text>
+    <rect x="2140.7" y="288" width="191.3" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="2236.4" y="302" text-anchor="middle" font-weight="600">Managed SharePoint connecto…</text>
+    <text x="2236.4" y="314" text-anchor="middle" font-size="9" fill="#5A7088">6/5  ·  Beta</text>
+    <rect x="2140.7" y="324" width="191.3" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="2236.4" y="338" text-anchor="middle" font-weight="600">Table update triggers on De…</text>
+    <text x="2236.4" y="350" text-anchor="middle" font-size="9" fill="#5A7088">6/3  ·  Beta</text>
+    <rect x="2140.7" y="360" width="191.3" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="2236.4" y="374" text-anchor="middle" font-weight="600">Pendo connector (Beta)</text>
+    <text x="2236.4" y="386" text-anchor="middle" font-size="9" fill="#5A7088">6/2  ·  Beta</text>
+    <rect x="2140.7" y="396" width="191.3" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="2236.4" y="410" text-anchor="middle" font-weight="600">Zoom Logs managed ingestion…</text>
+    <text x="2236.4" y="422" text-anchor="middle" font-size="9" fill="#5A7088">6/2  ·  Beta</text>
+    <rect x="2140.7" y="432" width="191.3" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="2236.4" y="446" text-anchor="middle" font-weight="600">Managed RabbitMQ connector…</text>
+    <text x="2236.4" y="458" text-anchor="middle" font-size="9" fill="#5A7088">6/2  ·  Beta</text>
+    <rect x="2140.7" y="468" width="191.3" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="2236.4" y="482" text-anchor="middle" font-weight="600">Slack Access and Integratio…</text>
+    <text x="2236.4" y="494" text-anchor="middle" font-size="9" fill="#5A7088">6/2  ·  Beta</text>
   </g>
   <g font-size="13" fill="#0B1E36">
     <text x="40" y="538" font-weight="700" font-size="14">Status</text>

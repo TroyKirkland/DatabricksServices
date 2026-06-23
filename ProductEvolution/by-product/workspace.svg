@@ -15,21 +15,21 @@
   <rect width="2400" height="520" fill="url(#bg)"/>
   <rect x="0" y="0" width="2400" height="80" fill="url(#headerBg)"/>
   <text x="40" y="44" fill="#FFFFFF" font-size="28" font-weight="700">Workspace &amp; Notebooks <tspan fill="#9CB0CC" font-size="18" font-weight="400">— feature timeline</tspan></text>
-  <text x="40" y="68" fill="#9CB0CC" font-size="13">37 events  ·  Jun 2025 → May 2026  ·  data through 2026-05-27</text>
+  <text x="40" y="68" fill="#9CB0CC" font-size="13">39 events  ·  Jul 2025 → Jun 2026  ·  data through 2026-06-22</text>
   <rect x="2270" y="22" width="92" height="28" fill="#FF3621" rx="4"/><text x="2316" y="41" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">workspace</text>
   <g font-size="14" font-weight="600" fill="#0B1E36" text-anchor="middle">
-    <text x="155.0" y="124">Jun 25</text>
-    <text x="345.0" y="124">Jul 25</text>
-    <text x="535.0" y="124">Aug 25</text>
-    <text x="725.0" y="124">Sep 25</text>
-    <text x="915.0" y="124">Oct 25</text>
-    <text x="1105.0" y="124">Nov 25</text>
-    <text x="1295.0" y="124">Dec 25</text>
-    <text x="1485.0" y="124">Jan 26</text>
-    <text x="1675.0" y="124">Feb 26</text>
-    <text x="1865.0" y="124">Mar 26</text>
-    <text x="2055.0" y="124">Apr 26</text>
-    <text x="2245.0" y="124">May 26</text>
+    <text x="155.0" y="124">Jul 25</text>
+    <text x="345.0" y="124">Aug 25</text>
+    <text x="535.0" y="124">Sep 25</text>
+    <text x="725.0" y="124">Oct 25</text>
+    <text x="915.0" y="124">Nov 25</text>
+    <text x="1105.0" y="124">Dec 25</text>
+    <text x="1295.0" y="124">Jan 26</text>
+    <text x="1485.0" y="124">Feb 26</text>
+    <text x="1675.0" y="124">Mar 26</text>
+    <text x="1865.0" y="124">Apr 26</text>
+    <text x="2055.0" y="124">May 26</text>
+    <text x="2245.0" y="124">Jun 26</text>
   </g>
   <g stroke="#DDE3EB" stroke-width="1">
     <line x1="60.0" y1="130" x2="60.0" y2="410"/>
@@ -48,117 +48,123 @@
   </g>
   <rect x="0" y="130" width="2400" height="280" fill="#0B1E36" fill-opacity="0.02"/>
   <g font-size="11" fill="#0B1E36">
-    <rect x="68.0" y="144" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="155.0" y="158" text-anchor="middle" font-weight="600">Jobs &amp; Pipelines in the l…</text>
-    <text x="155.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">6/18  ·  Update</text>
-    <rect x="258.0" y="144" width="174.0" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="345.0" y="158" text-anchor="middle" font-weight="600">Disable DBFS root and mou…</text>
-    <text x="345.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">7/28  ·  Public Preview</text>
+    <rect x="68.0" y="144" width="174.0" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="155.0" y="158" text-anchor="middle" font-weight="600">Disable DBFS root and mou…</text>
+    <text x="155.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">7/28  ·  Public Preview</text>
+    <rect x="68.0" y="180" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="155.0" y="194" text-anchor="middle" font-weight="600">Improvements to the noteb…</text>
+    <text x="155.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">7/25  ·  Update</text>
+    <rect x="68.0" y="216" width="174.0" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="155.0" y="230" text-anchor="middle" font-weight="600">Git folders now supports…</text>
+    <text x="155.0" y="242" text-anchor="middle" font-size="9" fill="#5A7088">7/2  ·  Public Preview</text>
+    <rect x="258.0" y="144" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="345.0" y="158" text-anchor="middle" font-weight="600">Track and navigate notebo…</text>
+    <text x="345.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">8/28  ·  Update</text>
     <rect x="258.0" y="180" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="345.0" y="194" text-anchor="middle" font-weight="600">Improvements to the noteb…</text>
-    <text x="345.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">7/25  ·  Update</text>
+    <text x="345.0" y="194" text-anchor="middle" font-weight="600">Enhanced autocomplete for…</text>
+    <text x="345.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">8/22  ·  Update</text>
     <rect x="258.0" y="216" width="174.0" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="345.0" y="230" text-anchor="middle" font-weight="600">Git folders now supports…</text>
-    <text x="345.0" y="242" text-anchor="middle" font-size="9" fill="#5A7088">7/2  ·  Public Preview</text>
-    <rect x="448.0" y="144" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="535.0" y="158" text-anchor="middle" font-weight="600">Track and navigate notebo…</text>
-    <text x="535.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">8/28  ·  Update</text>
-    <rect x="448.0" y="180" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="535.0" y="194" text-anchor="middle" font-weight="600">Enhanced autocomplete for…</text>
-    <text x="535.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">8/22  ·  Update</text>
-    <rect x="448.0" y="216" width="174.0" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="535.0" y="230" text-anchor="middle" font-weight="600">Disable legacy features f…</text>
-    <text x="535.0" y="242" text-anchor="middle" font-size="9" fill="#5A7088">8/11  ·  Public Preview</text>
+    <text x="345.0" y="230" text-anchor="middle" font-weight="600">Disable legacy features f…</text>
+    <text x="345.0" y="242" text-anchor="middle" font-size="9" fill="#5A7088">8/11  ·  Public Preview</text>
+    <rect x="638.0" y="144" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="725.0" y="158" text-anchor="middle" font-weight="600">Skip cells when running n…</text>
+    <text x="725.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">10/31  ·  Update</text>
+    <rect x="638.0" y="180" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="725.0" y="194" text-anchor="middle" font-weight="600">Improved notebook debugge…</text>
+    <text x="725.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">10/31  ·  Update</text>
+    <rect x="638.0" y="216" width="174.0" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="725.0" y="230" text-anchor="middle" font-weight="600">Unified runs list (Public…</text>
+    <text x="725.0" y="242" text-anchor="middle" font-size="9" fill="#5A7088">10/20  ·  Public Preview</text>
+    <rect x="638.0" y="252" width="174.0" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="725.0" y="266" text-anchor="middle" font-weight="600">Databricks Connector for…</text>
+    <text x="725.0" y="278" text-anchor="middle" font-size="9" fill="#5A7088">10/17  ·  Public Preview</text>
+    <rect x="638.0" y="288" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="725.0" y="302" text-anchor="middle" font-weight="600">Notebook improvements</text>
+    <text x="725.0" y="314" text-anchor="middle" font-size="9" fill="#5A7088">10/3  ·  Update</text>
+    <rect x="638.0" y="324" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="725.0" y="338" text-anchor="middle" font-weight="600">Git email identity config…</text>
+    <text x="725.0" y="350" text-anchor="middle" font-size="9" fill="#5A7088">10/1  ·  Update</text>
+    <rect x="638.0" y="360" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="725.0" y="374" text-anchor="middle" font-weight="600">New permissions for the D…</text>
+    <text x="725.0" y="386" text-anchor="middle" font-size="9" fill="#5A7088">10/1  ·  Update</text>
     <rect x="828.0" y="144" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="915.0" y="158" text-anchor="middle" font-weight="600">Skip cells when running n…</text>
-    <text x="915.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">10/31  ·  Update</text>
-    <rect x="828.0" y="180" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="915.0" y="194" text-anchor="middle" font-weight="600">Improved notebook debugge…</text>
-    <text x="915.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">10/31  ·  Update</text>
+    <text x="915.0" y="158" text-anchor="middle" font-weight="600">Real-time collaboration i…</text>
+    <text x="915.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">11/21  ·  Update</text>
+    <rect x="828.0" y="180" width="174.0" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="915.0" y="194" text-anchor="middle" font-weight="600">Use Git CLI commands in G…</text>
+    <text x="915.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">11/21  ·  Beta</text>
     <rect x="828.0" y="216" width="174.0" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="915.0" y="230" text-anchor="middle" font-weight="600">Unified runs list (Public…</text>
-    <text x="915.0" y="242" text-anchor="middle" font-size="9" fill="#5A7088">10/20  ·  Public Preview</text>
-    <rect x="828.0" y="252" width="174.0" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="915.0" y="266" text-anchor="middle" font-weight="600">Databricks Connector for…</text>
-    <text x="915.0" y="278" text-anchor="middle" font-size="9" fill="#5A7088">10/17  ·  Public Preview</text>
-    <rect x="828.0" y="288" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="915.0" y="302" text-anchor="middle" font-weight="600">Notebook improvements</text>
-    <text x="915.0" y="314" text-anchor="middle" font-size="9" fill="#5A7088">10/3  ·  Update</text>
-    <rect x="828.0" y="324" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="915.0" y="338" text-anchor="middle" font-weight="600">Git email identity config…</text>
-    <text x="915.0" y="350" text-anchor="middle" font-size="9" fill="#5A7088">10/1  ·  Update</text>
-    <rect x="828.0" y="360" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="915.0" y="374" text-anchor="middle" font-weight="600">New permissions for the D…</text>
-    <text x="915.0" y="386" text-anchor="middle" font-size="9" fill="#5A7088">10/1  ·  Update</text>
+    <text x="915.0" y="230" text-anchor="middle" font-weight="600">Migrate Community Edition…</text>
+    <text x="915.0" y="242" text-anchor="middle" font-size="9" fill="#5A7088">11/7  ·  Public Preview</text>
+    <rect x="828.0" y="252" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="915.0" y="266" text-anchor="middle" font-weight="600">Updated tag search syntax…</text>
+    <text x="915.0" y="278" text-anchor="middle" font-size="9" fill="#5A7088">11/5  ·  Update</text>
+    <rect x="828.0" y="288" width="174.0" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
+    <text x="915.0" y="302" text-anchor="middle" font-weight="600">Disable DBFS root and mou…</text>
+    <text x="915.0" y="314" text-anchor="middle" font-size="9" fill="#5A7088">11/3  ·  GA</text>
     <rect x="1018.0" y="144" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1105.0" y="158" text-anchor="middle" font-weight="600">Real-time collaboration i…</text>
-    <text x="1105.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">11/21  ·  Update</text>
-    <rect x="1018.0" y="180" width="174.0" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="1105.0" y="194" text-anchor="middle" font-weight="600">Use Git CLI commands in G…</text>
-    <text x="1105.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">11/21  ·  Beta</text>
-    <rect x="1018.0" y="216" width="174.0" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="1105.0" y="230" text-anchor="middle" font-weight="600">Migrate Community Edition…</text>
-    <text x="1105.0" y="242" text-anchor="middle" font-size="9" fill="#5A7088">11/7  ·  Public Preview</text>
-    <rect x="1018.0" y="252" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1105.0" y="266" text-anchor="middle" font-weight="600">Updated tag search syntax…</text>
-    <text x="1105.0" y="278" text-anchor="middle" font-size="9" fill="#5A7088">11/5  ·  Update</text>
-    <rect x="1018.0" y="288" width="174.0" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="1105.0" y="302" text-anchor="middle" font-weight="600">Disable DBFS root and mou…</text>
-    <text x="1105.0" y="314" text-anchor="middle" font-size="9" fill="#5A7088">11/3  ·  GA</text>
+    <text x="1105.0" y="158" text-anchor="middle" font-weight="600">View latest scheduled not…</text>
+    <text x="1105.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">12/18  ·  Update</text>
+    <rect x="1018.0" y="180" width="174.0" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
+    <text x="1105.0" y="194" text-anchor="middle" font-weight="600">Disable legacy features s…</text>
+    <text x="1105.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">12/11  ·  GA</text>
     <rect x="1208.0" y="144" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1295.0" y="158" text-anchor="middle" font-weight="600">View latest scheduled not…</text>
-    <text x="1295.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">12/18  ·  Update</text>
-    <rect x="1208.0" y="180" width="174.0" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="1295.0" y="194" text-anchor="middle" font-weight="600">Disable legacy features s…</text>
-    <text x="1295.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">12/11  ·  GA</text>
+    <text x="1295.0" y="158" text-anchor="middle" font-weight="600">View and restore your rec…</text>
+    <text x="1295.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">1/30  ·  Update</text>
+    <rect x="1208.0" y="180" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="1295.0" y="194" text-anchor="middle" font-weight="600">Paste images into noteboo…</text>
+    <text x="1295.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">1/30  ·  Update</text>
     <rect x="1398.0" y="144" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1485.0" y="158" text-anchor="middle" font-weight="600">View and restore your rec…</text>
-    <text x="1485.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">1/30  ·  Update</text>
+    <text x="1485.0" y="158" text-anchor="middle" font-weight="600">Python unit testing in th…</text>
+    <text x="1485.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">2/26  ·  Update</text>
     <rect x="1398.0" y="180" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1485.0" y="194" text-anchor="middle" font-weight="600">Paste images into noteboo…</text>
-    <text x="1485.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">1/30  ·  Update</text>
+    <text x="1485.0" y="194" text-anchor="middle" font-weight="600">Select tables and create…</text>
+    <text x="1485.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">2/3  ·  Update</text>
     <rect x="1588.0" y="144" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1675.0" y="158" text-anchor="middle" font-weight="600">Python unit testing in th…</text>
-    <text x="1675.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">2/26  ·  Update</text>
-    <rect x="1588.0" y="180" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1675.0" y="194" text-anchor="middle" font-weight="600">Select tables and create…</text>
-    <text x="1675.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">2/3  ·  Update</text>
-    <rect x="1778.0" y="144" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="1675.0" y="158" text-anchor="middle" font-weight="600">Databricks Connector for…</text>
+    <text x="1675.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">3/30  ·  Update</text>
+    <rect x="1588.0" y="180" width="174.0" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="1675.0" y="194" text-anchor="middle" font-weight="600">Tree view of the workspac…</text>
+    <text x="1675.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">3/5  ·  Public Preview</text>
+    <rect x="1588.0" y="216" width="174.0" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="1675.0" y="230" text-anchor="middle" font-weight="600">Notebook tagging (Public…</text>
+    <text x="1675.0" y="242" text-anchor="middle" font-size="9" fill="#5A7088">3/2  ·  Public Preview</text>
+    <rect x="1588.0" y="252" width="174.0" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="1675.0" y="266" text-anchor="middle" font-weight="600">Schedule data refreshes i…</text>
+    <text x="1675.0" y="278" text-anchor="middle" font-size="9" fill="#5A7088">3/2  ·  Public Preview</text>
+    <rect x="1778.0" y="144" width="174.0" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
     <text x="1865.0" y="158" text-anchor="middle" font-weight="600">Databricks Connector for…</text>
-    <text x="1865.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">3/30  ·  Update</text>
-    <rect x="1778.0" y="180" width="174.0" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="1865.0" y="194" text-anchor="middle" font-weight="600">Tree view of the workspac…</text>
-    <text x="1865.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">3/5  ·  Public Preview</text>
-    <rect x="1778.0" y="216" width="174.0" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="1865.0" y="230" text-anchor="middle" font-weight="600">Notebook tagging (Public…</text>
-    <text x="1865.0" y="242" text-anchor="middle" font-size="9" fill="#5A7088">3/2  ·  Public Preview</text>
-    <rect x="1778.0" y="252" width="174.0" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="1865.0" y="266" text-anchor="middle" font-weight="600">Schedule data refreshes i…</text>
-    <text x="1865.0" y="278" text-anchor="middle" font-size="9" fill="#5A7088">3/2  ·  Public Preview</text>
-    <rect x="1968.0" y="144" width="174.0" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="2055.0" y="158" text-anchor="middle" font-weight="600">Databricks Connector for…</text>
-    <text x="2055.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">4/16  ·  GA</text>
-    <rect x="1968.0" y="180" width="174.0" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="2055.0" y="194" text-anchor="middle" font-weight="600">Sample Data Explorer is g…</text>
-    <text x="2055.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">4/15  ·  GA</text>
-    <rect x="2158.0" y="144" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="2245.0" y="158" text-anchor="middle" font-weight="600">Workspace admin setting f…</text>
-    <text x="2245.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">5/27  ·  Update</text>
+    <text x="1865.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">4/16  ·  GA</text>
+    <rect x="1778.0" y="180" width="174.0" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
+    <text x="1865.0" y="194" text-anchor="middle" font-weight="600">Sample Data Explorer is g…</text>
+    <text x="1865.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">4/15  ·  GA</text>
+    <rect x="1968.0" y="144" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="2055.0" y="158" text-anchor="middle" font-weight="600">Workspace admin setting f…</text>
+    <text x="2055.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">5/27  ·  Update</text>
+    <rect x="1968.0" y="180" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="2055.0" y="194" text-anchor="middle" font-weight="600">Workspace sidebar navigat…</text>
+    <text x="2055.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">5/21  ·  Update</text>
+    <rect x="1968.0" y="216" width="174.0" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
+    <text x="2055.0" y="230" text-anchor="middle" font-weight="600">Unified runs list is gene…</text>
+    <text x="2055.0" y="242" text-anchor="middle" font-size="9" fill="#5A7088">5/18  ·  GA</text>
+    <rect x="1968.0" y="252" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="2055.0" y="266" text-anchor="middle" font-weight="600">View run history for sche…</text>
+    <text x="2055.0" y="278" text-anchor="middle" font-size="9" fill="#5A7088">5/14  ·  Update</text>
+    <rect x="1968.0" y="288" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="2055.0" y="302" text-anchor="middle" font-weight="600">Configure an additional r…</text>
+    <text x="2055.0" y="314" text-anchor="middle" font-size="9" fill="#5A7088">5/14  ·  Update</text>
+    <rect x="1968.0" y="324" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="2055.0" y="338" text-anchor="middle" font-weight="600">Native data profiling for…</text>
+    <text x="2055.0" y="350" text-anchor="middle" font-size="9" fill="#5A7088">5/1  ·  Update</text>
+    <rect x="2158.0" y="144" width="174.0" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="2245.0" y="158" text-anchor="middle" font-weight="600">The Discover page is now…</text>
+    <text x="2245.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">6/22  ·  Public Preview</text>
     <rect x="2158.0" y="180" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="2245.0" y="194" text-anchor="middle" font-weight="600">Workspace sidebar navigat…</text>
-    <text x="2245.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">5/21  ·  Update</text>
-    <rect x="2158.0" y="216" width="174.0" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="2245.0" y="230" text-anchor="middle" font-weight="600">Unified runs list is gene…</text>
-    <text x="2245.0" y="242" text-anchor="middle" font-size="9" fill="#5A7088">5/18  ·  GA</text>
-    <rect x="2158.0" y="252" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="2245.0" y="266" text-anchor="middle" font-weight="600">View run history for sche…</text>
-    <text x="2245.0" y="278" text-anchor="middle" font-size="9" fill="#5A7088">5/14  ·  Update</text>
-    <rect x="2158.0" y="288" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="2245.0" y="302" text-anchor="middle" font-weight="600">Configure an additional r…</text>
-    <text x="2245.0" y="314" text-anchor="middle" font-size="9" fill="#5A7088">5/14  ·  Update</text>
-    <rect x="2158.0" y="324" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="2245.0" y="338" text-anchor="middle" font-weight="600">Native data profiling for…</text>
-    <text x="2245.0" y="350" text-anchor="middle" font-size="9" fill="#5A7088">5/1  ·  Update</text>
+    <text x="2245.0" y="194" text-anchor="middle" font-weight="600">Improved workspace files…</text>
+    <text x="2245.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">6/16  ·  Update</text>
+    <rect x="2158.0" y="216" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="2245.0" y="230" text-anchor="middle" font-weight="600">Improved workspace file w…</text>
+    <text x="2245.0" y="242" text-anchor="middle" font-size="9" fill="#5A7088">6/4  ·  Update</text>
   </g>
   <g font-size="13" fill="#0B1E36">
     <text x="40" y="430" font-weight="700" font-size="14">Status</text>

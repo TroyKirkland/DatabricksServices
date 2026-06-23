@@ -15,21 +15,21 @@
   <rect width="2400" height="484" fill="url(#bg)"/>
   <rect x="0" y="0" width="2400" height="80" fill="url(#headerBg)"/>
   <text x="40" y="44" fill="#FFFFFF" font-size="28" font-weight="700">Lakebase <tspan fill="#9CB0CC" font-size="18" font-weight="400">— feature timeline</tspan></text>
-  <text x="40" y="68" fill="#9CB0CC" font-size="13">27 events  ·  Jun 2025 → May 2026  ·  data through 2026-05-21</text>
+  <text x="40" y="68" fill="#9CB0CC" font-size="13">28 events  ·  Jul 2025 → Jun 2026  ·  data through 2026-06-18</text>
   <rect x="2270" y="22" width="92" height="28" fill="#FF3621" rx="4"/><text x="2316" y="41" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">lakebase</text>
   <g font-size="14" font-weight="600" fill="#0B1E36" text-anchor="middle">
-    <text x="155.0" y="124">Jun 25</text>
-    <text x="345.0" y="124">Jul 25</text>
-    <text x="535.0" y="124">Aug 25</text>
-    <text x="725.0" y="124">Sep 25</text>
-    <text x="915.0" y="124">Oct 25</text>
-    <text x="1105.0" y="124">Nov 25</text>
-    <text x="1295.0" y="124">Dec 25</text>
-    <text x="1485.0" y="124">Jan 26</text>
-    <text x="1675.0" y="124">Feb 26</text>
-    <text x="1865.0" y="124">Mar 26</text>
-    <text x="2055.0" y="124">Apr 26</text>
-    <text x="2245.0" y="124">May 26</text>
+    <text x="155.0" y="124">Jul 25</text>
+    <text x="345.0" y="124">Aug 25</text>
+    <text x="535.0" y="124">Sep 25</text>
+    <text x="725.0" y="124">Oct 25</text>
+    <text x="915.0" y="124">Nov 25</text>
+    <text x="1105.0" y="124">Dec 25</text>
+    <text x="1295.0" y="124">Jan 26</text>
+    <text x="1485.0" y="124">Feb 26</text>
+    <text x="1675.0" y="124">Mar 26</text>
+    <text x="1865.0" y="124">Apr 26</text>
+    <text x="2055.0" y="124">May 26</text>
+    <text x="2245.0" y="124">Jun 26</text>
   </g>
   <g stroke="#DDE3EB" stroke-width="1">
     <line x1="60.0" y1="130" x2="60.0" y2="374"/>
@@ -48,87 +48,90 @@
   </g>
   <rect x="0" y="130" width="2400" height="244" fill="#0B1E36" fill-opacity="0.02"/>
   <g font-size="11" fill="#0B1E36">
-    <rect x="68.0" y="144" width="174.0" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="155.0" y="158" text-anchor="middle" font-weight="600">Lakebase, a managed Postg…</text>
-    <text x="155.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">6/11  ·  Public Preview</text>
+    <rect x="68.0" y="144" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="155.0" y="158" text-anchor="middle" font-weight="600">Databricks Terraform prov…</text>
+    <text x="155.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">7/31  ·  Update</text>
+    <rect x="68.0" y="180" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="155.0" y="194" text-anchor="middle" font-weight="600">Synced tables are now met…</text>
+    <text x="155.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">7/31  ·  Update</text>
     <rect x="258.0" y="144" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="345.0" y="158" text-anchor="middle" font-weight="600">Databricks Terraform prov…</text>
-    <text x="345.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">7/31  ·  Update</text>
+    <text x="345.0" y="158" text-anchor="middle" font-weight="600">OLTP Database tab renamed…</text>
+    <text x="345.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">8/29  ·  Update</text>
     <rect x="258.0" y="180" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="345.0" y="194" text-anchor="middle" font-weight="600">Synced tables are now met…</text>
-    <text x="345.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">7/31  ·  Update</text>
-    <rect x="448.0" y="144" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="535.0" y="158" text-anchor="middle" font-weight="600">OLTP Database tab renamed…</text>
-    <text x="535.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">8/29  ·  Update</text>
-    <rect x="448.0" y="180" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="535.0" y="194" text-anchor="middle" font-weight="600">Data type mapping update…</text>
-    <text x="535.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">8/25  ·  Update</text>
-    <rect x="448.0" y="216" width="174.0" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="535.0" y="230" text-anchor="middle" font-weight="600">Budget policy support for…</text>
-    <text x="535.0" y="242" text-anchor="middle" font-size="9" fill="#5A7088">8/25  ·  Public Preview</text>
-    <rect x="448.0" y="252" width="174.0" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="535.0" y="266" text-anchor="middle" font-weight="600">Lakebase Public Preview e…</text>
-    <text x="535.0" y="278" text-anchor="middle" font-size="9" fill="#5A7088">8/11  ·  Public Preview</text>
-    <rect x="828.0" y="144" width="174.0" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="915.0" y="158" text-anchor="middle" font-weight="600">Lakebase (Autoscaling Bet…</text>
-    <text x="915.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">10/30  ·  Beta</text>
-    <rect x="1208.0" y="144" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1295.0" y="158" text-anchor="middle" font-weight="600">Lakebase Autoscaling metr…</text>
-    <text x="1295.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">12/18  ·  Update</text>
+    <text x="345.0" y="194" text-anchor="middle" font-weight="600">Data type mapping update…</text>
+    <text x="345.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">8/25  ·  Update</text>
+    <rect x="258.0" y="216" width="174.0" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="345.0" y="230" text-anchor="middle" font-weight="600">Budget policy support for…</text>
+    <text x="345.0" y="242" text-anchor="middle" font-size="9" fill="#5A7088">8/25  ·  Public Preview</text>
+    <rect x="258.0" y="252" width="174.0" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="345.0" y="266" text-anchor="middle" font-weight="600">Lakebase Public Preview e…</text>
+    <text x="345.0" y="278" text-anchor="middle" font-size="9" fill="#5A7088">8/11  ·  Public Preview</text>
+    <rect x="638.0" y="144" width="174.0" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="725.0" y="158" text-anchor="middle" font-weight="600">Lakebase (Autoscaling Bet…</text>
+    <text x="725.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">10/30  ·  Beta</text>
+    <rect x="1018.0" y="144" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="1105.0" y="158" text-anchor="middle" font-weight="600">Lakebase Autoscaling metr…</text>
+    <text x="1105.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">12/18  ·  Update</text>
+    <rect x="1018.0" y="180" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="1105.0" y="194" text-anchor="middle" font-weight="600">Connect to Lakebase Autos…</text>
+    <text x="1105.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">12/18  ·  Update</text>
+    <rect x="1018.0" y="216" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="1105.0" y="230" text-anchor="middle" font-weight="600">Lakebase Autoscaling ACL…</text>
+    <text x="1105.0" y="242" text-anchor="middle" font-size="9" fill="#5A7088">12/17  ·  Update</text>
+    <rect x="1018.0" y="252" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="1105.0" y="266" text-anchor="middle" font-weight="600">Run read-only queries on…</text>
+    <text x="1105.0" y="278" text-anchor="middle" font-size="9" fill="#5A7088">12/15  ·  Update</text>
+    <rect x="1018.0" y="288" width="174.0" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="1105.0" y="302" text-anchor="middle" font-weight="600">Lakebase (Autoscaling) no…</text>
+    <text x="1105.0" y="314" text-anchor="middle" font-size="9" fill="#5A7088">12/12  ·  Public Preview</text>
+    <rect x="1208.0" y="144" width="174.0" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
+    <text x="1295.0" y="158" text-anchor="middle" font-weight="600">Lakebase is now generally…</text>
+    <text x="1295.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">1/22  ·  GA</text>
     <rect x="1208.0" y="180" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1295.0" y="194" text-anchor="middle" font-weight="600">Connect to Lakebase Autos…</text>
-    <text x="1295.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">12/18  ·  Update</text>
-    <rect x="1208.0" y="216" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1295.0" y="230" text-anchor="middle" font-weight="600">Lakebase Autoscaling ACL…</text>
-    <text x="1295.0" y="242" text-anchor="middle" font-size="9" fill="#5A7088">12/17  ·  Update</text>
-    <rect x="1208.0" y="252" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1295.0" y="266" text-anchor="middle" font-weight="600">Run read-only queries on…</text>
-    <text x="1295.0" y="278" text-anchor="middle" font-size="9" fill="#5A7088">12/15  ·  Update</text>
-    <rect x="1208.0" y="288" width="174.0" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="1295.0" y="302" text-anchor="middle" font-weight="600">Lakebase (Autoscaling) no…</text>
-    <text x="1295.0" y="314" text-anchor="middle" font-size="9" fill="#5A7088">12/12  ·  Public Preview</text>
-    <rect x="1398.0" y="144" width="174.0" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="1485.0" y="158" text-anchor="middle" font-weight="600">Lakebase is now generally…</text>
-    <text x="1485.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">1/22  ·  GA</text>
-    <rect x="1398.0" y="180" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1485.0" y="194" text-anchor="middle" font-weight="600">Unified Lakebase interface</text>
-    <text x="1485.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">1/15  ·  Update</text>
+    <text x="1295.0" y="194" text-anchor="middle" font-weight="600">Unified Lakebase interface</text>
+    <text x="1295.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">1/15  ·  Update</text>
+    <rect x="1588.0" y="144" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="1675.0" y="158" text-anchor="middle" font-weight="600">Lakebase Autoscaling upda…</text>
+    <text x="1675.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">3/12  ·  Update</text>
+    <rect x="1588.0" y="180" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="1675.0" y="194" text-anchor="middle" font-weight="600">New Lakebase instances ar…</text>
+    <text x="1675.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">3/12  ·  Update</text>
+    <rect x="1588.0" y="216" width="174.0" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
+    <text x="1675.0" y="230" text-anchor="middle" font-weight="600">Lakebase is now generally…</text>
+    <text x="1675.0" y="242" text-anchor="middle" font-size="9" fill="#5A7088">3/4  ·  GA</text>
+    <rect x="1588.0" y="252" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="1675.0" y="266" text-anchor="middle" font-weight="600">Lakebase Autoscaling now…</text>
+    <text x="1675.0" y="278" text-anchor="middle" font-size="9" fill="#5A7088">3/2  ·  Update</text>
+    <rect x="1588.0" y="288" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="1675.0" y="302" text-anchor="middle" font-weight="600">Lakebase Autoscaling now…</text>
+    <text x="1675.0" y="314" text-anchor="middle" font-size="9" fill="#5A7088">3/2  ·  Update</text>
     <rect x="1778.0" y="144" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1865.0" y="158" text-anchor="middle" font-weight="600">Lakebase Autoscaling upda…</text>
-    <text x="1865.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">3/12  ·  Update</text>
-    <rect x="1778.0" y="180" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1865.0" y="194" text-anchor="middle" font-weight="600">New Lakebase instances ar…</text>
-    <text x="1865.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">3/12  ·  Update</text>
-    <rect x="1778.0" y="216" width="174.0" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="1865.0" y="230" text-anchor="middle" font-weight="600">Lakebase is now generally…</text>
-    <text x="1865.0" y="242" text-anchor="middle" font-size="9" fill="#5A7088">3/4  ·  GA</text>
-    <rect x="1778.0" y="252" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1865.0" y="266" text-anchor="middle" font-weight="600">Lakebase Autoscaling now…</text>
-    <text x="1865.0" y="278" text-anchor="middle" font-size="9" fill="#5A7088">3/2  ·  Update</text>
-    <rect x="1778.0" y="288" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1865.0" y="302" text-anchor="middle" font-weight="600">Lakebase Autoscaling now…</text>
-    <text x="1865.0" y="314" text-anchor="middle" font-size="9" fill="#5A7088">3/2  ·  Update</text>
+    <text x="1865.0" y="158" text-anchor="middle" font-weight="600">Lakebase Autoscaling: Cus…</text>
+    <text x="1865.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">4/14  ·  Update</text>
     <rect x="1968.0" y="144" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="2055.0" y="158" text-anchor="middle" font-weight="600">Lakebase Autoscaling: Cus…</text>
-    <text x="2055.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">4/14  ·  Update</text>
+    <text x="2055.0" y="158" text-anchor="middle" font-weight="600">Postgres password authent…</text>
+    <text x="2055.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">5/21  ·  Update</text>
+    <rect x="1968.0" y="180" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="2055.0" y="194" text-anchor="middle" font-weight="600">Customer-managed keys for…</text>
+    <text x="2055.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">5/20  ·  Update</text>
+    <rect x="1968.0" y="216" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="2055.0" y="230" text-anchor="middle" font-weight="600">Lakebase Autoscaling now…</text>
+    <text x="2055.0" y="242" text-anchor="middle" font-size="9" fill="#5A7088">5/20  ·  Update</text>
+    <rect x="1968.0" y="252" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="2055.0" y="266" text-anchor="middle" font-weight="600">Recover a deleted Lakebas…</text>
+    <text x="2055.0" y="278" text-anchor="middle" font-size="9" fill="#5A7088">5/15  ·  Update</text>
+    <rect x="1968.0" y="288" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="2055.0" y="302" text-anchor="middle" font-weight="600">New Lakebase Autoscaling…</text>
+    <text x="2055.0" y="314" text-anchor="middle" font-size="9" fill="#5A7088">5/13  ·  Update</text>
+    <rect x="1968.0" y="324" width="174.0" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="2055.0" y="338" text-anchor="middle" font-weight="600">Lakebase Autoscaling: Lak…</text>
+    <text x="2055.0" y="350" text-anchor="middle" font-size="9" fill="#5A7088">5/12  ·  Public Preview</text>
     <rect x="2158.0" y="144" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="2245.0" y="158" text-anchor="middle" font-weight="600">Postgres password authent…</text>
-    <text x="2245.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">5/21  ·  Update</text>
+    <text x="2245.0" y="158" text-anchor="middle" font-weight="600">Lakebase now supports Pos…</text>
+    <text x="2245.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">6/18  ·  Update</text>
     <rect x="2158.0" y="180" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="2245.0" y="194" text-anchor="middle" font-weight="600">Customer-managed keys for…</text>
-    <text x="2245.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">5/20  ·  Update</text>
-    <rect x="2158.0" y="216" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="2245.0" y="230" text-anchor="middle" font-weight="600">Lakebase Autoscaling now…</text>
-    <text x="2245.0" y="242" text-anchor="middle" font-size="9" fill="#5A7088">5/20  ·  Update</text>
-    <rect x="2158.0" y="252" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="2245.0" y="266" text-anchor="middle" font-weight="600">Recover a deleted Lakebas…</text>
-    <text x="2245.0" y="278" text-anchor="middle" font-size="9" fill="#5A7088">5/15  ·  Update</text>
-    <rect x="2158.0" y="288" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="2245.0" y="302" text-anchor="middle" font-weight="600">New Lakebase Autoscaling…</text>
-    <text x="2245.0" y="314" text-anchor="middle" font-size="9" fill="#5A7088">5/13  ·  Update</text>
-    <rect x="2158.0" y="324" width="174.0" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="2245.0" y="338" text-anchor="middle" font-weight="600">Lakebase Autoscaling: Lak…</text>
-    <text x="2245.0" y="350" text-anchor="middle" font-size="9" fill="#5A7088">5/12  ·  Public Preview</text>
+    <text x="2245.0" y="194" text-anchor="middle" font-weight="600">Lakebase snapshot storage…</text>
+    <text x="2245.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">6/1  ·  Update</text>
   </g>
   <g font-size="13" fill="#0B1E36">
     <text x="40" y="394" font-weight="700" font-size="14">Status</text>

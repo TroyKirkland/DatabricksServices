@@ -15,41 +15,49 @@
   <rect width="2400" height="340" fill="url(#bg)"/>
   <rect x="0" y="0" width="2400" height="80" fill="url(#headerBg)"/>
   <text x="40" y="44" fill="#FFFFFF" font-size="28" font-weight="700">Apps &amp; Ecosystem <tspan fill="#9CB0CC" font-size="18" font-weight="400">— feature timeline</tspan></text>
-  <text x="40" y="68" fill="#9CB0CC" font-size="13">4 events  ·  Nov 2025 → May 2026  ·  data through 2026-05-19</text>
+  <text x="40" y="68" fill="#9CB0CC" font-size="13">6 events  ·  Nov 2025 → Jun 2026  ·  data through 2026-06-16</text>
   <rect x="2270" y="22" width="92" height="28" fill="#FF3621" rx="4"/><text x="2316" y="41" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">apps-ecosystem</text>
   <g font-size="14" font-weight="600" fill="#0B1E36" text-anchor="middle">
-    <text x="222.9" y="124">Nov 25</text>
-    <text x="548.6" y="124">Dec 25</text>
-    <text x="874.3" y="124">Jan 26</text>
-    <text x="1200.0" y="124">Feb 26</text>
-    <text x="1525.7" y="124">Mar 26</text>
-    <text x="1851.4" y="124">Apr 26</text>
-    <text x="2177.1" y="124">May 26</text>
+    <text x="202.5" y="124">Nov 25</text>
+    <text x="487.5" y="124">Dec 25</text>
+    <text x="772.5" y="124">Jan 26</text>
+    <text x="1057.5" y="124">Feb 26</text>
+    <text x="1342.5" y="124">Mar 26</text>
+    <text x="1627.5" y="124">Apr 26</text>
+    <text x="1912.5" y="124">May 26</text>
+    <text x="2197.5" y="124">Jun 26</text>
   </g>
   <g stroke="#DDE3EB" stroke-width="1">
     <line x1="60.0" y1="130" x2="60.0" y2="230"/>
-    <line x1="385.7" y1="130" x2="385.7" y2="230"/>
-    <line x1="711.4" y1="130" x2="711.4" y2="230"/>
-    <line x1="1037.1" y1="130" x2="1037.1" y2="230"/>
-    <line x1="1362.9" y1="130" x2="1362.9" y2="230"/>
-    <line x1="1688.6" y1="130" x2="1688.6" y2="230"/>
-    <line x1="2014.3" y1="130" x2="2014.3" y2="230"/>
+    <line x1="345.0" y1="130" x2="345.0" y2="230"/>
+    <line x1="630.0" y1="130" x2="630.0" y2="230"/>
+    <line x1="915.0" y1="130" x2="915.0" y2="230"/>
+    <line x1="1200.0" y1="130" x2="1200.0" y2="230"/>
+    <line x1="1485.0" y1="130" x2="1485.0" y2="230"/>
+    <line x1="1770.0" y1="130" x2="1770.0" y2="230"/>
+    <line x1="2055.0" y1="130" x2="2055.0" y2="230"/>
     <line x1="2340.0" y1="130" x2="2340.0" y2="230"/>
   </g>
   <rect x="0" y="130" width="2400" height="100" fill="#0B1E36" fill-opacity="0.02"/>
   <g font-size="11" fill="#0B1E36">
-    <rect x="68.0" y="144" width="309.7" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="222.9" y="158" text-anchor="middle" font-weight="600">Configure compute size for Databricks Apps (P…</text>
-    <text x="222.9" y="170" text-anchor="middle" font-size="9" fill="#5A7088">11/20  ·  Public Preview</text>
-    <rect x="1696.6" y="144" width="309.7" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="1851.4" y="158" text-anchor="middle" font-weight="600">Git-backed app deployments are now generally…</text>
-    <text x="1851.4" y="170" text-anchor="middle" font-size="9" fill="#5A7088">4/7  ·  GA</text>
-    <rect x="1696.6" y="180" width="309.7" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1851.4" y="194" text-anchor="middle" font-weight="600">Databricks Marketplace listing creation wizard</text>
-    <text x="1851.4" y="206" text-anchor="middle" font-size="9" fill="#5A7088">4/6  ·  Update</text>
-    <rect x="2022.3" y="144" width="309.7" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="2177.1" y="158" text-anchor="middle" font-weight="600">Edits to resources in the UI now automaticall…</text>
-    <text x="2177.1" y="170" text-anchor="middle" font-size="9" fill="#5A7088">5/19  ·  Update</text>
+    <rect x="68.0" y="144" width="269.0" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="202.5" y="158" text-anchor="middle" font-weight="600">Configure compute size for Databricks A…</text>
+    <text x="202.5" y="170" text-anchor="middle" font-size="9" fill="#5A7088">11/20  ·  Public Preview</text>
+    <rect x="1493.0" y="144" width="269.0" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
+    <text x="1627.5" y="158" text-anchor="middle" font-weight="600">Git-backed app deployments are now gene…</text>
+    <text x="1627.5" y="170" text-anchor="middle" font-size="9" fill="#5A7088">4/7  ·  GA</text>
+    <rect x="1493.0" y="180" width="269.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="1627.5" y="194" text-anchor="middle" font-weight="600">Databricks Marketplace listing creation…</text>
+    <text x="1627.5" y="206" text-anchor="middle" font-size="9" fill="#5A7088">4/6  ·  Update</text>
+    <rect x="1778.0" y="144" width="269.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="1912.5" y="158" text-anchor="middle" font-weight="600">Edits to resources in the UI now automa…</text>
+    <text x="1912.5" y="170" text-anchor="middle" font-size="9" fill="#5A7088">5/19  ·  Update</text>
+    <rect x="2063.0" y="144" width="269.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="2197.5" y="158" text-anchor="middle" font-weight="600">Install third-party apps from Databrick…</text>
+    <text x="2197.5" y="170" text-anchor="middle" font-size="9" fill="#5A7088">6/16  ·  Update</text>
+    <rect x="2063.0" y="180" width="269.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="2197.5" y="194" text-anchor="middle" font-weight="600">Use Universal Commits to purchase Marke…</text>
+    <text x="2197.5" y="206" text-anchor="middle" font-size="9" fill="#5A7088">6/15  ·  Update</text>
   </g>
   <g font-size="13" fill="#0B1E36">
     <text x="40" y="250" font-weight="700" font-size="14">Status</text>
