@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 304" width="2400" height="304" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 340" width="2400" height="340" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
 
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
@@ -12,68 +12,56 @@
     </linearGradient>
   </defs>
 
-  <rect width="2400" height="304" fill="url(#bg)"/>
+  <rect width="2400" height="340" fill="url(#bg)"/>
   <rect x="0" y="0" width="2400" height="80" fill="url(#headerBg)"/>
   <text x="40" y="44" fill="#FFFFFF" font-size="28" font-weight="700">Other <tspan fill="#9CB0CC" font-size="18" font-weight="400">— feature timeline</tspan></text>
-  <text x="40" y="68" fill="#9CB0CC" font-size="13">5 events  ·  Jul 2025 → May 2026  ·  data through 2026-05-21</text>
+  <text x="40" y="68" fill="#9CB0CC" font-size="13">5 events  ·  Mar 2026 → Jul 2026  ·  data through 2026-07-06</text>
   <rect x="2270" y="22" width="92" height="28" fill="#FF3621" rx="4"/><text x="2316" y="41" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">other</text>
   <g font-size="14" font-weight="600" fill="#0B1E36" text-anchor="middle">
-    <text x="163.6" y="124">Jul 25</text>
-    <text x="370.9" y="124">Aug 25</text>
-    <text x="578.2" y="124">Sep 25</text>
-    <text x="785.5" y="124">Oct 25</text>
-    <text x="992.7" y="124">Nov 25</text>
-    <text x="1200.0" y="124">Dec 25</text>
-    <text x="1407.3" y="124">Jan 26</text>
-    <text x="1614.5" y="124">Feb 26</text>
-    <text x="1821.8" y="124">Mar 26</text>
-    <text x="2029.1" y="124">Apr 26</text>
-    <text x="2236.4" y="124">May 26</text>
+    <text x="288.0" y="124">Mar 26</text>
+    <text x="744.0" y="124">Apr 26</text>
+    <text x="1200.0" y="124">May 26</text>
+    <text x="1656.0" y="124">Jun 26</text>
+    <text x="2112.0" y="124">Jul 26</text>
   </g>
   <g stroke="#DDE3EB" stroke-width="1">
-    <line x1="60.0" y1="130" x2="60.0" y2="194"/>
-    <line x1="267.3" y1="130" x2="267.3" y2="194"/>
-    <line x1="474.5" y1="130" x2="474.5" y2="194"/>
-    <line x1="681.8" y1="130" x2="681.8" y2="194"/>
-    <line x1="889.1" y1="130" x2="889.1" y2="194"/>
-    <line x1="1096.4" y1="130" x2="1096.4" y2="194"/>
-    <line x1="1303.6" y1="130" x2="1303.6" y2="194"/>
-    <line x1="1510.9" y1="130" x2="1510.9" y2="194"/>
-    <line x1="1718.2" y1="130" x2="1718.2" y2="194"/>
-    <line x1="1925.5" y1="130" x2="1925.5" y2="194"/>
-    <line x1="2132.7" y1="130" x2="2132.7" y2="194"/>
-    <line x1="2340.0" y1="130" x2="2340.0" y2="194"/>
+    <line x1="60.0" y1="130" x2="60.0" y2="230"/>
+    <line x1="516.0" y1="130" x2="516.0" y2="230"/>
+    <line x1="972.0" y1="130" x2="972.0" y2="230"/>
+    <line x1="1428.0" y1="130" x2="1428.0" y2="230"/>
+    <line x1="1884.0" y1="130" x2="1884.0" y2="230"/>
+    <line x1="2340.0" y1="130" x2="2340.0" y2="230"/>
   </g>
-  <rect x="0" y="130" width="2400" height="64" fill="#0B1E36" fill-opacity="0.02"/>
+  <rect x="0" y="130" width="2400" height="100" fill="#0B1E36" fill-opacity="0.02"/>
   <g font-size="11" fill="#0B1E36">
-    <rect x="68.0" y="144" width="191.3" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="163.6" y="158" text-anchor="middle" font-weight="600">Databricks documentation re…</text>
-    <text x="163.6" y="170" text-anchor="middle" font-size="9" fill="#5A7088">7/16  ·  Update</text>
-    <rect x="1104.4" y="144" width="191.3" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="1200.0" y="158" text-anchor="middle" font-weight="600">Built-in Excel file format…</text>
-    <text x="1200.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">12/2  ·  Beta</text>
-    <rect x="1726.2" y="144" width="191.3" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1821.8" y="158" text-anchor="middle" font-weight="600">Databricks Documentation si…</text>
-    <text x="1821.8" y="170" text-anchor="middle" font-size="9" fill="#5A7088">3/31  ·  Update</text>
-    <rect x="1933.5" y="144" width="191.3" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="2029.1" y="158" text-anchor="middle" font-weight="600">Updated AWS tag character r…</text>
-    <text x="2029.1" y="170" text-anchor="middle" font-size="9" fill="#5A7088">4/15  ·  Update</text>
-    <rect x="2140.7" y="144" width="191.3" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="2236.4" y="158" text-anchor="middle" font-weight="600">Databricks CLI is now GA</text>
-    <text x="2236.4" y="170" text-anchor="middle" font-size="9" fill="#5A7088">5/21  ·  GA</text>
+    <rect x="128.0" y="144" width="320.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="288.0" y="158" text-anchor="middle" font-weight="600">Databricks Documentation site table of contents…</text>
+    <text x="288.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">3/31  ·  Update</text>
+    <rect x="1040.0" y="144" width="320.0" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
+    <text x="1200.0" y="158" text-anchor="middle" font-weight="600">Databricks CLI is now GA</text>
+    <text x="1200.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">5/21  ·  GA</text>
+    <rect x="1496.0" y="144" width="320.0" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="1656.0" y="158" text-anchor="middle" font-weight="600">Managed disaster recovery is now in Public Prev…</text>
+    <text x="1656.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">6/12  ·  Public Preview</text>
+    <rect x="1496.0" y="180" width="320.0" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="1656.0" y="194" text-anchor="middle" font-weight="600">Mission Critical add-on is now in Public Preview</text>
+    <text x="1656.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">6/12  ·  Public Preview</text>
+    <rect x="1952.0" y="144" width="320.0" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
+    <text x="2112.0" y="158" text-anchor="middle" font-weight="600">Budgets are now generally available</text>
+    <text x="2112.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">7/6  ·  GA</text>
   </g>
   <g font-size="13" fill="#0B1E36">
-    <text x="40" y="214" font-weight="700" font-size="14">Status</text>
-    <rect x="130" y="198" width="20" height="20" rx="4" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="158" y="214">GA</text>
-    <rect x="202" y="198" width="20" height="20" rx="4" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="230" y="214">Public Preview</text>
-    <rect x="370" y="198" width="20" height="20" rx="4" fill="#FDE8E0" stroke="#9A3412" stroke-width="1.5"/>
-    <text x="398" y="214">Private Preview</text>
-    <rect x="546" y="198" width="20" height="20" rx="4" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="574" y="214">Beta</text>
-    <rect x="634" y="198" width="20" height="20" rx="4" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="662" y="214">Update</text>
+    <text x="40" y="250" font-weight="700" font-size="14">Status</text>
+    <rect x="130" y="234" width="20" height="20" rx="4" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
+    <text x="158" y="250">GA</text>
+    <rect x="202" y="234" width="20" height="20" rx="4" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="230" y="250">Public Preview</text>
+    <rect x="370" y="234" width="20" height="20" rx="4" fill="#FDE8E0" stroke="#9A3412" stroke-width="1.5"/>
+    <text x="398" y="250">Private Preview</text>
+    <rect x="546" y="234" width="20" height="20" rx="4" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="574" y="250">Beta</text>
+    <rect x="634" y="234" width="20" height="20" rx="4" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="662" y="250">Update</text>
   </g>
-  <text x="40" y="292" font-size="11" fill="#5A7088">Source: docs.databricks.com/aws/en/release-notes/product/  ·  classified into "other" bucket  ·  generated by feature-timeline.py</text>
+  <text x="40" y="328" font-size="11" fill="#5A7088">Source: docs.databricks.com/aws/en/release-notes/product/  ·  classified into "other" bucket  ·  generated by feature-timeline.py</text>
 </svg>

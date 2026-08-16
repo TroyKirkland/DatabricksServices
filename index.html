@@ -420,7 +420,7 @@
 
 <div class="category">
 <h2>Feature Timelines (by product)</h2>
-<p>GA · Public Preview · Beta · Update events for each product bucket, scraped from <a href="https://docs.databricks.com/aws/en/release-notes/product/"><code>docs.databricks.com/aws/en/release-notes/product/</code></a> and rendered as month-by-month timelines. <strong>Last 12 months (2025-07 → 2026-06) · counts as of 2026-06-23 (in-session LLM classification — Claude Opus).</strong></p>
+<p>GA · Public Preview · Beta · Update events for each product bucket, scraped from <a href="https://docs.databricks.com/aws/en/release-notes/product/"><code>docs.databricks.com/aws/en/release-notes/product/</code></a> and rendered as month-by-month timelines. <strong>Last 12 months (2025-08 → 2026-08) · counts as of 2026-08-17 (in-session LLM classification — Claude Opus).</strong></p>
 
 <div class="pipeline-note">
   Refresh with <code>ProductEvolution/refresh.sh</code>. Pipeline: <a href="ProductEvolution/feature-scraper.py"><code>feature-scraper.py</code></a> → <a href="ProductEvolution/feature-classifier.py"><code>feature-classifier.py</code></a> → <a href="ProductEvolution/feature-timeline.py"><code>feature-timeline.py</code></a>. Raw JSON: <a href="ProductEvolution/features-classified.json"><code>features-classified.json</code></a>.
@@ -430,67 +430,67 @@
 
   <a class="feature-card" href="ProductEvolution/by-product/mosaic-ai.png">
     <div class="thumb"><img src="ProductEvolution/by-product/mosaic-ai.png" alt="Mosaic AI feature timeline"></div>
-    <div class="label">Mosaic AI <span class="count">82 events</span></div>
+    <div class="label">Mosaic AI <span class="count">105 events</span></div>
     <div class="sub">Model Serving · Vector Search · FMAPI · Agent Bricks · Gateway · MLflow · Feature Eng</div>
   </a>
 
   <a class="feature-card" href="ProductEvolution/by-product/lakeflow.png">
     <div class="thumb"><img src="ProductEvolution/by-product/lakeflow.png" alt="Lakeflow feature timeline"></div>
-    <div class="label">Lakeflow <span class="count">61 events</span></div>
+    <div class="label">Lakeflow <span class="count">92 events</span></div>
     <div class="sub">Jobs (was Workflows) · SDP/LDP (was DLT) · Connect · Auto Loader · Zerobus</div>
   </a>
 
   <a class="feature-card" href="ProductEvolution/by-product/unity-catalog.png">
     <div class="thumb"><img src="ProductEvolution/by-product/unity-catalog.png" alt="Unity Catalog feature timeline"></div>
-    <div class="label">Unity Catalog <span class="count">42 events</span></div>
+    <div class="label">Unity Catalog <span class="count">59 events</span></div>
     <div class="sub">Governance · Volumes · Clean Rooms · Delta Sharing · Catalog Commits · system tables</div>
   </a>
 
   <a class="feature-card" href="ProductEvolution/by-product/workspace.png">
     <div class="thumb"><img src="ProductEvolution/by-product/workspace.png" alt="Workspace &amp; Notebooks feature timeline"></div>
-    <div class="label">Workspace &amp; Notebooks <span class="count">39 events</span></div>
+    <div class="label">Workspace &amp; Notebooks <span class="count">38 events</span></div>
     <div class="sub">Notebooks · Git folders · workspace files · Excel/Sheets · unified runs</div>
+  </a>
+
+  <a class="feature-card" href="ProductEvolution/by-product/lakebase.png">
+    <div class="thumb"><img src="ProductEvolution/by-product/lakebase.png" alt="Lakebase feature timeline"></div>
+    <div class="label">Lakebase <span class="count">31 events</span></div>
+    <div class="sub">Managed Postgres · autoscale · branching · Lakehouse Sync</div>
   </a>
 
   <a class="feature-card" href="ProductEvolution/by-product/security.png">
     <div class="thumb"><img src="ProductEvolution/by-product/security.png" alt="Security &amp; Networking feature timeline"></div>
-    <div class="label">Security &amp; Networking <span class="count">32 events</span></div>
+    <div class="label">Security &amp; Networking <span class="count">31 events</span></div>
     <div class="sub">Auth · PrivateLink · NCC · audit · identity management · PAT</div>
   </a>
 
   <a class="feature-card" href="ProductEvolution/by-product/compute.png">
     <div class="thumb"><img src="ProductEvolution/by-product/compute.png" alt="Compute &amp; Runtime feature timeline"></div>
-    <div class="label">Compute &amp; Runtime <span class="count">27 events</span></div>
+    <div class="label">Compute &amp; Runtime <span class="count">28 events</span></div>
     <div class="sub">DBR · Photon · serverless · Databricks Connect · access modes · GPU</div>
-  </a>
-
-  <a class="feature-card" href="ProductEvolution/by-product/lakebase.png">
-    <div class="thumb"><img src="ProductEvolution/by-product/lakebase.png" alt="Lakebase feature timeline"></div>
-    <div class="label">Lakebase <span class="count">28 events</span></div>
-    <div class="sub">Managed Postgres · autoscale · branching · Lakehouse Sync</div>
   </a>
 
   <a class="feature-card" href="ProductEvolution/by-product/databricks-sql.png">
     <div class="thumb"><img src="ProductEvolution/by-product/databricks-sql.png" alt="Databricks SQL feature timeline"></div>
-    <div class="label">Databricks SQL <span class="count">23 events</span></div>
+    <div class="label">Databricks SQL <span class="count">24 events</span></div>
     <div class="sub">SQL Warehouses · alerts · Statement Execution · AI functions · materialized views</div>
   </a>
 
   <a class="feature-card" href="ProductEvolution/by-product/delta-lake.png">
     <div class="thumb"><img src="ProductEvolution/by-product/delta-lake.png" alt="Delta Lake feature timeline"></div>
-    <div class="label">Delta Lake <span class="count">10 events</span></div>
+    <div class="label">Delta Lake <span class="count">15 events</span></div>
     <div class="sub">Liquid clustering · Predictive Optimization · Deletion Vectors · UniForm · CDF</div>
   </a>
 
   <a class="feature-card" href="ProductEvolution/by-product/apps-ecosystem.png">
     <div class="thumb"><img src="ProductEvolution/by-product/apps-ecosystem.png" alt="Apps &amp; Ecosystem feature timeline"></div>
-    <div class="label">Apps &amp; Ecosystem <span class="count">6 events</span></div>
+    <div class="label">Apps &amp; Ecosystem <span class="count">7 events</span></div>
     <div class="sub">Databricks Apps · Asset Bundles · Marketplace</div>
   </a>
 
   <a class="feature-card" href="ProductEvolution/by-product/aibi.png">
     <div class="thumb"><img src="ProductEvolution/by-product/aibi.png" alt="AI/BI feature timeline"></div>
-    <div class="label">AI/BI (Dashboards &amp; Genie) <span class="count">3 events</span></div>
+    <div class="label">AI/BI (Dashboards &amp; Genie) <span class="count">5 events</span></div>
     <div class="sub">AI/BI Dashboards (was Lakeview) · AI/BI Genie (was Lakehouse IQ)</div>
   </a>
 

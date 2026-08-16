@@ -72,21 +72,21 @@ An L100 → L400 reference set for every major Databricks product, with anti-pat
 
 ## Feature Timelines (by product)
 
-GA / Public Preview / Beta / Update events for each product bucket, scraped from `docs.databricks.com/aws/en/release-notes/product/` and rendered as month-by-month timelines. Last 12 months (2025-07 → 2026-06) · counts as of 2026-06-23 (in-session LLM classification — Claude Opus).
+GA / Public Preview / Beta / Update events for each product bucket, scraped from `docs.databricks.com/aws/en/release-notes/product/` and rendered as month-by-month timelines. Last 12 months (2025-08 → 2026-08) · counts as of 2026-08-17 (in-session LLM classification — Claude Opus).
 
 | Product | Events | Covers |
 |---|---:|---|
-| [Mosaic AI](./ProductEvolution/by-product/mosaic-ai.png) | 82 | Model Serving · Vector Search · FMAPI · Agent Bricks · Gateway · MLflow · Feature Eng |
-| [Lakeflow](./ProductEvolution/by-product/lakeflow.png) | 61 | Jobs (was Workflows) · SDP/LDP (was DLT) · Connect · Auto Loader · Zerobus |
-| [Unity Catalog](./ProductEvolution/by-product/unity-catalog.png) | 42 | Governance · Volumes · Clean Rooms · Delta Sharing · Catalog Commits · system tables |
-| [Workspace & Notebooks](./ProductEvolution/by-product/workspace.png) | 39 | Notebooks · Git folders · workspace files · Excel/Sheets · unified runs |
-| [Security & Networking](./ProductEvolution/by-product/security.png) | 32 | Auth · PrivateLink · NCC · audit · identity management · PAT |
-| [Compute & Runtime](./ProductEvolution/by-product/compute.png) | 27 | DBR · Photon · serverless · Databricks Connect · access modes · GPU |
-| [Lakebase](./ProductEvolution/by-product/lakebase.png) | 28 | Managed Postgres · autoscale · branching · Lakehouse Sync |
-| [Databricks SQL](./ProductEvolution/by-product/databricks-sql.png) | 23 | SQL Warehouses · alerts · Statement Execution · AI functions · materialized views |
-| [Delta Lake](./ProductEvolution/by-product/delta-lake.png) | 10 | Liquid clustering · Predictive Optimization · Deletion Vectors · UniForm · CDF |
-| [Apps & Ecosystem](./ProductEvolution/by-product/apps-ecosystem.png) | 6 | Databricks Apps · Asset Bundles · Marketplace |
-| [AI/BI](./ProductEvolution/by-product/aibi.png) | 3 | AI/BI Dashboards (was Lakeview) · AI/BI Genie (was Lakehouse IQ) |
+| [Mosaic AI](./ProductEvolution/by-product/mosaic-ai.png) | 105 | Model Serving · Vector Search · FMAPI · Agent Bricks · Gateway · MLflow · Feature Eng |
+| [Lakeflow](./ProductEvolution/by-product/lakeflow.png) | 92 | Jobs (was Workflows) · SDP/LDP (was DLT) · Connect · Auto Loader · Zerobus |
+| [Unity Catalog](./ProductEvolution/by-product/unity-catalog.png) | 59 | Governance · Volumes · Clean Rooms · Delta Sharing · Catalog Commits · system tables |
+| [Workspace & Notebooks](./ProductEvolution/by-product/workspace.png) | 38 | Notebooks · Git folders · workspace files · Excel/Sheets · unified runs |
+| [Lakebase](./ProductEvolution/by-product/lakebase.png) | 31 | Managed Postgres · autoscale · branching · Lakehouse Sync |
+| [Security & Networking](./ProductEvolution/by-product/security.png) | 31 | Auth · PrivateLink · NCC · audit · identity management · PAT |
+| [Compute & Runtime](./ProductEvolution/by-product/compute.png) | 28 | DBR · Photon · serverless · Databricks Connect · access modes · GPU |
+| [Databricks SQL](./ProductEvolution/by-product/databricks-sql.png) | 24 | SQL Warehouses · alerts · Statement Execution · AI functions · materialized views |
+| [Delta Lake](./ProductEvolution/by-product/delta-lake.png) | 15 | Liquid clustering · Predictive Optimization · Deletion Vectors · UniForm · CDF |
+| [Apps & Ecosystem](./ProductEvolution/by-product/apps-ecosystem.png) | 7 | Databricks Apps · Asset Bundles · Marketplace |
+| [AI/BI](./ProductEvolution/by-product/aibi.png) | 5 | AI/BI Dashboards (was Lakeview) · AI/BI Genie (was Lakehouse IQ) |
 
 Refresh with `ProductEvolution/refresh.sh`. Pipeline: [`feature-scraper.py`](./ProductEvolution/feature-scraper.py) → [`feature-classifier.py`](./ProductEvolution/feature-classifier.py) → [`feature-timeline.py`](./ProductEvolution/feature-timeline.py). Raw JSON: [`features-classified.json`](./ProductEvolution/features-classified.json).
 

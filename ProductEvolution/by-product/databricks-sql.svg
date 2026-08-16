@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 520" width="2400" height="520" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 484" width="2400" height="484" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
 
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
@@ -12,124 +12,129 @@
     </linearGradient>
   </defs>
 
-  <rect width="2400" height="520" fill="url(#bg)"/>
+  <rect width="2400" height="484" fill="url(#bg)"/>
   <rect x="0" y="0" width="2400" height="80" fill="url(#headerBg)"/>
   <text x="40" y="44" fill="#FFFFFF" font-size="28" font-weight="700">Databricks SQL <tspan fill="#9CB0CC" font-size="18" font-weight="400">— feature timeline</tspan></text>
-  <text x="40" y="68" fill="#9CB0CC" font-size="13">23 events  ·  Jul 2025 → Jun 2026  ·  data through 2026-06-17</text>
+  <text x="40" y="68" fill="#9CB0CC" font-size="13">24 events  ·  Aug 2025 → Aug 2026  ·  data through 2026-08-10</text>
   <rect x="2270" y="22" width="92" height="28" fill="#FF3621" rx="4"/><text x="2316" y="41" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">databricks-sql</text>
   <g font-size="14" font-weight="600" fill="#0B1E36" text-anchor="middle">
-    <text x="155.0" y="124">Jul 25</text>
-    <text x="345.0" y="124">Aug 25</text>
-    <text x="535.0" y="124">Sep 25</text>
-    <text x="725.0" y="124">Oct 25</text>
-    <text x="915.0" y="124">Nov 25</text>
-    <text x="1105.0" y="124">Dec 25</text>
-    <text x="1295.0" y="124">Jan 26</text>
-    <text x="1485.0" y="124">Feb 26</text>
-    <text x="1675.0" y="124">Mar 26</text>
-    <text x="1865.0" y="124">Apr 26</text>
-    <text x="2055.0" y="124">May 26</text>
-    <text x="2245.0" y="124">Jun 26</text>
+    <text x="147.7" y="124">Aug 25</text>
+    <text x="323.1" y="124">Sep 25</text>
+    <text x="498.5" y="124">Oct 25</text>
+    <text x="673.8" y="124">Nov 25</text>
+    <text x="849.2" y="124">Dec 25</text>
+    <text x="1024.6" y="124">Jan 26</text>
+    <text x="1200.0" y="124">Feb 26</text>
+    <text x="1375.4" y="124">Mar 26</text>
+    <text x="1550.8" y="124">Apr 26</text>
+    <text x="1726.2" y="124">May 26</text>
+    <text x="1901.5" y="124">Jun 26</text>
+    <text x="2076.9" y="124">Jul 26</text>
+    <text x="2252.3" y="124">Aug 26</text>
   </g>
   <g stroke="#DDE3EB" stroke-width="1">
-    <line x1="60.0" y1="130" x2="60.0" y2="410"/>
-    <line x1="250.0" y1="130" x2="250.0" y2="410"/>
-    <line x1="440.0" y1="130" x2="440.0" y2="410"/>
-    <line x1="630.0" y1="130" x2="630.0" y2="410"/>
-    <line x1="820.0" y1="130" x2="820.0" y2="410"/>
-    <line x1="1010.0" y1="130" x2="1010.0" y2="410"/>
-    <line x1="1200.0" y1="130" x2="1200.0" y2="410"/>
-    <line x1="1390.0" y1="130" x2="1390.0" y2="410"/>
-    <line x1="1580.0" y1="130" x2="1580.0" y2="410"/>
-    <line x1="1770.0" y1="130" x2="1770.0" y2="410"/>
-    <line x1="1960.0" y1="130" x2="1960.0" y2="410"/>
-    <line x1="2150.0" y1="130" x2="2150.0" y2="410"/>
-    <line x1="2340.0" y1="130" x2="2340.0" y2="410"/>
+    <line x1="60.0" y1="130" x2="60.0" y2="374"/>
+    <line x1="235.4" y1="130" x2="235.4" y2="374"/>
+    <line x1="410.8" y1="130" x2="410.8" y2="374"/>
+    <line x1="586.2" y1="130" x2="586.2" y2="374"/>
+    <line x1="761.5" y1="130" x2="761.5" y2="374"/>
+    <line x1="936.9" y1="130" x2="936.9" y2="374"/>
+    <line x1="1112.3" y1="130" x2="1112.3" y2="374"/>
+    <line x1="1287.7" y1="130" x2="1287.7" y2="374"/>
+    <line x1="1463.1" y1="130" x2="1463.1" y2="374"/>
+    <line x1="1638.5" y1="130" x2="1638.5" y2="374"/>
+    <line x1="1813.8" y1="130" x2="1813.8" y2="374"/>
+    <line x1="1989.2" y1="130" x2="1989.2" y2="374"/>
+    <line x1="2164.6" y1="130" x2="2164.6" y2="374"/>
+    <line x1="2340.0" y1="130" x2="2340.0" y2="374"/>
   </g>
-  <rect x="0" y="130" width="2400" height="280" fill="#0B1E36" fill-opacity="0.02"/>
+  <rect x="0" y="130" width="2400" height="244" fill="#0B1E36" fill-opacity="0.02"/>
   <g font-size="11" fill="#0B1E36">
-    <rect x="68.0" y="144" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="155.0" y="158" text-anchor="middle" font-weight="600">New columns available in…</text>
-    <text x="155.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">7/24  ·  Update</text>
-    <rect x="68.0" y="180" width="174.0" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="155.0" y="194" text-anchor="middle" font-weight="600">The CAN VIEW permission o…</text>
-    <text x="155.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">7/15  ·  GA</text>
-    <rect x="68.0" y="216" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="155.0" y="230" text-anchor="middle" font-weight="600">Git support for alerts</text>
-    <text x="155.0" y="242" text-anchor="middle" font-size="9" fill="#5A7088">7/11  ·  Update</text>
-    <rect x="258.0" y="144" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="345.0" y="158" text-anchor="middle" font-weight="600">Databricks ODBC driver 2.…</text>
-    <text x="345.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">8/5  ·  Update</text>
-    <rect x="638.0" y="144" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="725.0" y="158" text-anchor="middle" font-weight="600">Databricks JDBC Driver 2.…</text>
-    <text x="725.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">10/23  ·  Update</text>
-    <rect x="1018.0" y="144" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1105.0" y="158" text-anchor="middle" font-weight="600">Login required to downloa…</text>
-    <text x="1105.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">12/17  ·  Update</text>
-    <rect x="1398.0" y="144" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1485.0" y="158" text-anchor="middle" font-weight="600">Databricks ODBC Driver re…</text>
-    <text x="1485.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">2/25  ·  Update</text>
-    <rect x="1398.0" y="180" width="174.0" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="1485.0" y="194" text-anchor="middle" font-weight="600">COMMENT ON streaming tabl…</text>
-    <text x="1485.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">2/23  ·  GA</text>
-    <rect x="1398.0" y="216" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1485.0" y="230" text-anchor="middle" font-weight="600">ADBC driver is now the de…</text>
-    <text x="1485.0" y="242" text-anchor="middle" font-size="9" fill="#5A7088">2/20  ·  Update</text>
-    <rect x="1398.0" y="252" width="174.0" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="1485.0" y="266" text-anchor="middle" font-weight="600">Query tags for SQL wareho…</text>
-    <text x="1485.0" y="278" text-anchor="middle" font-size="9" fill="#5A7088">2/6  ·  Public Preview</text>
-    <rect x="1398.0" y="288" width="174.0" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="1485.0" y="302" text-anchor="middle" font-weight="600">Decrypt query history sys…</text>
-    <text x="1485.0" y="314" text-anchor="middle" font-size="9" fill="#5A7088">2/5  ·  Public Preview</text>
-    <rect x="1398.0" y="324" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1485.0" y="338" text-anchor="middle" font-weight="600">Default SQL warehouse set…</text>
-    <text x="1485.0" y="350" text-anchor="middle" font-size="9" fill="#5A7088">2/5  ·  Update</text>
-    <rect x="1398.0" y="360" width="174.0" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="1485.0" y="374" text-anchor="middle" font-weight="600">View warehouse activity d…</text>
-    <text x="1485.0" y="386" text-anchor="middle" font-size="9" fill="#5A7088">2/5  ·  Beta</text>
-    <rect x="1588.0" y="144" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1675.0" y="158" text-anchor="middle" font-weight="600">Dynamic parameters in the…</text>
-    <text x="1675.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">3/24  ·  Update</text>
-    <rect x="1588.0" y="180" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1675.0" y="194" text-anchor="middle" font-weight="600">Databricks JDBC driver 2.…</text>
-    <text x="1675.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">3/18  ·  Update</text>
-    <rect x="1588.0" y="216" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1675.0" y="230" text-anchor="middle" font-weight="600">Search in metric views fix</text>
-    <text x="1675.0" y="242" text-anchor="middle" font-size="9" fill="#5A7088">3/17  ·  Update</text>
-    <rect x="1588.0" y="252" width="174.0" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="1675.0" y="266" text-anchor="middle" font-weight="600">5X-Large SQL warehouse si…</text>
-    <text x="1675.0" y="278" text-anchor="middle" font-size="9" fill="#5A7088">3/13  ·  Beta</text>
-    <rect x="1588.0" y="288" width="174.0" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="1675.0" y="302" text-anchor="middle" font-weight="600">BI compatibility mode for…</text>
-    <text x="1675.0" y="314" text-anchor="middle" font-size="9" fill="#5A7088">3/9  ·  Beta</text>
-    <rect x="1588.0" y="324" width="174.0" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="1675.0" y="338" text-anchor="middle" font-weight="600">Multi-table transactions…</text>
-    <text x="1675.0" y="350" text-anchor="middle" font-size="9" fill="#5A7088">3/9  ·  Public Preview</text>
-    <rect x="1778.0" y="144" width="174.0" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="1865.0" y="158" text-anchor="middle" font-weight="600">5X-Large SQL warehouse si…</text>
-    <text x="1865.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">4/28  ·  Public Preview</text>
-    <rect x="1778.0" y="180" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="1865.0" y="194" text-anchor="middle" font-weight="600">BI compatibility mode rem…</text>
-    <text x="1865.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">4/17  ·  Update</text>
-    <rect x="1968.0" y="144" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="2055.0" y="158" text-anchor="middle" font-weight="600">Fixed LOD expression synt…</text>
-    <text x="2055.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">5/20  ·  Update</text>
-    <rect x="2158.0" y="144" width="174.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="2245.0" y="158" text-anchor="middle" font-weight="600">Redaction of the statemen…</text>
-    <text x="2245.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">6/17  ·  Update</text>
+    <rect x="68.0" y="144" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="147.7" y="158" text-anchor="middle" font-weight="600">Databricks ODBC driver…</text>
+    <text x="147.7" y="170" text-anchor="middle" font-size="9" fill="#5A7088">8/5  ·  Update</text>
+    <rect x="418.8" y="144" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="498.5" y="158" text-anchor="middle" font-weight="600">Databricks JDBC Driver…</text>
+    <text x="498.5" y="170" text-anchor="middle" font-size="9" fill="#5A7088">10/23  ·  Update</text>
+    <rect x="418.8" y="180" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="498.5" y="194" text-anchor="middle" font-weight="600">SQL MCP server now avai…</text>
+    <text x="498.5" y="206" text-anchor="middle" font-size="9" fill="#5A7088">10/10  ·  Beta</text>
+    <rect x="769.5" y="144" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="849.2" y="158" text-anchor="middle" font-weight="600">Login required to downl…</text>
+    <text x="849.2" y="170" text-anchor="middle" font-size="9" fill="#5A7088">12/17  ·  Update</text>
+    <rect x="1120.3" y="144" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="1200.0" y="158" text-anchor="middle" font-weight="600">Databricks ODBC Driver…</text>
+    <text x="1200.0" y="170" text-anchor="middle" font-size="9" fill="#5A7088">2/25  ·  Update</text>
+    <rect x="1120.3" y="180" width="159.4" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
+    <text x="1200.0" y="194" text-anchor="middle" font-weight="600">COMMENT ON streaming ta…</text>
+    <text x="1200.0" y="206" text-anchor="middle" font-size="9" fill="#5A7088">2/23  ·  GA</text>
+    <rect x="1120.3" y="216" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="1200.0" y="230" text-anchor="middle" font-weight="600">ADBC driver is now the…</text>
+    <text x="1200.0" y="242" text-anchor="middle" font-size="9" fill="#5A7088">2/20  ·  Update</text>
+    <rect x="1120.3" y="252" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="1200.0" y="266" text-anchor="middle" font-weight="600">Query tags for SQL ware…</text>
+    <text x="1200.0" y="278" text-anchor="middle" font-size="9" fill="#5A7088">2/6  ·  Public Preview</text>
+    <rect x="1120.3" y="288" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="1200.0" y="302" text-anchor="middle" font-weight="600">Decrypt query history s…</text>
+    <text x="1200.0" y="314" text-anchor="middle" font-size="9" fill="#5A7088">2/5  ·  Public Preview</text>
+    <rect x="1120.3" y="324" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="1200.0" y="338" text-anchor="middle" font-weight="600">Default SQL warehouse s…</text>
+    <text x="1200.0" y="350" text-anchor="middle" font-size="9" fill="#5A7088">2/5  ·  Update</text>
+    <rect x="1295.7" y="144" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="1375.4" y="158" text-anchor="middle" font-weight="600">Dynamic parameters in t…</text>
+    <text x="1375.4" y="170" text-anchor="middle" font-size="9" fill="#5A7088">3/24  ·  Update</text>
+    <rect x="1295.7" y="180" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="1375.4" y="194" text-anchor="middle" font-weight="600">Databricks JDBC driver…</text>
+    <text x="1375.4" y="206" text-anchor="middle" font-size="9" fill="#5A7088">3/18  ·  Update</text>
+    <rect x="1295.7" y="216" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="1375.4" y="230" text-anchor="middle" font-weight="600">Search in metric views…</text>
+    <text x="1375.4" y="242" text-anchor="middle" font-size="9" fill="#5A7088">3/17  ·  Update</text>
+    <rect x="1295.7" y="252" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="1375.4" y="266" text-anchor="middle" font-weight="600">5X-Large SQL warehouse…</text>
+    <text x="1375.4" y="278" text-anchor="middle" font-size="9" fill="#5A7088">3/13  ·  Beta</text>
+    <rect x="1295.7" y="288" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="1375.4" y="302" text-anchor="middle" font-weight="600">BI compatibility mode f…</text>
+    <text x="1375.4" y="314" text-anchor="middle" font-size="9" fill="#5A7088">3/9  ·  Beta</text>
+    <rect x="1471.1" y="144" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="1550.8" y="158" text-anchor="middle" font-weight="600">5X-Large SQL warehouse…</text>
+    <text x="1550.8" y="170" text-anchor="middle" font-size="9" fill="#5A7088">4/28  ·  Public Preview</text>
+    <rect x="1471.1" y="180" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="1550.8" y="194" text-anchor="middle" font-weight="600">BI compatibility mode r…</text>
+    <text x="1550.8" y="206" text-anchor="middle" font-size="9" fill="#5A7088">4/17  ·  Update</text>
+    <rect x="1646.5" y="144" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="1726.2" y="158" text-anchor="middle" font-weight="600">Fixed LOD expression sy…</text>
+    <text x="1726.2" y="170" text-anchor="middle" font-size="9" fill="#5A7088">5/20  ·  Update</text>
+    <rect x="1821.8" y="144" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="1901.5" y="158" text-anchor="middle" font-weight="600">Metric view parameters…</text>
+    <text x="1901.5" y="170" text-anchor="middle" font-size="9" fill="#5A7088">6/26  ·  Public Preview</text>
+    <rect x="1997.2" y="144" width="159.4" height="32" rx="6" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="2076.9" y="158" text-anchor="middle" font-weight="600">Warehouse-level stateme…</text>
+    <text x="2076.9" y="170" text-anchor="middle" font-size="9" fill="#5A7088">7/21  ·  Beta</text>
+    <rect x="1997.2" y="180" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="2076.9" y="194" text-anchor="middle" font-weight="600">View warehouse activity…</text>
+    <text x="2076.9" y="206" text-anchor="middle" font-size="9" fill="#5A7088">7/13  ·  Update</text>
+    <rect x="1997.2" y="216" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="2076.9" y="230" text-anchor="middle" font-weight="600">Databricks SQL alerts a…</text>
+    <text x="2076.9" y="242" text-anchor="middle" font-size="9" fill="#5A7088">7/9  ·  Update</text>
+    <rect x="2172.6" y="144" width="159.4" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="2252.3" y="158" text-anchor="middle" font-weight="600">Alert system tables are…</text>
+    <text x="2252.3" y="170" text-anchor="middle" font-size="9" fill="#5A7088">8/10  ·  Public Preview</text>
+    <rect x="2172.6" y="180" width="159.4" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="2252.3" y="194" text-anchor="middle" font-weight="600">Window measures on a nu…</text>
+    <text x="2252.3" y="206" text-anchor="middle" font-size="9" fill="#5A7088">8/5  ·  Update</text>
   </g>
   <g font-size="13" fill="#0B1E36">
-    <text x="40" y="430" font-weight="700" font-size="14">Status</text>
-    <rect x="130" y="414" width="20" height="20" rx="4" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
-    <text x="158" y="430">GA</text>
-    <rect x="202" y="414" width="20" height="20" rx="4" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
-    <text x="230" y="430">Public Preview</text>
-    <rect x="370" y="414" width="20" height="20" rx="4" fill="#FDE8E0" stroke="#9A3412" stroke-width="1.5"/>
-    <text x="398" y="430">Private Preview</text>
-    <rect x="546" y="414" width="20" height="20" rx="4" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="574" y="430">Beta</text>
-    <rect x="634" y="414" width="20" height="20" rx="4" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
-    <text x="662" y="430">Update</text>
+    <text x="40" y="394" font-weight="700" font-size="14">Status</text>
+    <rect x="130" y="378" width="20" height="20" rx="4" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
+    <text x="158" y="394">GA</text>
+    <rect x="202" y="378" width="20" height="20" rx="4" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
+    <text x="230" y="394">Public Preview</text>
+    <rect x="370" y="378" width="20" height="20" rx="4" fill="#FDE8E0" stroke="#9A3412" stroke-width="1.5"/>
+    <text x="398" y="394">Private Preview</text>
+    <rect x="546" y="378" width="20" height="20" rx="4" fill="#E6EAF3" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="574" y="394">Beta</text>
+    <rect x="634" y="378" width="20" height="20" rx="4" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="662" y="394">Update</text>
   </g>
-  <text x="40" y="508" font-size="11" fill="#5A7088">Source: docs.databricks.com/aws/en/release-notes/product/  ·  classified into "databricks-sql" bucket  ·  generated by feature-timeline.py</text>
+  <text x="40" y="472" font-size="11" fill="#5A7088">Source: docs.databricks.com/aws/en/release-notes/product/  ·  classified into "databricks-sql" bucket  ·  generated by feature-timeline.py</text>
 </svg>
