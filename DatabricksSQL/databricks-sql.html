@@ -28,9 +28,13 @@
 <li>Queries (saved, parameterised) consumed by dashboards/alerts.</li>
 <li>Dashboards (AI/BI), Alerts (email/Slack/webhook).</li>
 <li>Statement Execution API (REST, inline/arrow/external-links).</li>
-<li>JDBC/ODBC for BI tools.</li>
+<li>JDBC/ODBC for BI tools. ADBC driver for Power BI GA (default for new connections); JDBC UC connections GA (serverless, DBR 19+, warehouses 2025.40+).</li>
 <li>AI Functions: <code>ai_query</code>, <code>ai_classify</code>, <code>ai_extract</code>, <code>ai_gen</code>.</li>
-<li>Pipe syntax, recursive CTEs, multi-statement txns, stored procedures (preview), MVs, STs, <code>read_files()</code>, <code>http_request()</code>, Federation.</li>
+<li><strong>Query tags</strong> (GA): key-value tags on warehouse queries for grouping/filtering/cost attribution; shown in <code>system.query.history</code>.</li>
+<li><strong>Python UDFs</strong> (GA): scalar + batch UC Python UDFs, named handlers, no five-call-per-query limit.</li>
+<li><strong>Genie Migrate</strong> (GA): converts T-SQL / Snowflake / Redshift / Oracle / BigQuery / Teradata SQL to Databricks SQL.</li>
+<li>Pipe syntax, recursive CTEs, multi-statement txns (GA for managed Delta/Iceberg), stored procedures (GA, Runtime 17.0+/UC only), MVs, STs, <code>read_files()</code>, <code>http_request()</code>, Federation.</li>
+<li><strong>Metric Views</strong>: semantic-layer business metrics defined in UC; queryable via <code>MEASURE</code> aggregate; surface in dashboards and Genie Agents.</li>
 </ul>
 
 <h2 id="l300"><span class="level-badge">L300</span>Architecture</h2>
@@ -77,7 +81,7 @@
 <ul>
 <li><code>ai_query(endpoint, prompt|col)</code> calls Model Serving.</li>
 <li>Latency dominated by endpoint; rate-limit aware.</li>
-<li>Token usage routes through Mosaic AI Gateway when configured.</li>
+<li>Token usage routes through Unity Gateway (formerly Mosaic AI Gateway) when configured.</li>
 </ul>
 
 <h3>STs + MVs in DBSQL</h3>
@@ -88,7 +92,7 @@
 
 <h3>System tables</h3>
 <ul>
-<li><code>system.query.history</code>, <code>system.compute.warehouses</code>, <code>system.billing.usage</code> for cost.</li>
+<li><code>system.query.history</code> GA + account-wide (status/duration/source/user, carries query tags), <code>system.compute.warehouses</code>, <code>system.billing.usage</code> for cost.</li>
 </ul>
 
 <h3>Limits / realities</h3>
@@ -97,7 +101,7 @@
 <li>Statement Execution rate limits per workspace.</li>
 <li>Bursty workloads queue; size up or multi-cluster.</li>
 <li><code>ai_query</code> rate-limited by endpoint.</li>
-<li>Stored procedures = preview-level.</li>
+<li>Stored procedures GA (Runtime 17.0+, UC only); language semantics differ from legacy procedural SQL.</li>
 </ul>
 
 <h3>Mental model</h3>
@@ -123,8 +127,8 @@
 <ul>
 <li><strong>Serverless cold start still measurable.</strong></li>
 <li><strong>Multi-cluster scales on queue depth.</strong> Bursts queue first.</li>
-<li><strong>No inline Python in queries.</strong></li>
-<li><strong>Stored procedures preview-level.</strong></li>
+<li><strong>No <em>inline</em> Python in queries.</strong> Scalar/batch Python UDFs are GA, but you still call a UDF, not inline Python.</li>
+<li><strong>Stored procedures require Runtime 17.0+ / UC only.</strong> Language semantics differ from legacy procedural SQL.</li>
 <li><strong>Result-cache invalidation coarse.</strong></li>
 <li><strong>Federated joins uneven.</strong></li>
 <li><strong>JDBC driver quirks across BI tools.</strong></li>
@@ -132,7 +136,7 @@
 <li><strong><code>ai_query</code> rate limits surface as failures.</strong></li>
 <li><strong>No cross-warehouse handoff.</strong></li>
 <li><strong>Streaming-table refresh is opaque.</strong></li>
-<li><strong>Multi-statement txn is limited.</strong></li>
+<li><strong>Multi-statement txn is scoped.</strong> GA for managed Delta/Iceberg; not full BEGIN/COMMIT everywhere.</li>
 </ul>
 
 <hr>
@@ -144,6 +148,8 @@
 <li><a href="https://docs.databricks.com/api/workspace/statementexecution">Statement Execution API</a></li>
 <li><a href="https://docs.databricks.com/aws/en/large-language-models/ai-functions">AI Functions</a></li>
 <li><a href="https://docs.databricks.com/aws/en/views/materialized">MVs and STs in DBSQL</a></li>
+<li><a href="https://docs.databricks.com/en/sql/language-manual/sql-ref-syntax-ddl-create-procedure.html">Stored procedures — CREATE PROCEDURE (GA, Runtime 17.0+)</a></li>
+<li><a href="https://docs.databricks.com/en/metric-views/index.html">Metric Views</a></li>
 <li><a href="../Glossary/glossary.html">Glossary</a></li>
 </ul>
 </body></html>

@@ -23,8 +23,8 @@
 <h2 id="l200"><span class="level-badge">L200</span>The product surface</h2>
 <ul>
 <li><code>cloudFiles</code> Spark source. Formats: JSON, CSV, Parquet, Avro, ORC, binary, text, XML.</li>
-<li><strong>Discovery modes</strong>: directory listing (default, fine to ~10⁵ files) vs file notification (SQS/SNS, Event Grid+Queue, Pub/Sub).</li>
-<li><strong>Schema management</strong>: <code>schemaLocation</code>, <code>schemaEvolutionMode</code> (addNewColumns/rescue/failOnNewColumns/none), <code>inferColumnTypes</code>, <code>_rescued_data</code> column.</li>
+<li><strong>Discovery modes</strong>: directory listing (fine to ~10⁵ files; <code>useIncrementalListing</code> <strong>deprecated</strong>) vs file notification — two sub-variants: classic (SQS/SNS, Event Grid+Queue, Pub/Sub; IAM required) or <strong>file events</strong> (<code>cloudFiles.useManagedFileEvents=true</code>, DBR 14.3 LTS+; shared queue per UC external location; Databricks-managed; <strong>recommended</strong>).</li>
+<li><strong>Schema management</strong>: <code>schemaLocation</code>, <code>schemaEvolutionMode</code> (addNewColumns/addNewColumnsWithTypeWidening/rescue/failOnNewColumns/none), <code>inferColumnTypes</code>, <code>_rescued_data</code> column.</li>
 <li><strong>State</strong>: RocksDB-backed seen-files store.</li>
 <li><strong>Triggers</strong>: <code>Trigger.AvailableNow()</code> or continuous micro-batch.</li>
 <li><strong>Sinks</strong>: any Delta destination; commonly LDP ST or <code>foreachBatch</code>.</li>
@@ -40,21 +40,20 @@
                                                                                     │
                                                         RocksDB checkpoint (seen files)
                                                         schemaLocation (inferred schema)</code></pre>
-<p><strong>Listing mode</strong> costs API calls proportional to file count; <code>useIncrementalListing</code> focuses on lex-sorted-recent prefixes. <strong>Notification mode</strong> consumes cloud events; latency drops to seconds, cost detaches from total file count, requires extra IAM (or pre-provisioned queue/topic IDs). Schema files live next to checkpoint; <code>_rescued_data</code> captures unparseable fields.</p>
+<p><strong>Listing mode</strong> costs API calls proportional to file count. <code>useIncrementalListing</code> is <strong>deprecated</strong>; Databricks recommends migrating to file notification mode with file events. <strong>File notification — classic</strong> consumes cloud events; latency drops to seconds; requires IAM. <strong>File notification — file events</strong> (<code>cloudFiles.useManagedFileEvents=true</code>, DBR 14.3 LTS+) uses a shared queue per UC external location and is the current recommended approach; no per-stream IAM needed, but does not guarantee file discovery order. Schema files live next to checkpoint; <code>_rescued_data</code> captures unparseable fields.</p>
 
 <h2 id="l400"><span class="level-badge">L400</span>Deep internals</h2>
 
 <h3>Directory-listing mode</h3>
 <ul>
-<li>Paginated <code>LIST</code> per trigger. <code>useIncrementalListing=true|auto</code> needs lex-time-sortable names; saves 10–100x.</li>
+<li>Paginated <code>LIST</code> per trigger. <code>useIncrementalListing</code> is <strong>deprecated</strong>; migrate to file events mode.</li>
 <li>S3: descend only into new prefixes when partitioned by date.</li>
 </ul>
 
 <h3>File-notification mode</h3>
-<ul>
-<li>AWS: SNS+SQS. Azure: Event Grid+Storage Queue. GCP: Pub/Sub. Auto-creates or accepts pre-provisioned IDs (<code>cloudFiles.queueUrl</code>, <code>cloudFiles.subscriptionId</code>).</li>
-<li>One-shot backfill via <code>cloudFiles.includeExistingFiles=true</code>.</li>
-</ul>
+<p><strong>Classic:</strong> AWS SNS+SQS, Azure Event Grid+Storage Queue, GCP Pub/Sub. Auto-creates or accepts pre-provisioned IDs (<code>cloudFiles.queueUrl</code>, etc.).</p>
+<p><strong>File events (recommended, DBR 14.3 LTS+):</strong> Set <code>cloudFiles.useManagedFileEvents=true</code>. Shared queue per UC external location; Databricks manages the subscription. No per-stream IAM. Does not guarantee file discovery order — design pipelines accordingly.</p>
+<p>One-shot backfill (both modes) via <code>cloudFiles.includeExistingFiles=true</code>.</p>
 
 <h3>RocksDB state</h3>
 <ul>
@@ -65,7 +64,7 @@
 <h3>Schema inference + evolution</h3>
 <ul>
 <li>First run: sample N files, infer (JSON with <code>inferColumnTypes</code> for typed cols).</li>
-<li>Modes: addNewColumns (auto-restart), rescue (route into <code>_rescued_data</code>), failOnNewColumns, none.</li>
+<li>Modes: <code>addNewColumns</code> (stream fails after schema update, then restarts), <code>addNewColumnsWithTypeWidening</code> (same plus auto-widens compatible types, e.g., int→long), <code>rescue</code> (route new fields into <code>_rescued_data</code>), <code>failOnNewColumns</code>, <code>none</code>.</li>
 <li>Type changes are not auto-handled.</li>
 </ul>
 
@@ -112,7 +111,7 @@
 <h2 id="weak"><span class="level-badge">Weaknesses</span>Where it does not do well</h2>
 <ul>
 <li><strong>Listing-mode cost grows with file count.</strong> Switch to notification mode.</li>
-<li><strong>Notification IAM friction.</strong> Auto-create needs elevated perms.</li>
+<li><strong>Classic notification IAM friction.</strong> Auto-create needs elevated perms. File events mode (<code>useManagedFileEvents=true</code>) eliminates this for UC external location sources.</li>
 <li><strong><code>maxFileAge</code> foot-gun.</strong> Late-arriving events past 7 days can re-ingest.</li>
 <li><strong>Sampling-based inference.</strong> Rare type variants land in <code>_rescued_data</code> quietly.</li>
 <li><strong>No multi-tenant schema sharing.</strong></li>

@@ -41,7 +41,8 @@ An L100 → L400 reference set for every major Databricks product, with anti-pat
 
 - **[Databricks SQL](./DatabricksSQL/databricks-sql.md)** *(DBSQL, SQL Warehouses)* — Serverless / Pro / Classic warehouses, query history, alerts, Statement Execution API. · [📈 timeline](./ProductEvolution/by-product/databricks-sql.png)
 - **[AI/BI Dashboards](./AIBIDashboards/aibi-dashboards.md)** *(Lakeview)* — Lakehouse-native dashboarding: datasets, widgets, parameters, subscriptions. · [📈 timeline](./ProductEvolution/by-product/aibi.png)
-- **[AI/BI Genie](./AIBIGenie/aibi-genie.md)** — Natural-language to SQL Genie Spaces; instructions, example queries, trust signals. · [📈 timeline](./ProductEvolution/by-product/aibi.png)
+- **[AI/BI Genie](./AIBIGenie/aibi-genie.md)** — Natural-language to SQL Genie Agents (formerly Genie Spaces); instructions, example queries, trust signals. · [📈 timeline](./ProductEvolution/by-product/aibi.png)
+- **[Genie Ontology](./GenieOntology/genie-ontology.md)** — Shared business-context layer for Genie and external agents: learned ontology snippets + UC semantics (metric views, Domains, Pages, certification), ranked by OntoRank. · [📈 timeline](./ProductEvolution/by-product/aibi.png)
 - **[Lakehouse Federation](./LakehouseFederation/lakehouse-federation.md)** — Foreign catalogs that query Snowflake/Postgres/SQLServer/BQ/Redshift without copy. · [📈 timeline](./ProductEvolution/by-product/databricks-sql.png)
 
 ## Governance
@@ -55,38 +56,41 @@ An L100 → L400 reference set for every major Databricks product, with anti-pat
 - **[MLflow on Databricks](./MLflow/mlflow.md)** — Experiment tracking, GenAI tracing, evaluation, registered models in UC. · [📈 timeline](./ProductEvolution/by-product/mosaic-ai.png)
 - **[Mosaic AI Model Serving](./MosaicAIModelServing/mosaic-ai-model-serving.md)** — Serverless model endpoints: CPU/GPU, scale-to-zero, external models, payload tables. · [📈 timeline](./ProductEvolution/by-product/mosaic-ai.png)
 - **[Mosaic AI Vector Search](./MosaicAIVectorSearch/mosaic-ai-vector-search.md)** — Delta-synced vector indexes; hybrid search, storage-optimized endpoints. · [📈 timeline](./ProductEvolution/by-product/mosaic-ai.png)
-- **[Agent Bricks](./AgentBricks/agent-bricks.md)** — Eval-driven agent builder: Knowledge Assistants, Genie Spaces, Multi-Agent Supervisor. · [📈 timeline](./ProductEvolution/by-product/mosaic-ai.png)
-- **[Mosaic AI Gateway](./MosaicAIGateway/mosaic-ai-gateway.md)** — Policy/usage layer in front of model endpoints: rate limits, PII, fallback, logging. · [📈 timeline](./ProductEvolution/by-product/mosaic-ai.png)
+- **[Agent Bricks](./AgentBricks/agent-bricks.md)** — Eval-driven agent builder: Knowledge Assistants, Genie Agents, Multi-Agent Supervisor. · [📈 timeline](./ProductEvolution/by-product/mosaic-ai.png)
+- **[Unity Gateway](./MosaicAIGateway/mosaic-ai-gateway.md)** *(formerly Mosaic AI Gateway)* — Governance/policy layer in front of model endpoints, agents, and MCP servers: rate limits, PII, fallback, smart routing, logging. · [📈 timeline](./ProductEvolution/by-product/mosaic-ai.png)
 - **[Foundation Model APIs](./FoundationModelAPIs/foundation-model-apis.md)** *(FMAPI)* — Pay-per-token and provisioned-throughput hosted foundation models. · [📈 timeline](./ProductEvolution/by-product/mosaic-ai.png)
 - **[Feature Engineering in Unity Catalog](./FeatureEngineeringInUC/feature-engineering-in-uc.md)** *(Feature Store)* — Feature tables, online tables, point-in-time joins, training-serving parity. · [📈 timeline](./ProductEvolution/by-product/mosaic-ai.png)
 
 ## Apps & Operations
 
 - **[Databricks Apps](./DatabricksApps/databricks-apps.md)** — Hosted Python/Node web apps: Streamlit/Dash/Flask/FastAPI/React; app.yaml + resources. · [📈 timeline](./ProductEvolution/by-product/apps-ecosystem.png)
-- **[Databricks Asset Bundles](./DatabricksAssetBundles/databricks-asset-bundles.md)** *(DAB)* — YAML-defined deployable bundles of jobs, pipelines, dashboards, apps for CI/CD. · [📈 timeline](./ProductEvolution/by-product/apps-ecosystem.png)
+- **[Declarative Automation Bundles](./DatabricksAssetBundles/databricks-asset-bundles.md)** *(DAB · formerly Databricks Asset Bundles)* — YAML-defined deployable bundles of jobs, pipelines, dashboards, apps for CI/CD. · [📈 timeline](./ProductEvolution/by-product/apps-ecosystem.png)
 - **[Databricks Marketplace](./DatabricksMarketplace/databricks-marketplace.md)** — Open exchange for data products, AI models, notebooks; Delta-Sharing delivery. · [📈 timeline](./ProductEvolution/by-product/apps-ecosystem.png)
 
 ## Operational Data
 
-- **[Lakebase](./Lakebase/lakebase.md)** — Managed Postgres on Databricks: provisioned + autoscale + branching; OLTP companion to lakehouse. · [📈 timeline](./ProductEvolution/by-product/lakebase.png)
+- **[Lakebase](./Lakebase/lakebase.md)** — Managed Postgres on Databricks: provisioned + autoscale + branching; OLTP companion to lakehouse.
+
+## Security & Networking
+
+- **[Private Network Gateway](./PrivateNetworkGateway/private-network-gateway.md)** *(PNG)* — Managed egress path on an NCC that routes serverless compute to your VPC/VNet and on-prem resources through a single gateway; complements Private Link. · [📈 timeline](./ProductEvolution/by-product/security.png)
 
 ## Feature Timelines (by product)
 
-GA / Public Preview / Beta / Update events for each product bucket, scraped from `docs.databricks.com/aws/en/release-notes/product/` and rendered as month-by-month timelines. Last 12 months (2025-08 → 2026-08) · counts as of 2026-08-17 (in-session LLM classification — Claude Opus).
+GA / Public Preview / Beta / Update events for each product bucket, scraped from `docs.databricks.com/aws/en/release-notes/product/` and rendered as month-by-month timelines. Last 12 months (2025-10 → 2026-09) · counts as of 2026-10-02 (in-session LLM classification).
 
 | Product | Events | Covers |
 |---|---:|---|
-| [Mosaic AI](./ProductEvolution/by-product/mosaic-ai.png) | 105 | Model Serving · Vector Search · FMAPI · Agent Bricks · Gateway · MLflow · Feature Eng |
-| [Lakeflow](./ProductEvolution/by-product/lakeflow.png) | 92 | Jobs (was Workflows) · SDP/LDP (was DLT) · Connect · Auto Loader · Zerobus |
-| [Unity Catalog](./ProductEvolution/by-product/unity-catalog.png) | 59 | Governance · Volumes · Clean Rooms · Delta Sharing · Catalog Commits · system tables |
-| [Workspace & Notebooks](./ProductEvolution/by-product/workspace.png) | 38 | Notebooks · Git folders · workspace files · Excel/Sheets · unified runs |
-| [Lakebase](./ProductEvolution/by-product/lakebase.png) | 31 | Managed Postgres · autoscale · branching · Lakehouse Sync |
-| [Security & Networking](./ProductEvolution/by-product/security.png) | 31 | Auth · PrivateLink · NCC · audit · identity management · PAT |
-| [Compute & Runtime](./ProductEvolution/by-product/compute.png) | 28 | DBR · Photon · serverless · Databricks Connect · access modes · GPU |
-| [Databricks SQL](./ProductEvolution/by-product/databricks-sql.png) | 24 | SQL Warehouses · alerts · Statement Execution · AI functions · materialized views |
-| [Delta Lake](./ProductEvolution/by-product/delta-lake.png) | 15 | Liquid clustering · Predictive Optimization · Deletion Vectors · UniForm · CDF |
-| [Apps & Ecosystem](./ProductEvolution/by-product/apps-ecosystem.png) | 7 | Databricks Apps · Asset Bundles · Marketplace |
-| [AI/BI](./ProductEvolution/by-product/aibi.png) | 5 | AI/BI Dashboards (was Lakeview) · AI/BI Genie (was Lakehouse IQ) |
+| [Mosaic AI](./ProductEvolution/by-product/mosaic-ai.png) | 117 | Model Serving · Vector Search · FMAPI · Agent Bricks · Unity Gateway · MLflow · Feature Eng |
+| [Lakeflow](./ProductEvolution/by-product/lakeflow.png) | 104 | Jobs (was Workflows) · SDP/LDP (was DLT) · Connect · Auto Loader · Zerobus |
+| [Workspace & Notebooks](./ProductEvolution/by-product/workspace.png) | 52 | Notebooks · Git folders · workspace files · Excel/Sheets · unified runs |
+| [Unity Catalog](./ProductEvolution/by-product/unity-catalog.png) | 45 | Governance · Volumes · Clean Rooms · Delta Sharing · ABAC · system tables |
+| [Security & Networking](./ProductEvolution/by-product/security.png) | 39 | Auth · PrivateLink · NCC · audit · identity management · PAT |
+| [Compute & Runtime](./ProductEvolution/by-product/compute.png) | 31 | DBR · Photon · serverless · Databricks Connect · access modes · GPU |
+| [AI/BI](./ProductEvolution/by-product/aibi.png) | 19 | AI/BI Dashboards (was Lakeview) · AI/BI Genie · Genie Agents · metric views |
+| [Delta Lake](./ProductEvolution/by-product/delta-lake.png) | 16 | Liquid clustering · Predictive Optimization · Deletion Vectors · UniForm · CDF |
+| [Databricks SQL](./ProductEvolution/by-product/databricks-sql.png) | 14 | SQL Warehouses · alerts · Statement Execution · AI functions · materialized views |
+| [Apps & Ecosystem](./ProductEvolution/by-product/apps-ecosystem.png) | 8 | Databricks Apps · Asset Bundles · Marketplace |
 
 Refresh with `ProductEvolution/refresh.sh`. Pipeline: [`feature-scraper.py`](./ProductEvolution/feature-scraper.py) → [`feature-classifier.py`](./ProductEvolution/feature-classifier.py) → [`feature-timeline.py`](./ProductEvolution/feature-timeline.py). Raw JSON: [`features-classified.json`](./ProductEvolution/features-classified.json).
 

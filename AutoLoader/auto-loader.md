@@ -12,11 +12,13 @@ Auto Loader is a **Structured Streaming source** (`cloudFiles`) that incremental
 
 - **Source format**: `cloudFiles` Spark source with options like `cloudFiles.format` (`json|csv|parquet|avro|binaryFile|text|orc|xml`).
 - **Discovery modes**:
-  - **Directory listing** — default; periodically lists the source path. Fine up to ~10⁵ files.
-  - **File notification** — provisions a cloud event subscription (SQS/SNS on AWS, Event Grid + Queue on Azure, Pub/Sub on GCP) and consumes new-file events. Required at scale.
+  - **Directory listing** — periodically lists the source path. Fine up to ~10⁵ files. (`cloudFiles.useIncrementalListing` is **deprecated** — migrate to file notification with file events.)
+  - **File notification** (recommended for most workloads) — two sub-variants:
+    - *Classic*: provisions a cloud event subscription (SQS/SNS on AWS, Event Grid + Queue on Azure, Pub/Sub on GCP); requires elevated IAM for auto-creation.
+    - *File events* (`cloudFiles.useManagedFileEvents=true`, DBR 14.3 LTS+, **currently recommended**): shared notification queue per UC external location; Databricks manages setup; no per-stream IAM provisioning required.
 - **Schema management**:
   - `cloudFiles.schemaLocation` — directory where the inferred schema and recent samples live.
-  - `cloudFiles.schemaEvolutionMode` — `addNewColumns` (default), `rescue`, `failOnNewColumns`, `none`.
+  - `cloudFiles.schemaEvolutionMode` — `addNewColumns` (default), `addNewColumnsWithTypeWidening` (new; also widens compatible types, e.g., int→long), `rescue`, `failOnNewColumns`, `none`.
   - `cloudFiles.inferColumnTypes` — true for JSON to bump strings to typed columns.
   - **Rescued data column** (`_rescued_data`) — JSON-encoded bucket for unparseable / unexpected fields. Keeps you from losing data when schema mismatches.
 - **State**: a RocksDB-backed checkpoint tracks seen file paths.
@@ -39,8 +41,10 @@ Cloud storage path
 
 **Two discovery modes:**
 
-- **Directory listing** does paginated `LIST` calls each trigger. The cost is API-quota and listing latency, both proportional to total file count under the prefix. Auto Loader uses an "incremental listing" optimization to focus on lex-sorted-recent prefixes (when `cloudFiles.useIncrementalListing` is `true` and your file names sort by time) but it still touches the source.
-- **File notification** creates a cloud-native subscription. New file → cloud sends event → Auto Loader consumes the event queue. Listing is no longer in the hot path; latency drops to seconds and cost detaches from total file count. Setup requires extra IAM permissions for Auto Loader to manage the subscription (or pre-provision and pass IDs in).
+- **Directory listing** does paginated `LIST` calls each trigger. Cost is API-quota and listing latency, both proportional to total file count. `cloudFiles.useIncrementalListing` is **deprecated**; Databricks recommends migrating to file notification mode with file events.
+- **File notification** creates a cloud-native subscription; listing is no longer in the hot path. Latency drops to seconds, cost detaches from total file count. Two sub-variants:
+  - *Classic*: per-stream SQS/SNS, Event Grid, or Pub/Sub subscription; requires IAM management (auto-create or pre-provision).
+  - *File events* (`cloudFiles.useManagedFileEvents=true`, DBR 14.3 LTS+): shared queue per UC external location; Databricks manages the subscription entirely; no per-stream IAM needed. **This is the current recommended approach.**
 
 **Schema handling**: schema files live next to the checkpoint. On startup, Auto Loader reads the latest schema, samples files, and decides whether a new column or type change has appeared. The `_rescued_data` column captures any field that doesn't match the schema — including fields from newer versions of source data.
 
@@ -51,16 +55,24 @@ Cloud storage path
 ### Directory-listing mode internals
 
 - Auto Loader paginates LIST calls. Default page size is cloud-specific.
-- **Incremental listing** (`cloudFiles.useIncrementalListing=true|auto`) requires lex-time-sortable file names; it remembers the highest-seen prefix and only lists from there forward. Saves 10–100x on listing.
-- For S3, you can additionally use **S3 prefix listing optimizations** when files are partitioned by date — Auto Loader will only descend into new prefixes.
+- **`cloudFiles.useIncrementalListing` is deprecated.** It required lex-time-sortable file names to focus on the highest-seen prefix. Databricks recommends migrating to file notification mode with file events instead.
+- For S3, S3 prefix listing optimizations still apply when files are partitioned by date.
 
 ### File-notification mode internals
 
+**Classic notification mode:**
 - AWS: SNS topic + SQS queue subscribed to the bucket. Auto Loader is the SQS consumer. Long-poll, visibility timeout, dead-letter queue all configurable.
 - Azure: Event Grid + Storage Queue; Auto Loader consumes the queue.
 - GCP: Pub/Sub topic + subscription.
 - Permissions: by default Auto Loader auto-creates the queue/topic. You can pre-provision and pass IDs via `cloudFiles.queueUrl`, `cloudFiles.subscriptionId`, etc. — useful when ops controls IAM.
-- Backfill: when first enabling notification mode on an existing bucket, Auto Loader can also do a one-time directory listing to backfill (`cloudFiles.includeExistingFiles=true`).
+
+**File events mode (recommended, DBR 14.3 LTS+):**
+- Set `cloudFiles.useManagedFileEvents=true` and ensure the source is on a UC external location with file events enabled.
+- Uses a single shared notification queue per external location rather than a per-stream subscription. Databricks manages the entire subscription lifecycle — no per-stream IAM setup required.
+- Eliminates the "elevated permissions for auto-create" friction of classic mode.
+- Note: file events mode does not guarantee the order in which files are discovered or processed; design pipelines to tolerate out-of-order file arrivals.
+
+**Backfill (both modes):** when first enabling notification mode on an existing bucket, set `cloudFiles.includeExistingFiles=true` for a one-time directory-listing backfill.
 
 ### RocksDB state internals
 
@@ -71,11 +83,12 @@ Cloud storage path
 ### Schema inference + evolution
 
 - On first run with no schema file: sample N files, infer schema (JSON gets type inference if enabled).
-- On subsequent runs: schema file is the source of truth. New columns appearing in data:
-  - `addNewColumns` — stream restarts (a one-time restart is automatic), schema updated, downstream gets new column.
-  - `rescue` — new fields land in `_rescued_data` JSON column.
-  - `failOnNewColumns` — fail.
-  - `none` — ignore.
+- On subsequent runs: schema file is the source of truth. When new columns are detected, the stream stops with an `UnknownFieldException` after Auto Loader updates the schema location. Configure `cloudFiles.schemaEvolutionMode`:
+  - `addNewColumns` (default) — stream fails after schema update; Auto Loader restarts and picks up the new column. Databricks recommends pairing with Lakeflow Jobs for automatic restarts.
+  - `addNewColumnsWithTypeWidening` — like `addNewColumns` but also widens compatible types automatically (e.g., int→long).
+  - `rescue` — new fields land in `_rescued_data` JSON column; schema itself doesn't change.
+  - `failOnNewColumns` — fails permanently; requires manual intervention to resume.
+  - `none` — ignores new columns without schema updates.
 - Type changes are not auto-handled. New column with conflicting type either widens (compatible) or routes the row to `_rescued_data`.
 
 ### Performance tuning
@@ -119,7 +132,7 @@ Auto Loader is **`fileStream` for adults**: Structured Streaming `cloudFiles` + 
 ## Weaknesses — areas Auto Loader does not do well
 
 - **Listing-mode cost on huge buckets.** LIST API calls add up; cost grows with file count, not change rate. Switch to notification mode.
-- **Notification setup has IAM friction.** Auto-creation requires elevated permissions; pre-provisioning means coordinating SQS/EventGrid/PubSub with ops.
+- **Classic notification setup has IAM friction.** Auto-creation requires elevated permissions; pre-provisioning means coordinating SQS/EventGrid/PubSub with ops. The new file events mode (`cloudFiles.useManagedFileEvents=true`) eliminates this problem for UC external location sources.
 - **`maxFileAge` foot-gun.** Default 7 days; if your events arrive late in notification mode (e.g., reprocessed by source), you may re-ingest.
 - **Schema inference is sampling-based.** A rare type variation in unsampled files can land in `_rescued_data` quietly.
 - **Two writers, one schema = broken.** No multi-tenant sharing of a schema location.

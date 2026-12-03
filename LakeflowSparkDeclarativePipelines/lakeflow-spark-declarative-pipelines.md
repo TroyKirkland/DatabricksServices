@@ -16,18 +16,20 @@ Three things to remember at L100:
 
 **Two table types** are the core primitives:
 
-- **Streaming Table (ST)** — incrementally updated from a streaming source (Auto Loader, Kafka, Kinesis, a UC change feed, another ST). Append-only by default; CDC-style merges via `APPLY CHANGES INTO`.
+- **Streaming Table (ST)** — incrementally updated from a streaming source (Auto Loader, Kafka, Kinesis, a UC change feed, another ST). Append-only by default; CDC-style merges via `AUTO CDC` (formerly `APPLY CHANGES INTO`).
 - **Materialized View (MV)** — fully recomputed each refresh from a deterministic query over batch sources. Used for aggregations, joins to dimensions, gold-layer transforms.
 
 **Other surface area:**
 
-- **`APPLY CHANGES INTO`** — collapses a CDC change stream onto a streaming table with SCD Type 1 or Type 2 semantics.
+- **`AUTO CDC`** (current API; formerly `APPLY CHANGES INTO`, which still works but is no longer recommended) — collapses a CDC change stream onto a streaming table with SCD Type 1 or Type 2 semantics. Also supports **`AUTO CDC FROM SNAPSHOT`** (Python only) for snapshot-comparison-based CDC when a native change feed isn't available.
 - **Expectations** — declarative data-quality rules: `EXPECT col > 0` with action `ON VIOLATION` of `WARN` (record), `DROP` (filter row), or `FAIL UPDATE` (abort).
 - **Two languages**: SQL (declarative `CREATE STREAMING TABLE ... AS SELECT ...`) and Python (`@dlt.table`, `@dlt.view`, `dlt.apply_changes(...)`).
 - **Two modes**:
   - **Triggered** — runs to completion then stops. Best for scheduled batch (hourly/daily).
   - **Continuous** — long-running streaming. Sub-minute latency on each ST.
 - **Two compute flavors**: **Classic** (cluster you size) and **Serverless** (Databricks-managed; recommended). Serverless adds incremental MV refresh and faster autoscaling.
+- **Parameters** (GA, Oct 2026): parameterize pipeline SQL so a single pipeline definition can target different catalogs, schemas, or tables per run.
+- **Managed tables in pipelines** (Beta): create and write to UC managed tables with append flows; `import_checkpoint` migrates existing Structured Streaming workloads into a pipeline.
 - **Pipelines are UC-native**: source data, target tables, lineage, and pipeline runs all surface in UC. Lineage is computed automatically from the declared DAG.
 - **Authored** in: notebook files, `.sql`/`.py` modules in Workspace or Git, deployed via UI or **Databricks Asset Bundles**.
 
@@ -85,12 +87,19 @@ When a pipeline update starts, LDP:
 - Expectation evaluation happens in a Spark expression appended to the flow's writer plan; the row count and violation count are emitted to the `event_log` view per micro-batch.
 - `FAIL UPDATE` triggers update abort + automatic retry (up to a retry cap). Repeated failures park the pipeline in `FAILED` state.
 
-### `APPLY CHANGES INTO` mechanics
+### AUTO CDC mechanics (formerly `APPLY CHANGES INTO`)
+
+The `AUTO CDC` API is the current recommended interface; `APPLY CHANGES INTO` uses identical syntax and still works but is no longer the recommended form. Lakeflow Connect-generated pipelines use AUTO CDC internally.
 
 - Compiles to an internal merge plan that consumes the source change feed, deduplicates by `KEYS (...)` and `SEQUENCE BY <col>`, then applies inserts/updates/deletes to the target.
 - For SCD Type 2, adds the `__START_AT` / `__END_AT` columns and back-dates the prior current row at change time.
 - Idempotent on (key, sequence) — replaying a checkpoint replays merges that no-op.
 - Out-of-order events: tolerated within the watermark window if declared; outside it, late events may be dropped or land as new rows depending on the source key/sequence.
+- **Bitemporal tracking** (Beta): extends SCD Type 2 to track changes across both *business time* and *system time*, enabling point-in-time reconstruction along either dimension.
+- **Partial updates**: change records can update only a subset of columns rather than requiring a complete row image.
+- **Version functions**: explicit control over snapshot ordering, enabling correct handling of out-of-order or simultaneous arrivals.
+- **`AUTO CDC FROM SNAPSHOT`** (Python only): instead of consuming a change feed, compares sequential full snapshots to infer inserts/updates/deletes. Useful when no CDC mechanism is available on the source.
+- Note: Expectations (`EXPECT` / `FAIL UPDATE`) are **not supported** with `AUTO CDC FROM SNAPSHOT`.
 
 ### Materialized view refresh
 
@@ -106,6 +115,14 @@ When a pipeline update starts, LDP:
 
 - Both compute flavors run periodic table maintenance: `OPTIMIZE` for small-file compaction, `VACUUM` per retention, liquid-clustering optimisation, predictive-optimization-driven analysis.
 - Serverless leans on **Predictive Optimization** for managed tables — runs OPTIMIZE/VACUUM when worthwhile, not on a fixed cadence.
+
+### Operations: system tables, maintenance windows, pipeline lifecycle
+
+- **Pipeline system tables** (GA, Oct 2026): `system.lakeflow.pipelines` and `pipeline_update_timeline` expose pipeline and update metadata for account-wide monitoring.
+- **Deleting a UC pipeline retains its tables by default**; set `cascade = true` to drop the tables along with the pipeline.
+- **Maintenance windows** for continuous pipelines restrict restart-requiring platform updates to a chosen weekly one-hour window.
+- **Multiple real-time flows per serverless pipeline** (Beta, preview channel): run several real-time flows in one pipeline, with **source-stage adaptive repartitioning** auto-tuning Kafka/Kinesis read tasks.
+- A pipeline's **run-as identity** can be set to an account group, not just a user or service principal.
 
 ### Limits and operational realities
 
@@ -144,7 +161,7 @@ LDP is **"Spark Structured Streaming + Delta + a DAG planner + a maintenance sch
 - **Cross-pipeline coordination.** No first-class way to chain pipelines; you orchestrate them from a parent **Lakeflow Job**. Lineage across pipelines works in UC but pipeline-to-pipeline scheduling is a Job's job.
 - **Local testing is awkward.** No `dlt` local executor — you can unit-test pure transformation functions, but the pipeline orchestration only runs on Databricks.
 - **Streaming source breadth.** First-class: Auto Loader, Kafka, Kinesis, EventHubs, UC CDF, another streaming table. Anything else needs a custom Spark source or a workaround.
-- **APPLY CHANGES INTO needs a sequence column.** If your CDC source doesn't expose a strictly monotonic sequence (some change-tracking sources), you have to manufacture one or use SCD Type 1 with weaker guarantees.
+- **`AUTO CDC` needs a sequence column.** If your CDC source doesn't expose a strictly monotonic sequence (some change-tracking sources), you have to manufacture one or use SCD Type 1 with weaker guarantees. `AUTO CDC FROM SNAPSHOT` (Python only) works without a change feed but forfeits expectations support.
 - **No mid-flow row-level transforms via UDFs without performance cost.** Python UDFs run row-at-a-time on the JVM/Python boundary; for heavy transforms, write SQL or use pandas UDFs.
 - **Schema-of-schema-of-schema.** Pipeline settings, table properties, flow properties, cluster policies — there are several layers and discovering which one is overriding which is annoying.
 
@@ -153,7 +170,7 @@ LDP is **"Spark Structured Streaming + Delta + a DAG planner + a maintenance sch
 ## Sources
 
 - [Lakeflow Spark Declarative Pipelines docs](https://docs.databricks.com/aws/en/dlt/)
-- [APPLY CHANGES INTO reference](https://docs.databricks.com/aws/en/dlt/cdc)
+- [AUTO CDC reference (current API, replaces APPLY CHANGES INTO)](https://docs.databricks.com/aws/en/dlt/cdc)
 - [Expectations docs](https://docs.databricks.com/aws/en/dlt/expectations)
 - [Serverless LDP](https://docs.databricks.com/aws/en/dlt/serverless-dlt)
 - [Lakeflow umbrella](https://www.databricks.com/product/data-engineering/lakeflow)

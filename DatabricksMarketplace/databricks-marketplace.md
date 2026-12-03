@@ -2,24 +2,27 @@
 
 ## Level 100 — What it is
 
-Databricks Marketplace is an **open exchange** for data products, AI models, and notebooks. Providers publish listings; consumers (any Databricks workspace or Delta-Sharing-compatible client) discover, request, and access them. Delivery is via Delta Sharing under the hood, so the catalog appears live in the consumer's UC.
+Databricks Marketplace is an **open exchange** for data products, AI models, notebooks, and MCP servers. Providers publish listings; consumers (any Databricks workspace or OpenSharing-compatible client) discover, request, and access them. Delivery is via the OpenSharing protocol (built on [[glossary:Delta Sharing]]), so the catalog appears live in the consumer's UC.
 
-- **Open**: Delta-Sharing-based, so consumers can be Databricks or open-source clients.
-- **Data + AI + notebooks**: not just tables — datasets, models, notebooks, dashboards.
+- **Open**: OpenSharing/Delta-Sharing-based, so consumers can be Databricks or open-source clients.
+- **Data + AI + notebooks + MCP servers**: not just tables — datasets (tabular and non-tabular volumes), models, notebooks, MCP servers.
 - **UC-native** for Databricks consumers; foreign catalog appears with one click.
 
 ## Level 200 — The product surface
 
 - **Provider** — an org publishing listings; gets a "provider page" in Marketplace.
-- **Listing** — a discoverable product: dataset, model, or notebook collection. Has metadata: description, sample queries, license, contact, terms.
-- **Consumer** — a workspace or generic Delta Sharing recipient accessing listings.
+- **Listing types**:
+  - **Datasets** — tabular data (UC catalogs) and non-tabular data (Databricks Volumes).
+  - **AI/ML models** — registered UC models shared via OpenSharing for D2D consumers.
+  - **Notebooks** — runnable code samples that demonstrate the data product.
+  - **MCP servers** — tools and APIs agents can use to interact with external systems.
+- **Consumer** — a workspace or generic OpenSharing/Delta Sharing recipient accessing listings. Marketplace is browsable publicly without a workspace.
 - **Access models**:
   - **Free** — public, no approval.
   - **Free with approval** — provider gates per request.
   - **Private exchange** — invite-only listings.
-  - **Paid** — billing managed through Marketplace + your cloud marketplace (AWS/Azure/GCP).
+  - **Paid** — billing managed through Marketplace + your cloud marketplace (AWS/Azure/GCP); eligible purchases can draw from **Universal Commit Drawdown** (up to 10% of Universal Commits).
 - **Get access** — consumer requests; provider approves; UC catalog appears as `<provider>.<share>.<table>`.
-- **Notebooks in listings** — runnable code samples that demonstrate the data product.
 - **Search and discovery** — filter by category, industry, free/paid, region.
 
 ## Level 300 — Architecture
@@ -27,19 +30,23 @@ Databricks Marketplace is an **open exchange** for data products, AI models, and
 ```
 [Provider workspace]                       [Marketplace catalog]                    [Consumer workspace]
   UC tables / models / notebooks  ─►   listing metadata     ◄────  search/request   │
-  + share definition               ─►   approval policy                              │
-                                                                                    │
+  + volumes (non-tabular) + MCP    ─►   approval policy                              │
+  + share definition                                                                 │
                               once approved                                         │
                                                                                     ▼
-                                                                  Foreign UC catalog backed by Delta Sharing
+                                                              Foreign UC catalog backed by OpenSharing protocol
+                                                                (MCP server: installed as workspace connection)
                                                                                     │
                                                                                     ▼
                                                                               Consumer queries / uses
 ```
 
-- **Listings are backed by Delta Sharing**: provider exposes data via a share; Marketplace just adds discovery + metadata + approval workflow.
+- **Listings are backed by the OpenSharing protocol** (built on Delta Sharing): provider exposes data via a share; Marketplace adds discovery + metadata + approval workflow.
+- **Non-tabular data** (images, documents, binaries) is delivered via Databricks Volumes rather than Delta tables.
+- **MCP server listings** are installed as workspace connections rather than as a UC catalog.
 - **Approval workflow** is provider-managed; can be automatic for free listings.
 - **Consumer side**: a single click creates a foreign UC catalog mapped to the share.
+- **Public browsing**: the Marketplace catalog is browsable without a Databricks workspace.
 
 ## Level 400 — Deep internals
 
@@ -62,11 +69,14 @@ Databricks Marketplace is an **open exchange** for data products, AI models, and
 
 - Subscription / consumption-based billing handled via your cloud's marketplace (AWS Marketplace, Azure Marketplace, GCP Marketplace) using a connected billing account.
 - Usage metering: providers configure how usage is counted (rows queried, models inferenced, etc.).
+- **Universal Commit Drawdown**: Databricks customers can use up to 10% of their Universal Commits balance to pay for eligible third-party Marketplace listings, reducing the need for separate cloud-marketplace billing.
 
-### Notebooks and AI models in listings
+### Notebooks, AI models, and MCP servers in listings
 
 - Notebooks: bundled with sample queries / tutorials; downloaded as part of access.
-- AI models: registered models in UC shared via Delta Sharing for D2D consumers; consumers can deploy locally to Model Serving.
+- AI models: registered models in UC shared via OpenSharing/Delta Sharing for D2D consumers; consumers can deploy locally to Model Serving.
+- MCP servers: provide tools and APIs for agents; installed as workspace connections so agent frameworks can call them directly.
+- Non-tabular data: delivered via Databricks Volumes (file-level access, not Delta tables).
 
 ### Search and discovery
 
@@ -90,7 +100,7 @@ Databricks Marketplace is an **open exchange** for data products, AI models, and
 
 ### Mental model
 
-Marketplace is **"a discovery layer on top of Delta Sharing, with optional billing"**. The technical heavy lifting is Delta Sharing's; Marketplace adds the catalog, search, approval flow, and (for paid) billing integration.
+Marketplace is **"a discovery layer on top of OpenSharing/Delta Sharing, with optional billing"**. The technical heavy lifting is Delta Sharing's; Marketplace adds the catalog, search, approval flow, MCP server distribution, and (for paid) billing integration including Universal Commit Drawdown.
 
 ---
 
@@ -127,7 +137,4 @@ Marketplace is **"a discovery layer on top of Delta Sharing, with optional billi
 ## Sources
 
 - [Databricks Marketplace docs](https://docs.databricks.com/aws/en/marketplace/)
-- [Provider workflow](https://docs.databricks.com/aws/en/marketplace/provider)
-- [Consumer access](https://docs.databricks.com/aws/en/marketplace/consumer)
-- [Paid listings](https://docs.databricks.com/aws/en/marketplace/paid-listings)
 - [Glossary](../Glossary/glossary.md)

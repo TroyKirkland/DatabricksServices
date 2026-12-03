@@ -13,7 +13,7 @@
 </ul></div>
 
 <h2 id="l100"><span class="level-badge">L100</span>What it is</h2>
-<p>Query other databases as if they were UC tables — no copy. A "foreign catalog" proxies queries to Snowflake, Postgres, SQL Server, BigQuery, Redshift, MySQL, Salesforce DC, etc., with credential management, governance, and best-effort pushdown.</p>
+<p>Query other databases as if they were UC tables — no copy. Two modes: <strong>Query Federation</strong> (JDBC pushdown to relational databases) and <strong>Catalog Federation</strong> (direct object-storage reads for platforms with open catalog services). Both surface as foreign catalogs in UC.</p>
 <ul>
 <li><strong>No copy</strong>: live source reads.</li>
 <li><strong>UC-governed</strong>.</li>
@@ -24,14 +24,20 @@
 <ul>
 <li><strong>Connection</strong>: UC securable with type/host/credentials.</li>
 <li><strong>Foreign catalog</strong>: mirrors source schemas; read-only mostly.</li>
-<li><strong>Sources</strong>: PostgreSQL, MySQL, SQL Server, Synapse, Snowflake, Redshift, BigQuery, Salesforce DC, Salesforce, MongoDB (preview), Oracle (preview).</li>
-<li><strong>Pushdown</strong>: filters, projections, aggregates when possible.</li>
+<li><strong>Query Federation sources</strong> (JDBC): PostgreSQL, MySQL, SQL Server, Azure Synapse, Snowflake, Redshift, BigQuery, Salesforce Data 360, Oracle, Teradata, Databricks.</li>
+<li><strong>Catalog Federation sources</strong> (object storage): Legacy/External Hive metastore, AWS Glue, Salesforce Data 360, Snowflake, Palantir Foundry, Workday Data Connect.</li>
+<li><strong>HTTP connection type</strong>: new (Runtime 16.2+).</li>
+<li><strong>Pushdown</strong>: filters, projections, aggregates when possible (Query Federation).</li>
+<li>Catalog Federation auto-refreshes schema at query time; Query Federation needs manual refresh.</li>
 <li>UI / SQL <code>CREATE CONNECTION</code> / API / Terraform / DABs.</li>
 </ul>
 
 <h2 id="l300"><span class="level-badge">L300</span>Architecture</h2>
-<pre><code>[Spark/DBSQL] ─► [UC Foreign Catalog] ─► [JDBC/native] ─► [External DB] ─► rows ─► Spark</code></pre>
-<p>UC owns the credential. Catalyst negotiates pushdown with source; rest runs in Spark/Photon. Permissions: UC grants on foreign catalog + connection identity at source.</p>
+<p><strong>Query Federation:</strong></p>
+<pre><code>[Spark/DBSQL] ─► [UC Foreign Catalog] ─► [JDBC connector] ─► [External DB] ─► rows ─► Spark</code></pre>
+<p><strong>Catalog Federation:</strong></p>
+<pre><code>[Spark/DBSQL] ─► [UC Foreign Catalog] ─► [External catalog metadata] ─► Databricks reads object storage directly</code></pre>
+<p>UC owns the credential. Query Federation: Catalyst negotiates pushdown; unpushed work pulls rows into Spark. Catalog Federation: Databricks reads object storage directly — no JDBC round-trip, more cost-efficient. Permissions: UC grants + connection identity at source.</p>
 
 <h2 id="l400"><span class="level-badge">L400</span>Deep internals</h2>
 
@@ -61,16 +67,20 @@
 
 <h3>Per-source quirks</h3>
 <ul>
-<li>Snowflake: WH cost per query; good pushdown but not all funcs map.</li>
-<li>Postgres/MySQL/SQL Server: solid; for hot paths, prefer Lakeflow Connect CDC.</li>
-<li>BigQuery: pushdown via BQ JDBC; large pulls expensive (slots).</li>
+<li>Snowflake: Query Federation (JDBC, warehouse cost per query) or Catalog Federation (object storage, more cost-effective). Not all Snowflake functions map.</li>
+<li>Postgres/MySQL/SQL Server: solid JDBC pushdown; for hot paths, prefer Lakeflow Connect CDC.</li>
+<li>BigQuery: JDBC pushdown; large pulls expensive (slots).</li>
 <li>Redshift: unloads via temp S3 in some setups.</li>
-<li>Salesforce DC: rate-limit-aware.</li>
+<li>Salesforce Data 360: Query Federation or Catalog Federation; rate-limit-aware.</li>
+<li>Oracle / Teradata: Query Federation (GA as of 2026).</li>
+<li>Palantir Foundry / Workday Data Connect: Catalog Federation only.</li>
+<li>AWS Glue / Hive metastores: Catalog Federation; primary use case is incremental UC migration.</li>
 </ul>
 
-<h3>Caching</h3>
+<h3>Caching and schema refresh</h3>
 <ul>
 <li>No first-class FC result cache; DBSQL warehouse cache may apply.</li>
+<li>Catalog Federation: schema refreshed automatically at query time. Query Federation: manual refresh on source schema changes.</li>
 <li>For repeat workloads, materialise to Delta.</li>
 </ul>
 
@@ -84,7 +94,7 @@
 </ul>
 
 <h3>Mental model</h3>
-<p><strong>"JDBC connection pool with UC governance and pushdown intelligence."</strong> Best for discovery / governed access / POC; worst for hot production paths.</p>
+<p><strong>Two tools in one:</strong> (1) <strong>Query Federation</strong> — JDBC pool with UC governance and pushdown; (2) <strong>Catalog Federation</strong> — zero-copy metadata bridge for open-format catalogs. Best for discovery, governed access, incremental UC migration, POC. Worst for hot production paths where copy-then-query is faster.</p>
 
 <hr>
 
@@ -106,7 +116,7 @@
 <ul>
 <li><strong>Pushdown coverage uneven.</strong></li>
 <li><strong>Per-user source identity hard.</strong></li>
-<li><strong>No automatic schema refresh.</strong></li>
+<li><strong>Schema refresh varies by mode.</strong> Catalog Federation auto-refreshes; Query Federation needs manual refresh.</li>
 <li><strong>Limited writes.</strong></li>
 <li><strong>Weak result caching.</strong></li>
 <li><strong>Lineage stops at edge.</strong></li>
@@ -122,9 +132,9 @@
 
 <h2 id="sources">Sources</h2>
 <ul class="sources">
-<li><a href="https://docs.databricks.com/aws/en/query-federation/">Lakehouse Federation docs</a></li>
-<li><a href="https://docs.databricks.com/aws/en/query-federation/#supported-sources">Supported data sources</a></li>
-<li><a href="https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-connection">CREATE CONNECTION reference</a></li>
+<li><a href="https://docs.databricks.com/en/query-federation/index.html">Lakehouse Federation docs (Query + Catalog Federation)</a></li>
+<li><a href="https://docs.databricks.com/en/query-federation/catalog-federation.html">Catalog Federation</a></li>
+<li><a href="https://docs.databricks.com/en/sql/language-manual/sql-ref-syntax-ddl-create-connection.html">CREATE CONNECTION reference</a></li>
 <li><a href="https://docs.databricks.com/aws/en/query-federation/configure-pushdown">Pushdown internals</a></li>
 <li><a href="../Glossary/glossary.html">Glossary</a></li>
 </ul>

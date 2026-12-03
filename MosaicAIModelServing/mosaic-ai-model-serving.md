@@ -13,14 +13,15 @@ Mosaic AI Model Serving is **serverless model inference** on Databricks. You reg
 - **Endpoint** — the addressable thing: `<workspace>/serving-endpoints/<name>/invocations`. Hosts one or more **served entities** (model versions or external models).
 - **Served entity types**:
   - **Custom model** — a registered model in UC (any MLflow pyfunc).
-  - **Foundation Model API (FMAPI)** — Databricks-hosted Llama, etc.
-  - **External model** — proxy to OpenAI / Anthropic / Bedrock / Cohere.
+  - **Agent endpoint** — an AI agent packaged as a custom model (supported as of 2026); same pyfunc surface, designed for multi-step agentic workloads.
+  - **Foundation Model API (FMAPI)** — Databricks-hosted models (Llama, OpenAI GPT, Claude, Gemini, etc.).
+  - **External model** — BYOK proxy to OpenAI / Anthropic / Bedrock / Cohere / etc. using your own credentials.
 - **Traffic split** — route N% to entity A, M% to entity B (A/B, canary).
 - **Compute spec** — workload type (CPU / GPU_SMALL / GPU_MEDIUM / GPU_LARGE), workload size, scale-to-zero on/off.
 - **Auth**: workspace OAuth (U2M/M2M) for callers; the endpoint itself can call out using service credentials.
 - **Payload table** — auto-created Delta table logging request/response for monitoring + offline eval.
 - **Inference tables** — alias of payload table; UC-governed.
-- **Routes through Mosaic AI Gateway** (optional): rate limits, PII detection, fallback routing.
+- **Routes through Unity Gateway** (optional; formerly Mosaic AI Gateway): rate limits, PII detection, fallback routing, smart routing.
 - **Batch inference** — `ai_query()` in DBSQL or `mlflow.deployments.predict()` from notebooks.
 
 ## Level 300 — Architecture
@@ -34,7 +35,7 @@ Mosaic AI Model Serving is **serverless model inference** on Databricks. You reg
 [Mosaic AI Model Serving endpoint]
         ├─ Routing (traffic split, fallback, retry)
         ├─ Authentication (workspace OAuth)
-        ├─ Mosaic AI Gateway (optional)
+        ├─ Unity Gateway (optional)
         ├─ Inference container (model loaded; CPU or GPU)
         └─ Payload tap → Delta payload table (UC)
         │
@@ -81,10 +82,11 @@ Mosaic AI Model Serving is **serverless model inference** on Databricks. You reg
 - Endpoint can be granted MANAGE / QUERY perms via UC.
 - Endpoint identity: can call other Databricks resources (UC tables, Vector Search, Lakebase) using configured service credentials; this is how RAG agents talk to UC data.
 
-### Mosaic AI Gateway integration
+### Unity Gateway integration
 
-- If Gateway is enabled, every request flows through it for rate limits, PII detection/redaction, payload logging, fallback routing.
-- Can sit in front of both internal endpoints and external models.
+- If Unity Gateway is enabled, every request flows through it for rate limits, PII detection/redaction, payload logging, fallback routing, and smart routing.
+- Can sit in front of internal endpoints, external models, and AI agents.
+- Governance now extends to agent tool/MCP calls: jailbreak / prompt-injection screening and partner (third-party) guardrails via service policies. Keep this detail in [[glossary:Unity Gateway]]; Model Serving just routes through it.
 
 ### Performance characteristics
 
@@ -106,6 +108,7 @@ Mosaic AI Model Serving is **serverless model inference** on Databricks. You reg
 - Concurrency limits per endpoint are workspace-level; raise via support.
 - External model endpoints inherit upstream provider's rate limits.
 - Endpoint logs are in cluster-style logs; payload table is the queryable history.
+- Platform-level benchmark: Model Serving can handle over 25,000 queries per second with an overhead latency under 50 ms at the proxy layer (model inference time adds to this).
 
 ### Mental model
 

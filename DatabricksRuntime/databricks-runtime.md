@@ -6,17 +6,18 @@ Databricks Runtime is a **versioned bundle** of Apache Spark + Photon + Delta La
 
 - **Versioned**: each DBR (e.g., 15.4 LTS, 16.x) pins specific versions of Spark, Photon, Delta, Java, Python.
 - **Variants**: standard, **ML** (adds PyTorch/TF/transformers/etc.), **GPU** (CUDA + GPU-optimised libraries).
-- **LTS**: Long-Term Support releases get ~2 years of fixes; non-LTS releases get ~6 months.
+- **LTS**: Long-Term Support releases get ~3 years of fixes; non-LTS releases get ~6 months.
 
 ## Level 200 — The product surface
 
-- **DBR versions** chosen at cluster create time (e.g., `15.4 LTS`, `16.4`, `16.4 ML`, `16.4 ML GPU`).
+- **DBR versions** chosen at cluster create time (e.g., `18 LTS`, `19`, `19 ML`, `19 ML GPU`). Current supported LTS versions: 18 LTS (Spark 4.1.0), 17.3 LTS (Spark 4.0.0), 16.4 LTS (Spark 3.5.2), 15.4 LTS (Spark 3.5.0), 14.3 LTS (Spark 3.5.0). Latest non-LTS: 19 (Spark 4.2.0).
 - **Bundled**: Spark, Photon, Delta, cloud SDKs (boto3, azure-sdk, google-cloud-*), commonly-used Python libs (pandas, pyarrow, scikit-learn), `dbutils`, MLflow.
 - **ML runtime adds**: PyTorch, TensorFlow, Hugging Face transformers, sentence-transformers, LightGBM, XGBoost, scikit-learn extras, conda env preconfigured.
 - **GPU runtime adds**: CUDA + cuDNN, NCCL, GPU-aware ML libs.
 - **Init scripts**: shell scripts run at cluster startup to install extra packages or configure the OS. Cluster-scoped or UC-volume-scoped.
 - **Cluster libraries**: PyPI / Maven / CRAN packages added via UI/API; installed on every node.
 - **Notebook-scoped libraries**: `%pip install` inside a notebook scopes pkgs to that notebook.
+- **Base environments (classic, Beta)**: manage Python dependencies with a Databricks-provided or custom *workspace environment* attached to a classic cluster — a reproducible alternative to init scripts / cluster libraries.
 - **Compute policies**: admin-defined templates that lock down which DBR versions/instance types users can pick.
 - **Serverless equivalent**: serverless compute (jobs, notebooks, SQL warehouses, LDP) uses a Databricks-managed equivalent runtime; you don't pick a DBR version, you pick a serverless tier.
 
@@ -48,8 +49,8 @@ Cluster create:
 ### Versioning and support
 
 - **Major.minor** versioning, e.g. 15.4. Minor releases roughly every 4-6 months.
-- **LTS** every few majors; supported 24 months minimum. Non-LTS: ~6 months.
-- DBR version pins: a specific Spark commit, a Photon version, a Delta protocol, JVM (currently Java 17), Python (3.10+), Scala 2.12 (some on 2.13).
+- **LTS** every few majors; supported 36 months (3 years) minimum. Non-LTS: ~6 months.
+- DBR version pins: a specific Spark commit, a Photon version, a Delta protocol, JVM (Java 21 since DBR 18; Java 17 on earlier versions), Python (3.10+; 3.12+ on DBR 18+), Scala 2.13 (as of DBR 18; 2.12 on earlier).
 - Behavior changes across major bumps are documented in the release notes; assume some breakages between non-LTS releases.
 
 ### Container architecture
@@ -71,6 +72,8 @@ Cluster create:
 - `%pip install` in a notebook re-installs the package across the cluster Python venv for that notebook scope; subsequent notebooks see the original env.
 - Init scripts run as root before Spark starts; useful for OS-level packages, certificates, agent installation.
 - UC-scoped init scripts are recommended over DBFS-scoped (deprecation path for DBFS init scripts).
+- **Base environments** (classic, Beta): declare Python deps once in a workspace environment and attach it, instead of re-installing per cluster.
+- Session-scoped and UC Scala UDFs can read **Unity Catalog secrets** (subject to environment/runtime requirements), so credentials no longer need to be inlined.
 
 ### dbutils
 
@@ -139,6 +142,7 @@ DBR is **"the immutable OS image for a cluster"**. Pick a version, pick a varian
 
 - [Databricks Runtime release notes](https://docs.databricks.com/aws/en/release-notes/runtime/)
 - [DBR LTS support policy](https://docs.databricks.com/aws/en/release-notes/runtime/databricks-runtime-ver)
+- [DBR 18.0 release notes](https://docs.databricks.com/aws/en/release-notes/runtime/18.0)
 - [Databricks Container Services](https://docs.databricks.com/aws/en/clusters/custom-containers)
 - [Init scripts](https://docs.databricks.com/aws/en/init-scripts/)
 - [Cluster libraries](https://docs.databricks.com/aws/en/libraries/)

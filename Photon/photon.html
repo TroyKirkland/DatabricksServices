@@ -13,7 +13,7 @@
 </ul></div>
 
 <h2 id="l100"><span class="level-badge">L100</span>What it is</h2>
-<p>Photon is Databricks' <strong>native C++ vectorized execution engine</strong> inside Spark workers. Takes over query execution for supported operators; falls back to JVM Spark otherwise. Typical 2–10× speedup, no code changes.</p>
+<p>Photon is Databricks' <strong>native C++ vectorized execution engine</strong> inside Spark workers. Takes over query execution for supported operators; falls back to JVM Spark otherwise. Up to 5× price/performance on TPC-DS benchmarks; no code changes required.</p>
 <ul>
 <li><strong>Native, vectorized</strong>: C++ + SIMD on Arrow-style columnar buffers.</li>
 <li><strong>Drop-in</strong>: enabled per SKU.</li>
@@ -25,7 +25,7 @@
 <li>No user API.</li>
 <li>Enabled on: Photon DBR, Serverless/Pro SQL Warehouses, Serverless Jobs, Serverless LDP.</li>
 <li>Billing: higher DBU rate; net cost typically lower due to speedup.</li>
-<li>Workloads: Spark SQL, DataFrame, Delta r/w, Structured Streaming sinks, many UDFs (with caveats).</li>
+<li>Workloads: Spark SQL, DataFrame, Delta r/w, Lakeflow pipelines, stateless Structured Streaming (Delta, Parquet, Kafka, Kinesis), feature engineering. Accelerated Parquet writes for Delta and Apache Iceberg. <strong>Stateful streaming not supported.</strong></li>
 <li>Observability: Spark UI Photon highlights; <code>EXPLAIN FORMATTED</code> shows <code>PhotonResultStage</code>/<code>PhotonScan</code>.</li>
 </ul>
 
@@ -46,8 +46,8 @@ Stage: PhotonShuffleExchangeExec / PhotonAggregate / PhotonScan ...
 
 <h3>Operator coverage</h3>
 <ul>
-<li>Photonised: scan (Delta/Parquet), filter, project, hash agg, joins, sort, limit, window (subset), shuffle (partial), primitive expressions.</li>
-<li>Not Photonised: Python row-UDFs, R UDFs, some non-Delta sources, decimal/string edge cases.</li>
+<li>Photonised: scan (Delta/Parquet), filter, project, hash agg, joins, sort, limit, window (subset), shuffle (partial), primitive expressions. Also: Parquet writes for Delta and Apache Iceberg.</li>
+<li>Not Photonised: Python row-UDFs, R UDFs, some non-Delta sources, decimal/string edge cases, stateful streaming operators.</li>
 <li>Coverage grows per DBR release.</li>
 </ul>
 
@@ -85,9 +85,9 @@ Stage: PhotonShuffleExchangeExec / PhotonAggregate / PhotonScan ...
 
 <h3>Streaming</h3>
 <ul>
-<li>Participates in micro-batches: aggregations, sinks, some stateful ops.</li>
-<li>RocksDB state writes via JNI.</li>
-<li>Serverless LDP leans on Photon for streaming flows.</li>
+<li>Accelerates <strong>stateless</strong> Structured Streaming micro-batches: aggregations, projections, filters, sinks for Delta/Parquet/Kafka/Kinesis.</li>
+<li><strong>Stateful streaming not supported</strong> — stateful operators run on JVM Spark regardless of Photon enablement.</li>
+<li>Lakeflow serverless pipelines lean on Photon for stateless throughput.</li>
 </ul>
 
 <h3>Limits / gotchas</h3>
@@ -131,7 +131,7 @@ Stage: PhotonShuffleExchangeExec / PhotonAggregate / PhotonScan ...
 <li><strong>Few tuning knobs.</strong></li>
 <li><strong>Tied to DBR version.</strong></li>
 <li><strong>Some Delta features lag.</strong></li>
-<li><strong>Streaming state ops not all native.</strong></li>
+<li><strong>Stateful streaming not supported.</strong> Stateful operators run on JVM Spark.</li>
 </ul>
 
 <hr>

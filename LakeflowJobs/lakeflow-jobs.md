@@ -17,9 +17,9 @@ L100 takeaways:
 **Core primitives:**
 
 - **Job** — a DAG of tasks with a name, owner, permissions, triggers, run-as identity.
-- **Task** — a node in the DAG. Types include: notebook, Python script, Python wheel, JAR, SQL (query/dashboard/file/alert), LDP pipeline (full or selective refresh), dbt, run-job (call another job), if/else, for-each, condition.
+- **Task** — a node in the DAG. Types include: notebook, Python script, Python wheel, JAR, SQL (query/dashboard/file/alert), LDP pipeline (full or selective refresh), dbt, run-job (call another job), if/else, for-each, condition, and **Genie Code** (run a Genie Code prompt autonomously as a task; GA Oct 2026).
 - **Dependencies** — declared between tasks; tasks run when all parents complete with the specified status.
-- **Triggers** — cron schedule, continuous (re-trigger on completion), file arrival, table update (when a UC table changes), manual.
+- **Triggers** — cron schedule, continuous (re-trigger on completion), file arrival, table update (when a UC table changes), manual. A job can now use **up to five triggers** (Beta, 2026), each pausable independently.
 - **Compute** — per-task choice: job clusters (ephemeral, cheapest DBUs), all-purpose clusters, serverless jobs compute, SQL warehouses.
 - **Run-as identity** — a service principal or user; controls UC permissions for the run.
 - **Parameters** — job-level and task-level; passed to notebooks via `dbutils.widgets`, to SQL via parameter binding, to wheels via CLI args.
@@ -79,7 +79,7 @@ Trigger ──► Job run ──► Task graph ──► Task runs (each on its 
 - **Scheduled (cron)**: quartz-syntax cron expressions; can pin to a specific timezone.
 - **Continuous**: at most one run; re-triggers on completion. Used for "always-on" jobs.
 - **File arrival**: monitors a UC volume path (or cloud-storage prefix) and triggers on new file matching a pattern. Latency depends on listing/notification mode.
-- **Table update**: triggers when a UC table version increments. Useful for "when bronze updates, refresh silver".
+- **Table update**: triggers when a UC table version increments. Useful for "when bronze updates, refresh silver". Now also monitors **OpenSharing objects and system tables** (GA Sep 2026).
 - **API**: `POST /api/2.2/jobs/run-now` plus parameter overrides.
 
 ### Permissions and run-as
@@ -93,10 +93,18 @@ Trigger ──► Job run ──► Task graph ──► Task runs (each on its 
 - `system.workflow.job_task_run_timeline` — one row per task run.
 - `system.workflow.jobs` — current job definitions.
 - These are the source of truth for cost-attribution and SLA dashboards.
+- Saving an **unchanged** job no longer appends rows to the jobs system tables (`system.lakeflow.jobs` / `job_tasks`, Oct 2026), so the history reflects real edits rather than no-op saves.
+
+### Performance & debugging (2026)
+
+- **Lakeflow Performance Observability** (GA, Oct 2026): job-level query performance metrics and insights, with an **Optimize** button that routes through Genie Code.
+- **Session restore for serverless jobs** (Public Preview): restore a serverless job run's variables and Spark session into a new notebook for debugging.
+- **`performance_target = STANDARD`** can be set for one-time runs via the Jobs API.
 
 ### Limits / operational realities
 
-- Soft cap on tasks per job (~100 commonly; check current docs). For larger DAGs, factor sub-jobs.
+- **1,000 tasks per job** (hard limit). For larger DAGs, factor into sub-jobs called via run-job tasks.
+- Per-workspace cap of **2,000 concurrent task runs** (returns 429 when exceeded) and **12,000 saved jobs**.
 - `for_each` parallelism cap defaults conservatively; raise it if you need wide fan-out.
 - Per-workspace concurrent-run cap; pre-2.2 API requires polling for run state. The 2.2 API supports webhook-style notifications.
 - Continuous trigger + a failing task = infinite retry storm; pair with `max_failures` in job settings to bound it.

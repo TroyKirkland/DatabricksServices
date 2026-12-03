@@ -29,9 +29,9 @@
 <li><strong>LDP pipeline compute</strong> — Lakeflow Spark Declarative Pipelines; serverless default for new pipelines.</li>
 <li><strong>Model Serving endpoint</strong> — real-time CPU/GPU inference, scale-to-zero, serverless-only.</li>
 </ul>
-<p><strong>Core cluster knobs:</strong> DBR version · node type · autoscaling · Photon · access mode (Standard / Dedicated / No-isolation legacy) · spot mix (classic) · pools · init scripts (classic only) · cluster policy.</p>
+<p><strong>Core cluster knobs:</strong> DBR version (current LTS: 18 LTS / Spark 4.1 / JDK 21; 17.3 LTS / Spark 4.0; 16.4 LTS / Spark 3.5; latest non-LTS 19 / Spark 4.2) · node type · autoscaling · Photon · access mode (Standard / Dedicated / No-isolation legacy) · spot mix (classic) · pools · init scripts (classic only) · cluster policy · dependency mode (beta, library management per workload) · local disk encryption (public preview, shuffle data on-disk) · AWS Capacity Blocks (reserved burst capacity).</p>
 <p><strong>SQL Warehouse:</strong> Serverless = seconds start, multi-tenant warm fleet, always Photon. Pro = single-tenant VPC, slower start, supports private link. Classic = legacy.</p>
-<p><strong>Authoring:</strong> UI, REST / Terraform / DAB YAML, Databricks Connect for local dev.</p>
+<p><strong>Authoring:</strong> UI, REST / Terraform / DAB YAML, Databricks Connect for local dev. JDBC UC connections are GA (serverless, DBR 19+, SQL warehouses 2025.40+; OAuth M2M stays Beta).</p>
 
 <h2 id="l300"><span class="level-badge">L300</span>Architecture</h2>
 <pre><code>          ┌────── Control plane (Databricks) ──────┐
@@ -59,10 +59,10 @@
 
 <h3>What Databricks Runtime contains</h3>
 <ul>
-<li>Specific Spark build (often ahead of OSS), Photon native libs, pinned Delta, pinned JDK.</li>
+<li>Specific Spark build (often ahead of OSS), Photon native libs, pinned Delta, pinned JDK. DBR 18 LTS = Spark 4.1 + JDK 21; DBR 17.3 LTS = Spark 4.0 + JDK 17; DBR 16.4 LTS = Spark 3.5 + JDK 17. DBR 18 also adds SQL Scripting (GA) and state repartitioning for stateful streaming.</li>
 <li>Pre-installed Python/Scala/R/Java libs (ML variant adds PyTorch / scikit / CUDA; GPU adds drivers).</li>
 <li>Databricks cluster manager binaries; OS + native libs (zstd, lz4).</li>
-<li>LTS = ~2 yr support; non-LTS = 6 mo. Pin LTS for production.</li>
+<li>LTS = 2–3 yr support (DBR 18 LTS through June 2029); non-LTS = 6 mo. Pin LTS for production.</li>
 </ul>
 
 <h3>Photon dispatch</h3>
@@ -87,6 +87,7 @@
 <ul>
 <li>SSD-backed decoded-Parquet cache on workers; auto on classic with cache-enabled instance types.</li>
 <li><strong>Serverless</strong> doesn't expose a user-visible disk cache — block/page caches at lower layers.</li>
+<li><strong>DataFrame caching on serverless</strong> (Public Preview): <code>df.cache()</code>/<code>df.persist()</code> now work on serverless.</li>
 <li>Per-cluster, lost on restart.</li>
 </ul>
 
@@ -106,6 +107,7 @@
 <li>Egress NATs through Databricks-managed IPs; NCC controls allowlist; PrivateLink ingress supported for serverless SQL on some clouds.</li>
 <li>Cold start: ~5–15s SQL warehouse, sub-minute Jobs/LDP.</li>
 <li>No init scripts, no custom JARs cluster-wide, smaller Spark-config allowlist.</li>
+<li>Serverless GPU expanding (clean room notebooks now GA); <code>databricks-sdk-air</code> (Databricks AI Runtime SDK) replaces <code>serverless_gpu</code> — GPU env v6 is the last to include it.</li>
 </ul>
 
 <h3>SQL Warehouse internals</h3>
@@ -176,7 +178,7 @@
 <li><strong>Sub-second query latency at low concurrency</strong> — overhead floor of a few hundred ms.</li>
 <li><strong>Hard real-time streaming.</strong> Structured Streaming = seconds. Use Flink/Kafka for ms SLAs.</li>
 <li><strong>Custom Spark distributions / forks.</strong> You run Databricks' Spark.</li>
-<li><strong>Limited serverless GPU.</strong> Parity gap vs classic GPU runtime.</li>
+<li><strong>Limited serverless GPU.</strong> Expanding (clean room notebooks now GA) but still a parity gap vs classic GPU runtime.</li>
 <li><strong>Init-script-heavy classic workloads</strong> don't migrate cleanly to serverless.</li>
 <li><strong>Driver bottlenecks</strong> on plans with millions of files or huge query plans.</li>
 <li><strong>JVM tuning mostly off-limits.</strong> Driver heap configurable; deep flags not.</li>
@@ -192,6 +194,7 @@
 <h2 id="sources">Sources</h2>
 <ul class="sources">
 <li><a href="https://docs.databricks.com/aws/en/release-notes/runtime/">Databricks Runtime release notes</a></li>
+<li><a href="https://docs.databricks.com/aws/en/release-notes/runtime/18.html">DBR 18 LTS release notes</a></li>
 <li><a href="https://docs.databricks.com/aws/en/compute/configure">Compute configuration reference</a></li>
 <li><a href="https://docs.databricks.com/aws/en/compute/access-mode-limitations">Access modes</a></li>
 <li><a href="https://docs.databricks.com/aws/en/compute/photon">Photon</a></li>

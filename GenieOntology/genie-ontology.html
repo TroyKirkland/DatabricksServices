@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Genie Ontology — L100 to L400</title><link rel="stylesheet" href="../_style.css"></head><body>
+<h1>Genie Ontology</h1>
+<blockquote><strong>Status (as of 2026-12-03):</strong> Genie Ontology <strong>GA</strong> (Nov 9, 2026) · Pages <strong>GA</strong> · Domains/Discover <strong>GA</strong> (Domains API Beta) · Genie Search <strong>GA</strong> (SharePoint Beta) · External knowledge sources (Power BI) <strong>Beta</strong> · Ontology Manager <strong>Beta, coming soon</strong>. Snippet curation currently has no customer cost.</blockquote>
+
+<div class="toc"><h4>Contents</h4><ul>
+<li><a href="#l100">L100 — What it is</a></li>
+<li><a href="#l200">L200 — Product surface</a></li>
+<li><a href="#l300">L300 — Architecture</a></li>
+<li><a href="#l400">L400 — Deep internals</a></li>
+<li><a href="#anti">Anti-patterns</a></li>
+<li><a href="#weak">Weaknesses</a></li>
+<li><a href="#sources">Sources</a></li>
+</ul></div>
+
+<h2 id="l100"><span class="level-badge">L100</span>What it is</h2>
+<p>A <strong>shared business-context layer for agents</strong>. It tells Genie (and external agents) what "active customer" or "net revenue" means and where to look, using <strong>learned knowledge</strong> (auto-extracted <em>ontology snippets</em>) and <strong>modeled knowledge</strong> (UC semantics: metric views, Domains, Pages, certification, curated Genie Agents).</p>
+<ul>
+<li><strong>One context layer, many consumers</strong>: Genie One, Genie Agents, Genie Code, and external agents via the Genie One MCP server.</li>
+<li><strong>Mostly learned, partly governed</strong>: agents mine existing assets; humans pin the definitions that must be exact.</li>
+<li><strong>Permission-aware</strong>: users see only snippets derived from assets they can access.</li>
+</ul>
+<p><em>Metric views = how to calculate · Pages = what it means · Domains = where to look · Ontology = the learned glue.</em></p>
+
+<h2 id="l200"><span class="level-badge">L200</span>The product surface</h2>
+<ul>
+<li><strong>Ontology snippet</strong> (GA): auto-extracted metric definition, business rule, or authoritative-source hint.</li>
+<li><strong>Metric view</strong>: certified KPI in UC.</li>
+<li><strong>Domain / subdomain</strong> (GA; API Beta; Terraform <code>databricks_domain</code>): account-level grouping backed by a governed tag; up to 5 levels (<code>Finance/Tax</code>); default <code>system.general_domain</code>.</li>
+<li><strong>Page</strong> (GA): owned definition of a term/entity/acronym: domain, owner, synonyms, description, rich body with <code>@</code> asset refs, related assets, sources.</li>
+<li><strong>Certification / deprecation</strong>: <code>system.certification_status</code> system tag.</li>
+<li><strong>Curated Genie Agents</strong>: authoritative source for a topic.</li>
+<li><strong>Genie Search</strong> (GA): Google Drive, Jira, Confluence, Workday; SharePoint Beta. <strong>Genie One only</strong>.</li>
+<li><strong>External knowledge sources</strong> (Beta): Power BI semantic models → snippets; Tableau/Sigma announced.</li>
+<li><strong>Org directory</strong> (GA): Workday people/teams, which also feeds ranking.</li>
+<li><strong>Ontology Manager</strong> (Beta, coming soon): coverage, promote snippet → Page, graph view.</li>
+<li><strong>Authoring</strong>: Discover UI; Genie Code "Bulk import Pages" (files, UC assets, links, MCP sources such as Confluence/Slack/GDocs/GitHub; lands as drafts); Pages REST <code>/api/knowledge/v1/page</code>; no SQL DDL.</li>
+<li><strong>Inspect</strong>: click <em>Genie Ontology</em> under a response to see snippet source, author, domains, lineage.</li>
+</ul>
+
+<h2 id="l300"><span class="level-badge">L300</span>Architecture</h2>
+<pre><code>metric views · dashboards · query history (incl. dbt) · notebooks · Genie Agents · Power BI (Beta)
+                       │ agentic extraction (refreshed as sources change)
+                       ▼
+┌──────────────── GENIE ONTOLOGY ─────────────────┐
+│ Learned: snippets (inherit source ACLs)         │
+│ Modeled: Metric Views · Domains · Pages · cert  │
+│ Signals: Workday org · usage · freshness        │
+│ OntoRank: rank + resolve conflicts, per-user    │
+└───────┬───────────────┬───────────────┬─────────┘
+   Genie One/Agents   Genie Code    Genie One MCP → ChatGPT/Claude/Copilot
+   (+ Genie Search)                  (via Unity Gateway)</code></pre>
+<ul>
+<li><strong>Unity Catalog</strong>: permissions, lineage, definitions, certification.</li>
+<li><strong>Unity Gateway</strong>: agent connections, budgets, guardrails, audit.</li>
+<li><strong>Privileges</strong>: <code>MANAGE DISCOVER</code> (account curator; admins by default) · <code>MANAGE DOMAIN</code> (subtree curator) · <code>MANAGE PAGES</code> (publish; <strong>default for All account users</strong>, so revoke it to restrict) · <code>BROWSE</code>/<code>VIEW</code> for consumers. Pages inherit from their domain.</li>
+<li>Trade-offs: breadth (learned) vs precision (modeled); per-user context variability; account-wide, globally replicated metadata.</li>
+</ul>
+
+<h2 id="l400"><span class="level-badge">L400</span>Deep internals</h2>
+
+<h3>Snippet lifecycle</h3>
+<ul>
+<li>Typed snippets extracted from assets, including query history from external tools that run on Databricks.</li>
+<li>Refreshed as sources change; cadence undocumented.</li>
+<li><strong>Not editable</strong>: fix the source, deprecate, or override with a Page or certified metric view.</li>
+<li>Inherit source ACLs, <strong>except</strong> external-knowledge snippets, which are visible to all account users.</li>
+</ul>
+
+<h3>OntoRank</h3>
+<ul>
+<li>Authority score = source origin + usage + freshness; conflicts resolved by certification, popularity, and author/org proximity.</li>
+<li>Precedence: Pages &gt; certified assets / metric views / curated agents &gt; popular snippets &gt; long tail.</li>
+<li>Unresolvable conflicts lead to a clarifying question.</li>
+<li>Weights not exposed; levers are certify / deprecate / Pages.</li>
+</ul>
+
+<h3>Pages</h3>
+<ul>
+<li>One domain per Page; at least one domain must exist.</li>
+<li>Drafts used only in the owner's Genie One chats, so you can test definitions privately.</li>
+<li>Accepting one suggestion batch clears all other pending batches (irreversible).</li>
+<li>Audit: <code>system.access.audit</code>, service <code>pages</code>.</li>
+</ul>
+
+<h3>Domains</h3>
+<ul>
+<li>Subdomain tag <code>{parent}/{child}</code>; each level is its own tag; assets surface one level up only.</li>
+<li>Catalog/schema tags propagate; inherited tags can't be removed on children.</li>
+<li>Rename = display name only. Account cap on total domains. Subdomains managed from workspace UI only.</li>
+</ul>
+
+<h3>Hard limits</h3>
+<ul>
+<li>No CMK; metadata replicated globally, so no PII in Pages or domains.</li>
+<li>CSP: Pages only for HIPAA, PCI-DSS, C5, TISAX, HITRUST; Discover off by default.</li>
+<li>Not in AWS GovCloud / GovCloud DoD.</li>
+<li>Genie Search does not feed Genie Code.</li>
+</ul>
+
+<h3>Benchmark (vendor-run)</h3>
+<p>91% pass for Genie vs 58% / 45% for two unnamed agents on a synthetic energy-supplier workspace, at about ⅓ the wall time. Re-run it in your own workspace before quoting.</p>
+
+<h3>Mental model</h3>
+<p><strong>"A self-building knowledge graph from your query exhaust, governed by UC."</strong> Learned layer = the wiki nobody wrote; Pages + certified metric views = the constitution. Stewards pin contested concepts; they don't model top-down.</p>
+
+<hr>
+
+<h2 id="anti"><span class="level-badge">Anti-patterns</span>Where you should not use it</h2>
+<ul>
+<li><strong>Snippets as a certified semantic layer.</strong> Use certified metric views for finance-grade KPIs.</li>
+<li><strong>Big-bang replacement of Collibra/Alation.</strong> Sync terms in via the Pages API.</li>
+<li><strong>Sensitive data in Pages.</strong> Global replication, no CMK.</li>
+<li><strong>Per-workspace semantics.</strong> Account-level; use subdomains.</li>
+<li><strong>As access control.</strong> Use UC grants / ABAC.</li>
+<li><strong>Top-down curation of everything.</strong> Pin the 20–50 contested terms.</li>
+<li><strong>GovCloud / unsupported compliance profiles.</strong> Use metric views + agent instructions.</li>
+<li><strong>Genie Search for Genie Code.</strong> Not supported; wire MCP into Genie Code.</li>
+<li><strong>Confidential Power BI models.</strong> Snippets become account-visible.</li>
+<li><strong>General RDF/graph store.</strong> No SPARQL/OWL; use a graph DB or GraphFrames.</li>
+</ul>
+
+<h2 id="weak"><span class="level-badge">Weaknesses</span>Where it does not do well</h2>
+<ul>
+<li><strong>Opaque, non-tunable ranking.</strong></li>
+<li><strong>Learned snippets aren't editable.</strong></li>
+<li><strong>Undocumented refresh cadence.</strong></li>
+<li><strong>Per-user context variability.</strong></li>
+<li><strong>External knowledge: Power BI-only, account-wide, Beta.</strong></li>
+<li><strong>No CMK; global replication.</strong></li>
+<li><strong>Subdomains workspace-UI only; Domains API Beta.</strong></li>
+<li><strong>Blunt suggestion workflow.</strong></li>
+<li><strong>Steward tooling immature</strong> (Ontology Manager pending).</li>
+<li><strong>Open publishing by default</strong> (<code>MANAGE PAGES</code> to all).</li>
+<li><strong>Vendor-only benchmark evidence.</strong></li>
+<li><strong>"Currently free"</strong>: plan for metering.</li>
+</ul>
+
+<hr>
+
+<h2 id="sources">Sources</h2>
+<ul class="sources">
+<li><a href="https://www.databricks.com/blog/announcing-ga-genie-ontology">Announcing GA of Genie Ontology</a></li>
+<li><a href="https://www.databricks.com/blog/unity-catalog-pages-governed-home-your-business-knowledge-genie-ontology">Unity Catalog Pages blog</a></li>
+<li><a href="https://docs.databricks.com/aws/en/genie/genie-ontology">Genie Ontology docs</a></li>
+<li><a href="https://docs.databricks.com/aws/en/uc-semantics/pages">Pages docs</a></li>
+<li><a href="https://docs.databricks.com/aws/en/uc-semantics/domains">Domains and subdomains docs</a></li>
+<li><a href="https://docs.databricks.com/aws/en/getting-started/starter-journey/genie-ontology/domains-subdomains-pages">Starter journey</a></li>
+<li><a href="https://docs.databricks.com/aws/en/release-notes/product/2026/november">Release notes — November 2026</a></li>
+<li><a href="../Glossary/glossary.html">Glossary</a></li>
+</ul>
+</body></html>

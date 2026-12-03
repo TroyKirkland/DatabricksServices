@@ -51,16 +51,18 @@
 <h2 id="l200"><span class="level-badge">L200</span>The product surface</h2>
 <p><strong>Two core table types:</strong></p>
 <ul>
-<li><strong>Streaming Table (ST)</strong> — incrementally updated from a streaming source (Auto Loader, Kafka, Kinesis, UC CDF, another ST). Append-only by default; CDC merges via <code>APPLY CHANGES INTO</code>.</li>
+<li><strong>Streaming Table (ST)</strong> — incrementally updated from a streaming source (Auto Loader, Kafka, Kinesis, UC CDF, another ST). Append-only by default; CDC merges via <code>AUTO CDC</code> (formerly <code>APPLY CHANGES INTO</code>).</li>
 <li><strong>Materialized View (MV)</strong> — fully recomputed each refresh from a deterministic query over batch sources.</li>
 </ul>
 <p><strong>Other surface:</strong></p>
 <ul>
-<li><code>APPLY CHANGES INTO</code> — collapses a CDC stream onto an ST with SCD Type 1 or Type 2.</li>
+<li><code>AUTO CDC</code> (current API; <code>APPLY CHANGES INTO</code> is the legacy form, still works but no longer recommended) — collapses a CDC stream onto an ST with SCD Type 1 or Type 2. Also supports <code>AUTO CDC FROM SNAPSHOT</code> (Python only) for snapshot-comparison CDC.</li>
 <li><strong>Expectations</strong> — <code>EXPECT col &gt; 0</code> with <code>ON VIOLATION WARN | DROP | FAIL UPDATE</code>.</li>
 <li>SQL or Python authoring (<code>@dlt.table</code>, <code>dlt.apply_changes(...)</code>).</li>
 <li><strong>Triggered</strong> (run-to-completion) vs <strong>Continuous</strong> (sub-minute streaming) modes.</li>
 <li><strong>Serverless</strong> (recommended; adds incremental MV refresh) vs <strong>Classic</strong> compute.</li>
+<li><strong>Parameters</strong> (GA, Oct 2026): one pipeline definition targets different catalogs/schemas/tables per run.</li>
+<li><strong>Managed tables in pipelines</strong> (Beta): create/append UC managed tables; <code>import_checkpoint</code> migrates existing Structured Streaming workloads.</li>
 <li>UC-native: targets, lineage, audit, system tables.</li>
 <li>Authored in notebooks/SQL/Py files; deployed via UI or Databricks Asset Bundles.</li>
 </ul>
@@ -111,11 +113,16 @@
 <li><code>FAIL UPDATE</code> aborts + retries; repeated failures park the pipeline.</li>
 </ul>
 
-<h3>APPLY CHANGES INTO mechanics</h3>
+<h3>AUTO CDC mechanics (formerly APPLY CHANGES INTO)</h3>
+<p><code>AUTO CDC</code> is the current recommended API; <code>APPLY CHANGES INTO</code> uses identical syntax but is no longer the recommended form.</p>
 <ul>
 <li>Compiles to a merge plan: consume change feed → dedupe by <code>KEYS (...)</code> and <code>SEQUENCE BY &lt;col&gt;</code> → apply I/U/D to target.</li>
 <li>SCD Type 2 adds <code>__START_AT</code> / <code>__END_AT</code> and back-dates the prior current row.</li>
 <li>Idempotent on (key, sequence). Out-of-order events handled within watermark; outside it, late events may drop.</li>
+<li><strong>Bitemporal tracking</strong> (Beta): extends SCD Type 2 to track changes across both business time and system time.</li>
+<li><strong>Partial updates</strong>: change records can update only a subset of columns.</li>
+<li><strong>Version functions</strong>: explicit control over snapshot ordering for out-of-order arrivals.</li>
+<li><strong><code>AUTO CDC FROM SNAPSHOT</code></strong> (Python only): compares sequential full snapshots to infer inserts/updates/deletes — no change feed required. Note: expectations are <strong>not supported</strong> with this form.</li>
 </ul>
 
 <h3>Materialized view refresh</h3>
@@ -134,6 +141,15 @@
 <ul>
 <li>Both compute flavors run table maintenance: OPTIMIZE, VACUUM, liquid-clustering opt, predictive optimization analysis.</li>
 <li>Serverless defers to Predictive Optimization for managed tables.</li>
+</ul>
+
+<h3>Operations: system tables, maintenance windows, lifecycle</h3>
+<ul>
+<li><strong>Pipeline system tables</strong> (GA, Oct 2026): <code>system.lakeflow.pipelines</code> and <code>pipeline_update_timeline</code> for account-wide monitoring.</li>
+<li><strong>Deleting a UC pipeline retains its tables by default</strong>; set <code>cascade = true</code> to drop them too.</li>
+<li><strong>Maintenance windows</strong> for continuous pipelines restrict restart-requiring updates to a weekly one-hour window.</li>
+<li><strong>Multiple real-time flows per serverless pipeline</strong> (Beta, preview channel) with <strong>source-stage adaptive repartitioning</strong> auto-tuning Kafka/Kinesis read tasks.</li>
+<li>A pipeline's <strong>run-as identity</strong> can be an account group, not just a user/SP.</li>
 </ul>
 
 <h3>Limits and operational realities</h3>
@@ -174,7 +190,7 @@
 <li><strong>Cross-pipeline coordination.</strong> No first-class chaining; orchestrate via Lakeflow Jobs.</li>
 <li><strong>Local testing is awkward.</strong> No local executor; only orchestration runs on Databricks.</li>
 <li><strong>Streaming source breadth.</strong> First-class: Auto Loader, Kafka, Kinesis, EventHubs, UC CDF, ST. Others need custom Spark sources.</li>
-<li><strong>APPLY CHANGES needs a sequence.</strong> If your source can't emit one, you manufacture one or fall back to weaker SCD Type 1.</li>
+<li><strong>AUTO CDC needs a sequence.</strong> If your source can't emit one, manufacture one or fall back to SCD Type 1. <code>AUTO CDC FROM SNAPSHOT</code> avoids this constraint but loses expectations support.</li>
 <li><strong>UDF cost.</strong> Python UDFs are row-at-a-time JVM↔Python boundary; prefer SQL or pandas UDFs.</li>
 <li><strong>Layered settings.</strong> Pipeline / table / flow / cluster-policy overrides interact in non-obvious ways.</li>
 </ul>
@@ -184,7 +200,7 @@
 <h2 id="sources">Sources</h2>
 <ul>
 <li><a href="https://docs.databricks.com/aws/en/dlt/">Lakeflow Spark Declarative Pipelines docs</a></li>
-<li><a href="https://docs.databricks.com/aws/en/dlt/cdc">APPLY CHANGES INTO reference</a></li>
+<li><a href="https://docs.databricks.com/aws/en/dlt/cdc">AUTO CDC reference (current API, replaces APPLY CHANGES INTO)</a></li>
 <li><a href="https://docs.databricks.com/aws/en/dlt/expectations">Expectations docs</a></li>
 <li><a href="https://docs.databricks.com/aws/en/dlt/serverless-dlt">Serverless LDP</a></li>
 <li><a href="https://www.databricks.com/product/data-engineering/lakeflow">Lakeflow umbrella</a></li>

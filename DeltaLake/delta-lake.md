@@ -20,10 +20,13 @@ Delta Lake is an **open-source transactional storage format** layered on Parquet
   - `ZORDER BY` — legacy multi-dim data skipping (mostly superseded).
   - **Liquid clustering** — declare `CLUSTER BY` columns; Delta clusters incrementally as data arrives.
   - **Deletion vectors** — soft-delete rows without rewriting Parquet.
-  - **Predictive Optimization** (UC managed only) — auto-runs OPTIMIZE / VACUUM.
+  - **Predictive Optimization** (UC managed only) — auto-runs OPTIMIZE / VACUUM; enabled by default for accounts created on or after November 2024.
 - **Constraints**: `NOT NULL`, `CHECK (expr)` constraints on columns.
 - **Column mapping** — rename / drop columns without rewriting files (id mode or name mode).
-- **UniForm** — write metadata for Iceberg/Hudi alongside Delta so non-Databricks engines can read it.
+- **Row tracking** — `delta.enableRowTracking = true`; assigns a stable `_metadata.row_id` and a `_metadata.row_commit_version` to every row for row-level lineage. GA since DBR 14.0.
+- **UniForm** — write Iceberg metadata alongside Delta (Iceberg-only; Hudi support was removed) so non-Databricks engines can read the table without copy.
+- **Multi-statement transactions** — group several SQL statements into one atomic transaction on UC managed Delta (and Iceberg) tables. GA 2026.
+- **External writes to managed tables** — external Spark clients can create and write UC managed Delta tables with catalog commits enabled, not just read them. GA 2026.
 
 ## Level 300 — Architecture
 
@@ -97,9 +100,19 @@ Delta table directory
 
 ### Predictive Optimization
 
-- UC managed tables only.
+- UC managed tables only (not external tables, not OpenSharing recipient tables).
 - Background service that scans table state (small files, write rate, query patterns) and runs OPTIMIZE / VACUUM when worthwhile.
+- Enabled by default for accounts created on or after November 2024; gradual rollout to existing accounts completed in 2025.
 - Bills against your account but typically cheaper than naive nightly maintenance jobs because it doesn't run when it wouldn't help.
+
+### Row tracking
+
+- Enabled per-table via `ALTER TABLE … SET TBLPROPERTIES ('delta.enableRowTracking' = 'true')`.
+- Adds two hidden metadata columns: `_metadata.row_id` (a stable unique identifier that survives MERGE and UPDATE) and `_metadata.row_commit_version` (the table version at which the row was last modified).
+- Enables row-level lineage — trace which rows moved or changed between commits.
+- All Apache Iceberg v3 tables include row tracking natively; Delta's row tracking is the equivalent capability.
+- Enabling on an existing table requires pausing concurrent writes; may create multiple new table versions.
+- Bumps the Delta writer protocol version. GA since DBR 14.0.
 
 ### Change Data Feed (CDF)
 
@@ -109,9 +122,11 @@ Delta table directory
 
 ### Universal Format (UniForm)
 
-- Same Parquet files; additional Iceberg / Hudi metadata generated atomically with each Delta commit.
-- Non-Databricks readers (e.g., Snowflake on Iceberg, Trino on Iceberg/Hudi) can read the table without copy.
-- Trade-off: small metadata write cost on every commit; some Delta features (deletion vectors with certain config) limit what Iceberg/Hudi readers can see.
+- Same Parquet files; additional Iceberg metadata (IcebergCompatV2) generated atomically with each Delta commit. Hudi support has been removed from UniForm; the feature is now Iceberg-only.
+- Non-Databricks readers (e.g., Snowflake on Iceberg, Trino on Iceberg, query engines using the Iceberg REST Catalog API) can read the table without copy.
+- **OpenSharing via Iceberg REST Catalog**: D2O recipients can now read Delta tables with UniForm enabled as Iceberg tables using the Iceberg REST Catalog API (Public Preview, requires Runtime 16.1+).
+- **VACUUM** now deletes untracked files in the `metadata/` directory while preserving Iceberg metadata that clients need (Runtime 17.2+).
+- Trade-off: small metadata write cost on every commit; some Delta features (deletion vectors with certain config) limit what Iceberg readers can see.
 
 ### Limits / realities
 
@@ -152,7 +167,7 @@ Delta is **"Parquet with a transaction log on the side"** — and that log is wh
 - **Reader/writer protocol coupling.** Enabling new features (DV, type widening, etc.) raises the protocol version; old engines can break.
 - **Audit/lineage is in UC, not Delta itself.** Outside UC, Delta has commit info but no first-class audit trail by user.
 - **Z-order is legacy.** Many existing tables still use it; migrating to liquid clustering requires care.
-- **Type widening is partial.** Some type changes still require rewrite via `ALTER TABLE … REPLACE COLUMNS` or rewrite.
+- **Type widening scope is bounded.** GA since DBR 15.4 LTS, but only a defined set of widening operations (BYTE→INT→BIGINT→DECIMAL/DOUBLE, DATE→TIMESTAMP_NTZ, etc.) are supported. Type changes outside this set still require a rewrite. Enabling widening bumps the protocol; tables require DBR 15.4 LTS minimum to read.
 - **Large checkpoint files for huge tables.** Multi-part v2 checkpoints exist but require careful enablement.
 
 ---
@@ -165,4 +180,8 @@ Delta is **"Parquet with a transaction log on the side"** — and that log is wh
 - [Deletion vectors](https://docs.databricks.com/aws/en/delta/deletion-vectors)
 - [Predictive Optimization](https://docs.databricks.com/aws/en/optimizations/predictive-optimization)
 - [UniForm](https://docs.databricks.com/aws/en/delta/uniform)
+- [Row tracking](https://docs.databricks.com/aws/en/delta/row-tracking.html)
+- [Type widening](https://docs.databricks.com/aws/en/delta/type-widening.html)
+- [Multi-statement transactions](https://docs.databricks.com/aws/en/transactions/)
+- [External writes to managed tables](https://docs.databricks.com/aws/en/tables/managed)
 - [Glossary](../Glossary/glossary.md)

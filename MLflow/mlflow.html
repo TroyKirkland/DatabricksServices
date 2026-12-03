@@ -27,10 +27,14 @@
 <li>Models via pyfunc + framework flavors (sklearn, pytorch, transformers, langchain).</li>
 <li>Registered models in UC with versions + aliases (<code>@production</code>).</li>
 <li>Tracing: <code>@mlflow.trace</code> + framework autolog (LangChain, OpenAI, DSPy, CrewAI).</li>
+<li>Logs tab (AI Runtime): redesigned searchable/filterable run logs, retained 60 days; replaces Artifacts-based logs for new runs.</li>
 <li>GenAI evaluation: built-ins (Guidelines, Correctness, Safety, RetrievalGroundedness) + custom <code>@scorer</code>.</li>
+<li><strong>Logged Models</strong> (MLflow 3): persistent model objects tracking lifecycle from prototype to UC-registered version; linked to runs, metrics, params, generation code.</li>
+<li><strong>Deployment Jobs</strong> (MLflow 3): managed evaluate → approve → deploy workflow; UC-governed, activity-logged.</li>
+<li><strong>Prompt management</strong>: version, store, and compare prompt templates across agent iterations.</li>
 <li>Deploy → Mosaic AI Model Serving.</li>
 <li>Auto-logging hooks for most frameworks.</li>
-<li>CLI / SDK + REST.</li>
+<li>SDK: Python, TypeScript/JavaScript, R, Java, REST.</li>
 </ul>
 
 <h2 id="l300"><span class="level-badge">L300</span>Architecture</h2>
@@ -84,6 +88,19 @@ Registered models live in UC: catalog.schema.name + versions → consumed by Mod
 <li>Sample prod traces → label → eval dataset → re-evaluate.</li>
 </ul>
 
+<h3>Logged Models + Deployment Jobs (MLflow 3)</h3>
+<ul>
+<li><strong>Logged Models</strong>: first-class entity separate from UC registered model versions. Persists the development arc — created during a run, linked to metrics/params/code, promotable to UC. Replaces hunting for "which run ID held the best artifact."</li>
+<li><strong>Deployment Jobs</strong>: pipeline object sequencing evaluate → approve → deploy. UC-governed; each transition is activity-logged. Formalises the alias-promotion ceremony.</li>
+</ul>
+
+<h3>Prompt management</h3>
+<ul>
+<li>Store prompt templates in MLflow with versions and aliases.</li>
+<li>Compare prompt versions against an eval dataset before deploying.</li>
+<li>SDK-accessible and surfaced in the MLflow UI.</li>
+</ul>
+
 <h3>Autolog gotchas</h3>
 <ul>
 <li>Custom training loops skip autolog.</li>
@@ -97,6 +114,7 @@ Registered models live in UC: catalog.schema.name + versions → consumed by Mod
 <li>Trace storage cost → sample in prod.</li>
 <li>Version-pinned autolog.</li>
 <li>MLflow 3 tracing model differs from 2.x.</li>
+<li>AI Runtime logs (Logs tab) retained 60 days; export to keep longer.</li>
 </ul>
 
 <h3>Mental model</h3>
@@ -143,6 +161,7 @@ Registered models live in UC: catalog.schema.name + versions → consumed by Mod
 <li><a href="https://mlflow.org/docs/latest/llms/llm-evaluate/index.html">GenAI evaluation</a></li>
 <li><a href="https://mlflow.org/docs/latest/llms/tracing/index.html">Tracing</a></li>
 <li><a href="https://docs.databricks.com/aws/en/machine-learning/manage-model-lifecycle/">Models in UC</a></li>
+<li><a href="https://docs.databricks.com/aws/en/mlflow/">Logged Models and Deployment Jobs (MLflow 3)</a></li>
 <li><a href="../Glossary/glossary.html">Glossary</a></li>
 </ul>
 </body></html>

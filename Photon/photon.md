@@ -2,7 +2,7 @@
 
 ## Level 100 — What it is
 
-Photon is Databricks' **native C++ vectorized execution engine**. It sits inside Spark's worker JVMs and takes over query execution for operators it supports, falling back to JVM Spark when it can't. You get faster SQL/DataFrame queries — typically 2–10× speedup, sometimes more — without changing your code.
+Photon is Databricks' **native C++ vectorized execution engine**. It sits inside Spark's worker JVMs and takes over query execution for operators it supports, falling back to JVM Spark when it can't. You get faster SQL/DataFrame queries — Databricks cites up to 5× price/performance improvement on TPC-DS benchmarks — without changing your code.
 
 - **Native, vectorized**: C++ + SIMD on columnar (Arrow-style) buffers.
 - **Drop-in**: enabled per SKU; no code changes.
@@ -13,7 +13,7 @@ Photon is Databricks' **native C++ vectorized execution engine**. It sits inside
 - **No user API**. Photon is an execution engine; you don't program against it directly.
 - **Enabled on**: Photon-enabled DBR (`<ver> Photon`), most SQL Warehouses (Serverless and Pro), Serverless Jobs Compute, Serverless LDP.
 - **Billing**: Photon-enabled compute has a different (slightly higher) DBU rate per SKU. Net cost typically lower because queries run faster.
-- **Supported workloads**: Spark SQL, DataFrame API, Delta read/write, Structured Streaming sinks, many UDFs (with caveats).
+- **Supported workloads**: Spark SQL, DataFrame API, Delta read/write, Lakeflow pipelines, stateless Structured Streaming (Delta, Parquet, CSV, JSON, Kafka, Kinesis sources/sinks), feature engineering. **Stateful streaming is not supported.** Accelerates Parquet writes for both Delta and Apache Iceberg.
 - **Observability**: Spark UI shows Photon-executed operators highlighted; `EXPLAIN FORMATTED` shows `PhotonResultStage` / `*PhotonScan` markers.
 
 ## Level 300 — Architecture
@@ -47,8 +47,8 @@ Stage:  ┌───────────────────────
 
 ### Operator coverage
 
-- **Photonised** (representative): scan (Delta, Parquet), filter, project, hash aggregate, sort-merge join, broadcast hash join, hash join, sort, limit, expand, range, window (subset), shuffle exchange (read side, sometimes), expression evaluation for most primitives.
-- **Not Photonised** (representative): some UDFs (Python row-UDF, R UDF), some non-Delta/non-Parquet sources, some grouping-set window patterns, certain decimal/string operations with edge-case unicode rules, certain expressions with Spark-only semantics.
+- **Photonised** (representative): scan (Delta, Parquet), filter, project, hash aggregate, sort-merge join, broadcast hash join, hash join, sort, limit, expand, range, window (subset), shuffle exchange (read side, sometimes), expression evaluation for most primitives. Also: accelerated Parquet writes for Delta Lake and Apache Iceberg.
+- **Not Photonised** (representative): some UDFs (Python row-UDF, R UDF), some non-Delta/non-Parquet sources, some grouping-set window patterns, certain decimal/string operations with edge-case unicode rules, certain expressions with Spark-only semantics, stateful streaming operators.
 - Coverage expands each DBR release; release notes call out new operators.
 
 ### Mixed-plan cost
@@ -81,8 +81,9 @@ Stage:  ┌───────────────────────
 
 ### Streaming
 
-- Photon participates in Structured Streaming micro-batches: stateful operations (some), aggregations, sinks. State store is RocksDB; Photon writes to it via JNI.
-- LDP serverless leans heavily on Photon for the streaming flow path.
+- Photon accelerates **stateless** Structured Streaming micro-batches: aggregations, projections, filters, and sinks for Delta, Parquet, Kafka, and Kinesis sources.
+- **Stateful streaming is explicitly not supported by Photon.** Stateful operators (windowed aggregations with state, stream-stream joins with watermark, `flatMapGroupsWithState`, etc.) execute on JVM Spark regardless of Photon enablement.
+- Lakeflow serverless pipelines lean heavily on Photon for stateless streaming throughput.
 
 ### Limits and gotchas
 
@@ -124,7 +125,7 @@ Photon is **"the C++ engine that quietly executes most of your SQL on Arrow buff
 - **Tuning knobs are few.** Photon mostly auto-tunes; if it's slow, options are limited.
 - **DBR coupling.** Photon version is tied to DBR; can't upgrade Photon independently.
 - **Some Delta features lag.** New Delta protocol features may not be Photon-accelerated immediately.
-- **Streaming state operators not all native.** Some state-store paths still JVM, mixing in long-running streams.
+- **Stateful streaming not supported.** Photon does not accelerate stateful operators; they run on JVM Spark. Plan for JVM performance on any stateful streaming work.
 
 ---
 

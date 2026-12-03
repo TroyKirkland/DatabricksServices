@@ -15,10 +15,14 @@ MLflow is the **open-source standard** for ML experiment tracking, model registr
 - **Models** — `mlflow.pyfunc` flavors for portability; framework flavors (sklearn, pytorch, tensorflow, transformers, langchain, etc.); custom code via `python_function`.
 - **Registered models** — UC models with versions; promoted via aliases (`@production`, `@staging`).
 - **Tracing API** — `@mlflow.trace`, `mlflow.langchain.autolog()`, `mlflow.openai.autolog()`, etc.
+- **Logs tab (AI Runtime)** — redesigned searchable, filterable logs for runs (retained 60 days); replaces the old Artifacts-based logs for new runs.
 - **GenAI evaluation** — `mlflow.genai.evaluate()` with scorers: built-ins (`Guidelines`, `Correctness`, `RetrievalGroundedness`, `Safety`) and custom `@scorer` functions.
+- **Logged Models** (MLflow 3) — persistent model objects that track progress across the full lifecycle; linked to runs, metrics, params, and generation code; a separate concept from a UC-registered model version.
+- **Deployment Jobs** (MLflow 3) — managed workflow that sequences evaluate → approve → deploy for a model version; UC-governed with activity logging.
+- **Prompt management** — version, manage, and iterate on prompt templates used across AI applications; storable and comparable across agent versions.
 - **Deployment integrations** — register → deploy as Mosaic AI Model Serving endpoint.
 - **Auto-logging** — most frameworks have one-line autolog that captures params/metrics/model.
-- **MLflow CLI / SDK** in any language with HTTP access (Python, R, Java, REST).
+- **MLflow SDK** in Python, TypeScript/JavaScript, R, Java, and REST.
 
 ## Level 300 — Architecture
 
@@ -82,6 +86,19 @@ MLflow is the **open-source standard** for ML experiment tracking, model registr
 
 - Production traces (from a deployed model) can be sampled into a UC table; you label them, build an eval dataset, run `mlflow.genai.evaluate` against it, iterate the prompt/agent.
 
+### Logged Models and Deployment Jobs (MLflow 3)
+
+- **Logged Models** are first-class MLflow 3 objects, separate from UC registered model versions. A Logged Model persists as its own entity across the development arc: created during a run, linked to metrics/params/code, and later promotable to a UC registered version. This replaces the friction of tracking "which run ID held the best artifact."
+- **Deployment Jobs** are managed pipeline objects: define a sequence of evaluate → approve → deploy stages. Each stage is UC-governed; transitions are activity-logged. Reduces the manual alias-promotion ceremony for model governance.
+- Both concepts complement the existing run/registered-model primitives; they don't replace them.
+
+### Prompt management
+
+- Store prompt templates in MLflow; assign versions and aliases.
+- Compare prompt versions against an eval dataset to quantify regression before deploying a new template.
+- Surfaced in the MLflow UI; accessible via SDK.
+- Particularly useful in Agent Bricks / LLM app iteration cycles.
+
 ### Auto-logging gotchas
 
 - Auto-logging hooks into framework internals; some operations skip (e.g., custom training loops).
@@ -94,6 +111,7 @@ MLflow is the **open-source standard** for ML experiment tracking, model registr
 - Trace storage scales but has cost; production traces should be sampled, not all-on.
 - Auto-log lock-step with framework versions; mismatched versions = silent gaps.
 - MLflow 3 introduced new tracing data model; some MLflow 2.x patterns are deprecated but supported.
+- AI Runtime logs in the redesigned Logs tab are retained 60 days; export anything you need to keep longer.
 
 ### Mental model
 
@@ -138,4 +156,5 @@ MLflow on Databricks is **the connective tissue between training and serving**, 
 - [GenAI evaluation](https://mlflow.org/docs/latest/llms/llm-evaluate/index.html)
 - [Tracing](https://mlflow.org/docs/latest/llms/tracing/index.html)
 - [Models in UC](https://docs.databricks.com/aws/en/machine-learning/manage-model-lifecycle/)
+- [Logged Models and Deployment Jobs (MLflow 3)](https://docs.databricks.com/aws/en/mlflow/)
 - [Glossary](../Glossary/glossary.md)

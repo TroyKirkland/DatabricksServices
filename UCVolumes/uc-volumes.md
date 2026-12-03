@@ -15,6 +15,7 @@ A UC Volume is a **governed non-tabular storage abstraction** inside Unity Catal
   - **External volume** — points at an existing cloud path via an external location + storage credential.
 - **Path scheme**: `/Volumes/<catalog>/<schema>/<volume>/<sub-path>`. Treat as a filesystem.
 - **Operations**: ls, cp, mv, rm, mkdir, read, write — via Catalog Explorer UI, `dbutils.fs`, REST `/api/2.0/fs/files`, the Databricks CLI, or normal Python file I/O on a cluster.
+- **Edit in place**: edit volume files directly in the workspace file editor. GA 2026.
 - **Permissions**: READ VOLUME, WRITE VOLUME, MANAGE VOLUME (plus USE CATALOG / USE SCHEMA on parents).
 - **Uses**:
   - Storing input files for Auto Loader / `COPY INTO`.
@@ -48,6 +49,7 @@ A UC Volume is a **governed non-tabular storage abstraction** inside Unity Catal
 ### File API and SDK access
 
 - Files API supports GET, PUT (multipart for large), DELETE, HEAD.
+- **Files API 3.0** (Beta, 2026): multipart uploads over 5,000 MiB and conditional operations (if-match / if-none-match style).
 - Python: `databricks-sdk` exposes `WorkspaceClient.files.upload(...)` / `download(...)`.
 - CLI: `databricks fs cp file:./local/foo /Volumes/cat/sch/vol/foo`.
 - Direct Spark: `spark.read.text("/Volumes/cat/sch/vol/foo.txt")`.

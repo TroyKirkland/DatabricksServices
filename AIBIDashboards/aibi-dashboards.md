@@ -12,12 +12,15 @@ AI/BI Dashboards is Databricks' **native dashboarding** product. You define data
 
 ## Level 200 — The product surface
 
-- **Dataset** — a named SQL query (against a UC SQL warehouse) that returns rows. Datasets are the data source for widgets.
+- **Dataset** — a named SQL query (against a UC SQL warehouse) that returns rows; or a UC table/view/metric view. Supports multi-statement queries (semicolon-separated). Metric views are a first-class source: reference them with the `MEASURE` aggregate; **window measures** are GA (rolling, cumulative, and semiadditive aggregations, including unitless offsets on a numeric index). **Local metric views** can be created scoped to the dashboard without publishing to UC.
+- **Dataset materialization** (Beta, Oct 2026) — pre-compute and store a dataset's results on a schedule so dashboards load from the stored results instead of re-running the query cold.
+- **Discover page + domains** (GA, Oct 2026) — curated browsing surface that organizes dashboards and other assets into business-area domains for consumers.
+- **Custom Calculations** — derived metrics applied on top of an existing dataset without modifying the underlying SQL; useful for dashboard-specific computed columns.
 - **Widget types** — line/bar/area/pie/scatter/funnel, counter, table, pivot, filter, text/heading. Each widget binds to a dataset query.
 - **Parameters** — user-changeable filters bound to dataset SQL via `:param_name`. Drive cross-filtering and drill-down.
 - **Pages** — a dashboard can have multiple pages.
 - **Publish vs Draft** — draft mode lets the owner edit; publishing freezes a viewer copy.
-- **Genie integration** — link a Genie Space to a dashboard for follow-up NL questions.
+- **Genie integration** — link a Genie Agent (formerly Genie Space) to a dashboard for follow-up NL questions.
 - **Subscriptions** — scheduled email of dashboard snapshot.
 - **Embedding** — share with viewers (paid feature: account-level viewers) without granting workspace access.
 - **Asset Bundles** — dashboards are deployable assets in DABs.
@@ -44,7 +47,8 @@ AI/BI Dashboards is Databricks' **native dashboarding** product. You define data
 
 ### Datasets and query execution
 
-- Each dataset is a SQL query plus an optional `LIMIT`. Dataset queries are isolated; widgets reference datasets, datasets reference UC.
+- Each dataset is a SQL query (with optional `LIMIT`) or a reference to a UC table/view/metric view. Supports multi-statement queries. Dataset queries are isolated; widgets reference datasets, datasets reference UC.
+- **Custom Calculations** let you add derived columns to a dataset inside the dashboard without altering the source SQL — handy for dashboard-local transforms.
 - On publish, the SQL is snapshotted. Edits in draft don't affect viewers until republish.
 - Query results stream from warehouse; large results are sampled to fit widget capacity.
 
@@ -66,6 +70,7 @@ AI/BI Dashboards is Databricks' **native dashboarding** product. You define data
 1. **Result cache** in the warehouse (per dataset query + params + viewer identity). TTL-and-table-version-bounded.
 2. **Browser/page state** — current parameter values, cross-filter state. Not durable.
 3. **Subscription snapshots** — when a subscription fires, it executes the dashboard once and stores a snapshot artifact for delivery.
+4. **Dataset materialization** (Beta) — scheduled pre-computation of dataset results, stored so first load skips the cold query entirely.
 
 ### Subscriptions
 
@@ -75,8 +80,8 @@ AI/BI Dashboards is Databricks' **native dashboarding** product. You define data
 
 ### Genie integration
 
-- Each dashboard can link to a Genie Space whose tables are the same ones the dashboard uses.
-- Users click "Ask Genie" → opens a NL chat scoped to that space, pre-seeded with the current dashboard context.
+- Each dashboard can link to a Genie Agent (formerly Genie Space) whose tables are the same ones the dashboard uses.
+- Users click "Ask Genie" → opens a NL chat scoped to that agent, pre-seeded with the current dashboard context.
 - Genie uses the same warehouse for execution.
 
 ### Embedding and external viewers
@@ -121,7 +126,7 @@ AI/BI Dashboards is **"BI on top of UC + a serverless SQL warehouse"**. Lighter 
 
 ## Weaknesses — areas AI/BI Dashboards does not do well
 
-- **First-load latency on cold warehouse.** Serverless mitigates but doesn't eliminate.
+- **First-load latency on cold warehouse.** Serverless mitigates but doesn't eliminate; dataset materialization (Beta) helps for scheduled pre-compute.
 - **No deep custom visualisations.** Limited to built-in chart types.
 - **Cross-dashboard drill-through requires URL parameters.** No first-class navigation.
 - **Subscription delivery is static.** No interactive recipient links scoped per user.
@@ -142,4 +147,6 @@ AI/BI Dashboards is **"BI on top of UC + a serverless SQL warehouse"**. Lighter 
 - [Dashboard parameters](https://docs.databricks.com/aws/en/dashboards/parameters)
 - [Embedding and sharing](https://docs.databricks.com/aws/en/dashboards/sharing)
 - [Subscriptions](https://docs.databricks.com/aws/en/dashboards/subscriptions)
+- [Datasets — types and sources](https://docs.databricks.com/en/dashboards/datasets.html)
+- [Metric Views](https://docs.databricks.com/en/metric-views/index.html)
 - [Glossary](../Glossary/glossary.md)

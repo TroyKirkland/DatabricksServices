@@ -13,20 +13,25 @@
 </ul></div>
 
 <h2 id="l100"><span class="level-badge">L100</span>What it is</h2>
-<p>Multi-party data collaboration where only <strong>approved queries</strong> run on shared data and only aggregate / sanitized results come out. UC-native.</p>
+<p>Multi-party data collaboration where only <strong>approved queries</strong> (or trusted provider code) run on shared data and only aggregate / sanitized results come out. UC-native. Two models:</p>
 <ul>
-<li><strong>Cross-org joint analysis</strong> without exposing raw rows.</li>
-<li><strong>Approved-query-only</strong>: each party gates code.</li>
+<li><strong>Approval-based</strong>: all collaborators equal; every notebook approved unanimously before running.</li>
+<li><strong>Packaged</strong> (GA July 2026): provider-consumer — provider's code hidden from consumer; no approval workflow required.</li>
 <li><strong>UC + Delta Sharing under the hood.</strong></li>
 </ul>
 
 <h2 id="l200"><span class="level-badge">L200</span>The product surface</h2>
 <ul>
-<li><strong>Clean room</strong>: UC object with collaborators + contributed assets + approved tasks.</li>
+<li><strong>Clean room</strong>: UC object; max <strong>10 collaborators</strong>; locked after creation.</li>
+<li><strong>Approval-based model</strong>: equal privileges; unanimous notebook approval + optional auto-approval rules.</li>
+<li><strong>Packaged model</strong> (GA July 2026): provider-consumer; provider code hidden; consumer runs without code review.</li>
 <li>Collaborators identified by Databricks metastore or Delta Sharing identity.</li>
-<li>Contributed assets read via Delta Sharing during runs; no persistent copy.</li>
-<li>Tasks = pre-approved notebooks/SQL; require unanimous approval before runnable.</li>
-<li>Output bindings: per-collaborator UC tables.</li>
+<li>Contributed assets: tables, views, <strong>volumes</strong> (same cloud/region only). Read via Delta Sharing; no persistent copy.</li>
+<li><strong>JAR workloads</strong> (GA Oct 2026): compiled Java/Scala as an analysis or temporary UDF, beside notebooks/SQL.</li>
+<li><strong>Serverless GPU notebooks</strong> (GA Oct 2026): in-room inference + training.</li>
+<li><strong>Identity resolution providers</strong> (GA Oct 2026): one-step packaged room with an approved provider (LiveRamp, The Trade Desk).</li>
+<li><strong>Serverless egress control</strong>: restrict outbound network from sandbox.</li>
+<li>Output bindings: per-collaborator UC tables. <strong>Shared output schema</strong> (GA Oct 2026): read each output table as soon as it's created.</li>
 <li>Optional differential privacy.</li>
 <li>Full audit of contributions, approvals, runs, outputs.</li>
 </ul>
@@ -39,15 +44,26 @@
 
 <h2 id="l400"><span class="level-badge">L400</span>Deep internals</h2>
 
-<h3>Approval model</h3>
+<h3>Approval model (approval-based rooms)</h3>
 <ul>
 <li>Tasks proposed → all collaborators approve → sealed; edits re-trigger approval.</li>
+<li><strong>Auto-approval rules</strong>: configure conditions for automatic re-approval of task updates.</li>
 <li>Audit logs each approval.</li>
+</ul>
+
+<h3>Packaged clean rooms (GA July 2026)</h3>
+<ul>
+<li>Provider authors notebooks/JARs + contributes data; consumer contributes their data.</li>
+<li>Provider code + assets hidden from consumer — consumer sees only names, not code.</li>
+<li>No approval workflow; consumer trusts provider. Only consumer sees run outputs.</li>
+<li>Review egress network policy: ensure provider code cannot exfiltrate consumer data.</li>
 </ul>
 
 <h3>Sandbox execution</h3>
 <ul>
-<li>Serverless, isolated: no egress, no arbitrary libs, no console.</li>
+<li>Serverless, isolated; configurable egress control via serverless egress policies.</li>
+<li><strong>Serverless GPU</strong> (GA Oct 2026) available for clean room notebooks — inference + training in-sandbox.</li>
+<li><strong>JAR workloads</strong> (GA Oct 2026): compiled Java/Scala as an analysis or temporary UDF.</li>
 <li>Clean-room identity has READ on contributed data, WRITE only to output bindings.</li>
 <li>Logs minimised beyond approved structured outputs.</li>
 </ul>
@@ -64,12 +80,14 @@
 <li>(target table, metastore, schema) tuples.</li>
 <li>Per-collaborator visibility configurable.</li>
 <li>Delivered via Delta Sharing.</li>
+<li><strong>Shared output schema</strong> (GA Oct 2026): each output table readable as soon as created — no wait for full task completion.</li>
 </ul>
 
 <h3>Cross-cloud / cross-region</h3>
 <ul>
 <li>Works cross-cloud via Delta Sharing.</li>
 <li>Compute in owner region; cross-region pays egress.</li>
+<li><strong>Volumes not accessible cross-cloud or cross-region</strong> — only default-storage tables available in those configurations.</li>
 </ul>
 
 <h3>Limits / realities</h3>
@@ -122,8 +140,11 @@
 <ul class="sources">
 <li><a href="https://docs.databricks.com/aws/en/clean-rooms/">Clean Rooms docs</a></li>
 <li><a href="https://docs.databricks.com/aws/en/clean-rooms/approve-tasks">Approval workflows</a></li>
+<li><a href="https://docs.databricks.com/aws/en/clean-rooms/packaged-clean-rooms">Packaged clean rooms</a></li>
 <li><a href="https://docs.databricks.com/aws/en/clean-rooms/differential-privacy">Differential privacy</a></li>
 <li><a href="https://docs.databricks.com/aws/en/clean-rooms/compare">Vs Delta Sharing</a></li>
+<li><a href="https://docs.databricks.com/en/release-notes/product/2026/july.html">July 2026 release notes (Packaged GA)</a></li>
+<li><a href="https://docs.databricks.com/aws/en/release-notes/product/2026/october">October 2026 release notes (shared output schema, JAR, identity resolution, serverless GPU)</a></li>
 <li><a href="../Glossary/glossary.html">Glossary</a></li>
 </ul>
 </body></html>

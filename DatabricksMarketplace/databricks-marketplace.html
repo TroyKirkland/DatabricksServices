@@ -13,28 +13,29 @@
 </ul></div>
 
 <h2 id="l100"><span class="level-badge">L100</span>What it is</h2>
-<p>Open exchange for data products, AI models, and notebooks. Delta-Sharing-backed delivery; UC-native for Databricks consumers.</p>
+<p>Open exchange for data products, AI models, notebooks, and MCP servers. Delivery via OpenSharing protocol (built on Delta Sharing); UC-native for Databricks consumers. Browsable publicly without a workspace.</p>
 <ul>
-<li><strong>Open</strong> via Delta Sharing protocol.</li>
-<li><strong>Data + AI + notebooks</strong>.</li>
-<li><strong>UC-native</strong> one-click foreign catalog.</li>
+<li><strong>Open</strong> via OpenSharing/Delta Sharing protocol.</li>
+<li><strong>Data + AI + notebooks + MCP servers</strong> (tabular and non-tabular volumes).</li>
+<li><strong>UC-native</strong> one-click foreign catalog; MCP servers install as workspace connections.</li>
 </ul>
 
 <h2 id="l200"><span class="level-badge">L200</span>The product surface</h2>
 <ul>
-<li>Provider page + listings (datasets, models, notebooks).</li>
-<li>Consumers: any workspace or DS-compatible client.</li>
-<li>Access models: free / free-with-approval / private exchange / paid.</li>
-<li>Get-access flow creates foreign UC catalog.</li>
+<li>Provider page + listing types: datasets (tabular UC catalogs + non-tabular Volumes), AI models, notebooks, MCP servers.</li>
+<li>Consumers: any workspace or OpenSharing/DS-compatible client; public browsing requires no workspace.</li>
+<li>Access models: free / free-with-approval / private exchange / paid (incl. Universal Commit Drawdown).</li>
+<li>Get-access flow creates foreign UC catalog (or workspace connection for MCP servers).</li>
 <li>Embedded sample notebooks.</li>
 <li>Discovery: category/industry/free-paid/region filters.</li>
 </ul>
 
 <h2 id="l300"><span class="level-badge">L300</span>Architecture</h2>
-<pre><code>[Provider] UC tables/models/notebooks + share + listing → Marketplace catalog
+<pre><code>[Provider] UC tables/models/notebooks/volumes/MCP + share + listing → Marketplace catalog
                                               ↓ approval
-[Consumer] foreign UC catalog (Delta Sharing-backed) → queries / uses</code></pre>
-<p>Listings = Delta Sharing shares + metadata + approval workflow.</p>
+[Consumer] foreign UC catalog (OpenSharing/Delta Sharing-backed) → queries / uses
+           MCP server → installed as workspace connection → agent tools</code></pre>
+<p>Listings = OpenSharing shares + metadata + approval workflow. Non-tabular data delivered via Volumes. MCP servers install as connections.</p>
 
 <h2 id="l400"><span class="level-badge">L400</span>Deep internals</h2>
 
@@ -55,12 +56,15 @@
 <ul>
 <li>Billing via cloud marketplace (AWS/Azure/GCP).</li>
 <li>Usage metering configurable.</li>
+<li>Universal Commit Drawdown: up to 10% of Universal Commits usable for eligible third-party purchases.</li>
 </ul>
 
-<h3>Notebooks + AI models</h3>
+<h3>Notebooks, AI models + MCP servers</h3>
 <ul>
 <li>Notebooks bundled as samples/tutorials.</li>
-<li>Models = UC registered models shared via Delta Sharing for D2D.</li>
+<li>Models = UC registered models shared via OpenSharing/Delta Sharing for D2D.</li>
+<li>MCP servers: tools and APIs for agents; installed as workspace connections.</li>
+<li>Non-tabular data: delivered via Volumes (files, not Delta tables).</li>
 </ul>
 
 <h3>Search + discovery</h3>
@@ -85,7 +89,7 @@
 </ul>
 
 <h3>Mental model</h3>
-<p><strong>"Discovery layer on Delta Sharing + optional billing."</strong> Marketplace adds catalog, search, approval flow, billing — atop Delta Sharing.</p>
+<p><strong>"Discovery layer on OpenSharing/Delta Sharing + optional billing."</strong> Marketplace adds catalog, search, approval flow, MCP server distribution, billing (incl. Universal Commit Drawdown) — atop Delta Sharing.</p>
 
 <hr>
 
@@ -124,9 +128,6 @@
 <h2 id="sources">Sources</h2>
 <ul class="sources">
 <li><a href="https://docs.databricks.com/aws/en/marketplace/">Marketplace docs</a></li>
-<li><a href="https://docs.databricks.com/aws/en/marketplace/provider">Provider workflow</a></li>
-<li><a href="https://docs.databricks.com/aws/en/marketplace/consumer">Consumer access</a></li>
-<li><a href="https://docs.databricks.com/aws/en/marketplace/paid-listings">Paid listings</a></li>
 <li><a href="../Glossary/glossary.html">Glossary</a></li>
 </ul>
 </body></html>

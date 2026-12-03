@@ -17,7 +17,9 @@ Feature Engineering in UC is the **feature store** for ML on Databricks. You com
 - **Feature Engineering Python client** — `databricks-feature-engineering` package; create tables, log training sets, look up features at inference.
 - **Training set** — `fe.create_training_set(df, feature_lookups=[...], label="y")` joins point-in-time-correct features for batch training.
 - **Online lookup** — at inference, the served model (often via Model Serving) calls online tables for the feature row; UC-governed.
+- **Feature Views** (GA October 2026, DBR 17.0 ML+) — declarative feature definitions. Declare feature logic (windowed aggregations, column transforms) once; the framework materialises to offline or online stores. Three source types: `DeltaTableSource`, `StreamSource` (Kafka, ~200ms p99), `RequestSource` (request-time scalars). Covers batch, streaming, and request-time features; enabled for compliance-profile workspaces in mid-November 2026.
 - **Feature serving endpoints** — dedicated endpoints that expose feature lookups via REST.
+- **`ai_search` over Lakebase synced tables** (Beta, Sep 2026) — SQL `ai_search` can retrieve from Lakebase synced tables directly, alone or combined with vector-search sources, for feature/context retrieval at query time.
 - **Lineage** — features used → models trained → models deployed: tracked through UC.
 
 ## Level 300 — Architecture
@@ -53,10 +55,12 @@ Feature Engineering in UC is the **feature store** for ML on Databricks. You com
 
 ### Online tables internals
 
-- Online table is a synced replica into a low-latency store (Lakebase Postgres under the hood for some configurations).
-- Sync uses Delta CDF; updates land in online table within seconds.
+- Online table is a synced replica backed by **Lakebase Autoscaling** projects (formerly described as Lakebase Postgres). Databricks manages the storage tier.
+- Three sync modes: **triggered** (scheduled incremental), **continuous** (streaming, Delta CDF), **snapshot** (one-time full copy).
+- Supports up to **3 read replicas** for high availability and load distribution.
 - Schema must support PK indexing; updates apply by PK.
 - Read latency at inference: low-ms.
+- **Constraint**: Feature Serving and Model Serving endpoints that look up features from multiple online feature stores continue working if they already exist, but **you cannot create new multi-store endpoints on Lakebase Autoscaling instances**. Design single-source online tables or consolidate lookup logic upstream.
 
 ### Logging and lineage at training
 
@@ -74,15 +78,27 @@ Feature Engineering in UC is the **feature store** for ML on Databricks. You com
 - Dedicated endpoint that exposes feature lookups via REST: `POST /serving-endpoints/<feature-endpoint>/invocations` with primary-key payload.
 - Useful when the consumer isn't a Databricks-served model (e.g., a Java microservice).
 
+### Feature Views (GA)
+
+- Feature Views let you declare feature logic as code rather than managing pre-computed Delta tables manually.
+- Three source types:
+  - **DeltaTableSource** — Delta Lake tables, including tables populated by Zerobus or LDP pipelines.
+  - **StreamSource** — Kafka streams; achieves ~200ms p99 freshness for near-real-time feature updates.
+  - **RequestSource** — Scalars passed at request time; no complex types.
+- Computed via `FeatureEngineeringClient`; same client handles training, batch inference, and online serving materialization.
+- Requires DBR 17.0 ML or above (or serverless).
+- GA since October 2026; enabled for compliance-profile workspaces in mid-November 2026.
+
 ### Limits / realities
 
-- Online tables backed by Lakebase have a separate cost and storage footprint.
+- Online tables backed by Lakebase Autoscaling have a separate cost and storage footprint.
 - Big feature tables (>1 TB) may need careful sync sizing; consider partial publishing.
 - Schema changes that affect PK require full re-sync.
 - Point-in-time joins are Spark-heavy; for very large training sets, pre-aggregate features.
-- Online lookup latency depends on Lakebase tier and warm-state.
+- Online lookup latency depends on Lakebase Autoscaling tier and warm-state.
 - No automatic feature pipeline orchestration — you build it with LDP/Jobs.
 - Feature transformations in flight (e.g., compute embedding at lookup time) require a custom serving function; not built-in.
+- You cannot create new Model Serving or Feature Serving endpoints that look up from multiple online feature stores on Lakebase Autoscaling instances.
 
 ### Mental model
 
@@ -117,6 +133,7 @@ Feature Engineering in UC is **"declare features once, govern them, train and se
 - **Observability is via MLflow lineage + UC system tables.** No first-class feature-monitoring dashboard.
 - **Migrations from workspace Feature Store to UC require effort.** Not a one-button move.
 - **Per-feature staleness tracking is manual.** Build it via `system.access.audit` if needed.
+- **Cannot create new multi-online-store endpoints on Lakebase Autoscaling.** Existing ones are grandfathered; new designs must consolidate.
 
 ---
 
@@ -124,6 +141,7 @@ Feature Engineering in UC is **"declare features once, govern them, train and se
 
 - [Feature Engineering in UC docs](https://docs.databricks.com/aws/en/machine-learning/feature-store/)
 - [Online tables](https://docs.databricks.com/aws/en/machine-learning/feature-store/online-tables)
+- [Feature Views (GA)](https://docs.databricks.com/aws/en/machine-learning/feature-store/feature-views)
 - [Point-in-time lookups](https://docs.databricks.com/aws/en/machine-learning/feature-store/time-series)
 - [Feature serving endpoints](https://docs.databricks.com/aws/en/machine-learning/feature-store/feature-serving)
 - [Glossary](../Glossary/glossary.md)

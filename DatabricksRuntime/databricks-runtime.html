@@ -17,18 +17,19 @@
 <ul>
 <li><strong>Versioned</strong>: each DBR pins specific Spark, Photon, Delta, Java, Python versions.</li>
 <li><strong>Variants</strong>: standard, <strong>ML</strong>, <strong>GPU</strong>.</li>
-<li><strong>LTS</strong>: ~2 years support; non-LTS ~6 months.</li>
+<li><strong>LTS</strong>: ~3 years support; non-LTS ~6 months.</li>
 </ul>
 
 <h2 id="l200"><span class="level-badge">L200</span>The product surface</h2>
 <ul>
-<li>DBR versions chosen at create (e.g., 15.4 LTS, 16.4 ML GPU).</li>
+<li>DBR versions chosen at create (e.g., 18 LTS, 19, 19 ML GPU). Current LTS: 18 LTS (Spark 4.1.0), 17.3 LTS (Spark 4.0.0), 16.4 LTS (Spark 3.5.2), 15.4 LTS (Spark 3.5.0). Latest non-LTS: 19 (Spark 4.2.0).</li>
 <li>Bundled: Spark, Photon, Delta, cloud SDKs, pandas/pyarrow/sklearn, dbutils, MLflow.</li>
 <li>ML adds: PyTorch, TF, transformers, HF, LightGBM, XGBoost.</li>
 <li>GPU adds: CUDA, cuDNN, NCCL, GPU-aware libs.</li>
 <li>Init scripts (UC-volume-scoped recommended).</li>
 <li>Cluster libraries (PyPI/Maven/CRAN).</li>
 <li>Notebook-scoped <code>%pip install</code>.</li>
+<li>Base environments (classic, Beta): manage Python deps via a Databricks-provided or custom workspace environment — reproducible alternative to init scripts/cluster libs.</li>
 <li>Compute policies lock DBR/instance picks.</li>
 <li>Serverless = Databricks-managed equivalent; no version pick.</li>
 </ul>
@@ -54,8 +55,8 @@
 <h3>Versioning</h3>
 <ul>
 <li>Major.minor; minor every 4-6 months.</li>
-<li>LTS every few majors, 24-month support; non-LTS 6 months.</li>
-<li>Each DBR pins Spark commit, Photon ver, Delta protocol, Java 17, Python 3.10+, Scala 2.12 (some 2.13).</li>
+<li>LTS every few majors, 36-month (3-year) support; non-LTS 6 months.</li>
+<li>Each DBR pins Spark commit, Photon ver, Delta protocol, Java 21 (since DBR 18; Java 17 on earlier), Python 3.10+ (3.12+ on DBR 18+), Scala 2.13 (since DBR 18; 2.12 on earlier).</li>
 </ul>
 
 <h3>Container architecture</h3>
@@ -77,6 +78,8 @@
 <li>DBR-bundled → cluster libs → notebook-scoped (<code>%pip</code>).</li>
 <li>Init scripts run as root pre-Spark.</li>
 <li>UC-volume init scripts preferred over DBFS (deprecating).</li>
+<li>Base environments (classic, Beta): declare Python deps once in a workspace environment and attach it.</li>
+<li>Session-scoped and UC Scala UDFs can read Unity Catalog secrets — no inlined credentials.</li>
 </ul>
 
 <h3>dbutils</h3>
@@ -150,6 +153,7 @@
 <ul class="sources">
 <li><a href="https://docs.databricks.com/aws/en/release-notes/runtime/">DBR release notes</a></li>
 <li><a href="https://docs.databricks.com/aws/en/release-notes/runtime/databricks-runtime-ver">LTS support policy</a></li>
+<li><a href="https://docs.databricks.com/aws/en/release-notes/runtime/18.0">DBR 18.0 release notes</a></li>
 <li><a href="https://docs.databricks.com/aws/en/clusters/custom-containers">Databricks Container Services</a></li>
 <li><a href="https://docs.databricks.com/aws/en/init-scripts/">Init scripts</a></li>
 <li><a href="https://docs.databricks.com/aws/en/libraries/">Cluster libraries</a></li>

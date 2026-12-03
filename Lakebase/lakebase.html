@@ -18,6 +18,7 @@
 <li><strong>Postgres-compatible</strong> wire protocol; standard tooling works.</li>
 <li><strong>UC-integrated</strong>: governance, lineage.</li>
 <li><strong>Sync with Delta</strong>: bi-directional patterns.</li>
+<li><strong>Operational store for AI</strong>: backs managed agent memory/sessions (Beta, Sep 2026) and online/<code>ai_search</code> retrieval over synced tables.</li>
 </ul>
 
 <h2 id="l200"><span class="level-badge">L200</span>The product surface</h2>
@@ -65,6 +66,7 @@
 <li>Seconds latency.</li>
 <li>New columns auto-flow; renames/type changes need care.</li>
 <li>Same engine as Feature Engineering online tables.</li>
+<li><strong><code>ai_search</code> on synced tables</strong> (Beta Sep 2026): <code>ai_search</code> SQL function can search Lakebase synced tables — semantic search without a separate Vector Search index.</li>
 </ul>
 
 <h3>UC integration</h3>
@@ -84,10 +86,11 @@
 <h3>Use cases</h3>
 <ul>
 <li>App backend (Databricks Apps state).</li>
-<li>Agent memory / sessions.</li>
+<li>Agent memory / sessions — backs managed agent memory and sessions (Beta, Sep 2026): long-term memory with semantic search + durable conversation history.</li>
 <li>Online feature serving.</li>
 <li>Operational dashboards.</li>
 <li>Branched envs for dev/preview.</li>
+<li>Semantic search on synced tables via <code>ai_search</code> (Beta Sep 2026).</li>
 </ul>
 
 <h3>Limits / realities</h3>
@@ -144,6 +147,7 @@
 <li><a href="https://docs.databricks.com/aws/en/lakebase/autoscale">Autoscale (next-gen)</a></li>
 <li><a href="https://docs.databricks.com/aws/en/lakebase/synced-tables">Synced tables</a></li>
 <li><a href="https://docs.databricks.com/aws/en/lakebase/branching">Branching and instant restore</a></li>
+<li><a href="https://docs.databricks.com/en/release-notes/product/index.html">Release notes overview (ai_search on synced tables, Sep 2026)</a></li>
 <li><a href="../Glossary/glossary.html">Glossary</a></li>
 </ul>
 </body></html>

@@ -39,7 +39,7 @@ Volumes:
 - **Managed volume** — files under the metastore-managed root, governed like a managed table.
 - **External volume** — UC-governed view onto an existing path you own.
 
-Write APIs land in the same place: SQL (`INSERT`, `MERGE`, `COPY INTO`, `CREATE TABLE … LOCATION …`), DataFrame (`.write.format("delta").saveAsTable(...)`), Auto Loader for incremental ingest, Lakeflow Connect for managed source-to-Delta.
+Write APIs land in the same place: SQL (`INSERT`, `MERGE`, `COPY INTO`, `CREATE TABLE … LOCATION …`), DataFrame (`.write.format("delta").saveAsTable(...)`), Auto Loader for incremental ingest, Lakeflow Connect for managed source-to-Delta. As of 2026, **multi-statement transactions** (GA) group several SQL statements atomically on managed Delta/Iceberg tables, and **external Spark clients can create and write managed Delta tables** via catalog commits (GA) — not just read them.
 
 ## Level 300 — Architecture
 
@@ -84,7 +84,7 @@ Write APIs land in the same place: SQL (`INSERT`, `MERGE`, `COPY INTO`, `CREATE 
 - Liquid clustering routes new writes by hash of cluster columns; OPTIMIZE merges clusters.
 - [[glossary:Deletion vector]] files soft-delete rows; periodic OPTIMIZE rewrites them away.
 - [[glossary:VACUUM]] physically deletes tombstoned files past retention (default 7 days).
-- [[glossary:Predictive optimization]] (UC managed only) runs OPTIMIZE / VACUUM automatically when the math says it pays.
+- [[glossary:Predictive optimization]] (UC managed only) runs OPTIMIZE / VACUUM / ANALYZE automatically when the math says it pays.
 
 **Governance overlay**: UC injects row filters and column masks into the logical plan before files are read — engines can't bypass them. Audit and lineage are recorded in `system.*` tables.
 
@@ -115,7 +115,9 @@ Write APIs land in the same place: SQL (`INSERT`, `MERGE`, `COPY INTO`, `CREATE 
 
 ### File layout: partitioning, clustering, file sizing
 
-- **Liquid clustering** (`CLUSTER BY`) is the modern default. The cluster columns hash into clusters; writes route to clusters; OPTIMIZE merges clusters incrementally. Adding/removing cluster columns is a metadata-only change.
+- **Liquid clustering** (`CLUSTER BY`) is the modern default. The cluster columns hash into clusters; writes route to clusters; OPTIMIZE merges clusters incrementally. Adding/removing cluster columns is a metadata-only change. GA for Delta tables (DBR 15.4 LTS+); public preview for Iceberg tables (DBR 16.4 LTS+).
+- **Hierarchical clustering** (DBR 17.1+) — specify columns in priority order; lower-cardinality columns first maximize data skipping across the hierarchy.
+- **Partial reclustering with predicates** (DBR 18.1+) — `OPTIMIZE tbl FULL WHERE <predicate>` targets a subset of the table, useful for backfilling recent partitions without reclustering the full table.
 - **`PARTITIONED BY`** is legacy for most workloads. Still appropriate when:
   - Partition column has bounded low cardinality (region, date-by-day).
   - You need partition-level operations (DROP PARTITION, REPLACE).
@@ -129,6 +131,8 @@ Write APIs land in the same place: SQL (`INSERT`, `MERGE`, `COPY INTO`, `CREATE 
 - Mark-on-read: scanners load the bitmap and skip those row positions in the Parquet file.
 - Photon and modern Spark apply DVs natively; some external readers do not — UniForm Iceberg metadata reflects DVs as positional deletes for Iceberg-compatible engines.
 - DV creates write amplification on the log (every DELETE adds a DV file) but avoids file rewrites — net win for sparse deletes, net loss for heavy churn (re-OPTIMIZE periodically).
+- `REORG TABLE tbl APPLY (PURGE)` physically rewrites files that contain DV-flagged rows, removing the deleted rows from Parquet; set `spark.databricks.delta.reorg.purgeMode = rows` for more targeted large-table purges.
+- On Iceberg v3 tables, deletion vectors are included by default.
 
 ### Column mapping & type widening
 
@@ -144,15 +148,15 @@ Write APIs land in the same place: SQL (`INSERT`, `MERGE`, `COPY INTO`, `CREATE 
 
 ### Predictive Optimization
 
-- Runs only on UC **managed** tables.
-- Service decides when to OPTIMIZE / VACUUM based on small-file count, write rate, query patterns. Bills usage against your account but typically beats naive nightly cron because it skips no-op runs and respects active queries.
-- External tables and HMS tables are out of scope — you own the maintenance.
+- Runs only on UC **managed** tables (Delta and Iceberg formats). External tables, OpenSharing recipient tables, and HMS tables are out of scope.
+- Service decides when to OPTIMIZE / VACUUM / **ANALYZE** (stats collection) based on small-file count, write rate, and query patterns. Bills usage against your account but typically beats naive nightly cron because it skips no-op runs and respects active queries.
+- Enabled by default for accounts created on or after November 11, 2024; existing accounts being gradually enabled.
 
 ### Universal Format (UniForm)
 
-- One Parquet directory, multiple metadata layers: Delta `_delta_log/`, Iceberg `metadata/`, optionally Hudi.
-- Metadata for the other formats is generated atomically with each Delta commit.
-- Lets Snowflake / Trino / BigQuery (via their Iceberg readers) read your Delta tables without copy.
+- One Parquet directory, multiple metadata layers: Delta `_delta_log/` plus Iceberg `metadata/` generated asynchronously alongside each Delta commit. (Hudi metadata generation was removed from UniForm; Iceberg is the only supported external format.)
+- Lets Snowflake / Trino / BigQuery / Athena / Redshift (via their Iceberg readers) read your Delta tables without copy.
+- OpenSharing recipients can also read UniForm-enabled tables as Iceberg via the Iceberg REST Catalog API (public preview).
 - Costs: small per-commit metadata write; some Delta features (e.g., DV with specific configs, column-mapping name mode) limit what non-Delta readers see — they may see deleted rows or fail to resolve renames.
 
 ### Volumes: the non-tabular escape hatch
@@ -160,6 +164,7 @@ Write APIs land in the same place: SQL (`INSERT`, `MERGE`, `COPY INTO`, `CREATE 
 - Path scheme `/Volumes/<catalog>/<schema>/<volume>/...`. Same permission model as tables.
 - Managed volumes live under the metastore's managed root; external volumes are governed views onto an external location.
 - Use volumes for: model artifacts, PDFs/images feeding RAG, raw drops before Auto Loader, init scripts, library jars.
+- **Files API 3.0** (Beta, 2026) adds multipart uploads over 5,000 MiB and conditional operations; volume files are now editable in the workspace file editor (GA 2026).
 - **Do not** use volumes as a replacement for tables — there's no transactional guarantee on volume writes and no stats-based pruning.
 
 ### Cross-region and cross-cloud
@@ -217,6 +222,7 @@ Storage on Databricks is **"cloud bucket + Delta log + UC permissions, in that o
 - [Delta protocol spec (open source)](https://github.com/delta-io/delta/blob/master/PROTOCOL.md)
 - [Unity Catalog](https://docs.databricks.com/aws/en/data-governance/unity-catalog/)
 - [Managed vs external tables](https://docs.databricks.com/aws/en/tables/managed)
+- [Multi-statement transactions](https://docs.databricks.com/aws/en/transactions/)
 - [UC Volumes](https://docs.databricks.com/aws/en/volumes/)
 - [External locations & storage credentials](https://docs.databricks.com/aws/en/connect/unity-catalog/external-locations)
 - [Liquid clustering](https://docs.databricks.com/aws/en/delta/clustering)
@@ -225,4 +231,5 @@ Storage on Databricks is **"cloud bucket + Delta log + UC permissions, in that o
 - [UniForm](https://docs.databricks.com/aws/en/delta/uniform)
 - [Delta Sharing](https://docs.databricks.com/aws/en/delta-sharing/)
 - Companion product docs: [Delta Lake](../DeltaLake/delta-lake.md), [UC Volumes](../UCVolumes/uc-volumes.md), [Unity Catalog](../UnityCatalog/unity-catalog.md), [Auto Loader](../AutoLoader/auto-loader.md), [Delta Sharing](../DeltaSharing/delta-sharing.md)
+- [DBR 18 LTS release notes](https://docs.databricks.com/aws/en/release-notes/runtime/18.html)
 - [Glossary](../Glossary/glossary.md)

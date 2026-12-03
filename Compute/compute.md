@@ -22,7 +22,7 @@ Compute on Databricks is **Spark (with Photon acceleration) running on VMs that 
 
 Core knobs on a cluster:
 
-- **Databricks Runtime version** — pinned per cluster. LTS (e.g., 16.4 LTS), ML, GPU variants. Bundle of Spark + Photon + libs + Delta version.
+- **Databricks Runtime version** — pinned per cluster. Current LTS lineup: 18 LTS (Spark 4.1, JDK 21), 17.3 LTS (Spark 4.0), 16.4 LTS (Spark 3.5); latest non-LTS is 19 (Spark 4.2). ML and GPU variants track the same numbering. Bundle of Spark + Photon + libs + Delta version.
 - **Node type** — cloud VM family (general / memory / compute / GPU). Driver and workers can differ.
 - **Autoscaling** — min/max workers; enhanced autoscaling on jobs/LDP rebalances mid-run.
 - **Photon** — toggle (on for serverless and most modern classic clusters; engages where supported).
@@ -31,6 +31,9 @@ Core knobs on a cluster:
 - **Pools** — pre-warmed [[glossary:Pool]] of idle VMs the cluster can draw from to skip cold start.
 - **Init scripts** — workspace-scoped shell scripts that run on each node at startup. Classic only; serverless does not support them.
 - **Cluster policy** — admin-defined template constraining what users can spin up (node types, runtime, autoscaling bounds, tags).
+- **Dependency mode** (beta) — manages libraries at the workload level using base environments, decoupling library state from cluster config.
+- **Local disk encryption** (public preview) — encrypts shuffle data on local disks for regulated workloads (classic clusters, AWS).
+- **AWS Capacity Blocks** — reserve compute capacity for burst GPU/CPU workloads on AWS classic clusters.
 
 SQL Warehouse specifics:
 
@@ -43,6 +46,7 @@ Authoring:
 - **UI** — cluster create page; SQL Warehouse create page.
 - **API / Terraform / DAB** — clusters, warehouses, jobs, pipelines all declarable in [[glossary:Databricks Asset Bundle]] YAML.
 - **[[glossary:Databricks Connect]]** — local IDE talks to a remote cluster/warehouse over [[glossary:Spark Connect]]. The default modern dev loop.
+- **JDBC UC connections** (GA) — register an external JDBC source as a UC connection; GA on serverless, DBR 19+, and SQL warehouses 2025.40+ (OAuth M2M for them stays Beta).
 
 ## Level 300 — Architecture
 
@@ -103,12 +107,12 @@ Authoring:
 - A **specific Spark build** (often ahead of OSS Spark; backported fixes, Databricks features like Delta-specific optimizations).
 - **Photon** native libraries.
 - **Delta** version pinned to the runtime.
-- **JDK** version pinned (JDK 17 on recent DBR).
+- **JDK** version pinned (JDK 21 on DBR 18 LTS; JDK 17 on DBR 16.x / 17.x).
 - **Pre-installed Python / Scala / R / Java libraries** with version pins. The ML runtime adds CUDA, PyTorch, scikit-learn, etc. The GPU runtime adds the driver stack.
 - **Cluster manager binaries** — Databricks' own scheduler talking to the control plane.
 - **System libs** — JVM, native compression libs (zstd, lz4), networking.
 
-LTS releases get bugfix/security patches for ~2 years. Non-LTS get 6 months. Pinning a workload to a specific LTS is the responsible default for production jobs.
+LTS releases get bugfix/security patches for ~2–3 years (DBR 18 LTS supported through June 2029). Non-LTS get 6 months. Pinning a workload to a specific LTS is the responsible default for production jobs. DBR 18 LTS also introduces SQL Scripting (procedural SQL) as GA and state repartitioning for stateful streaming.
 
 ### Photon dispatch in detail
 
@@ -138,6 +142,7 @@ When a small dimension joins a big fact, DFP pushes the dimension's filter value
 - SSD-backed cache of decoded Parquet pages on worker local disk.
 - Used automatically by classic clusters with cache-enabled instance types.
 - **Serverless doesn't expose a user-visible disk cache** — caching happens at lower layers (block cache on shared NVMe, OS page cache on shared workers). The user-tunable knob is gone.
+- **DataFrame caching on serverless** (Public Preview) — `df.cache()` / `df.persist()` now work on serverless compute, so you can pin reused DataFrames despite the absent disk-cache knob.
 - Cache is per-cluster, lost on restart. Not a substitute for warm SQL Warehouse routing.
 
 ### Cluster startup, end to end (classic)
@@ -157,6 +162,7 @@ Total: 2–6 minutes typical, mostly VM boot + image fetch. Pools eliminate VM-a
 - **Egress / private link**: outbound traffic NATs through Databricks-managed egress IPs; you can add an allowlist via Network Connectivity Configuration (NCC). Customer-managed PrivateLink ingress is supported for serverless SQL on some clouds.
 - **Cold start**: typically 5–15 seconds for SQL Warehouse, sub-minute for Jobs/LDP. Far faster than classic.
 - **Trade-offs**: no init scripts, no custom JARs (use library management at the Job/Pipeline level), no Spark-config carte blanche (subset of Spark configs allowed), some libraries can't be installed cluster-wide.
+- **Serverless GPU** is expanding beyond Model Serving (e.g., serverless GPU for clean room notebooks went GA). The **Databricks AI Runtime SDK** (`databricks-sdk-air`) replaces `serverless_gpu`; GPU environment v6 adds it and is the last version to include `serverless_gpu`.
 
 ### SQL Warehouse internals
 
@@ -221,7 +227,7 @@ Compute on Databricks is **"pick the shape (jobs / all-purpose / SQL / serving),
 - **Sub-second query latency at low concurrency** — even serverless SQL has a few hundred ms of overhead. Below ~100ms is not the design point.
 - **Hard real-time streaming.** Structured Streaming micro-batches at seconds. Use Kafka + Flink or specialized engines for ms-level SLAs.
 - **Custom Spark distributions / forks.** You run Databricks' Spark, period. OSS users sometimes hit features that aren't backported until later.
-- **GPU workloads on serverless are limited.** Serverless GPU exists for Model Serving and some notebook serverless contexts, not parity with the classic GPU runtime.
+- **GPU workloads on serverless are limited.** Serverless GPU is expanding (Model Serving, notebook contexts, clean room notebooks now GA) but still not full parity with the classic GPU runtime.
 - **Init-script ecosystems don't translate to serverless.** Migrating a classic workload heavy in init scripts to serverless is real work.
 - **Driver-side bottlenecks** for plans with millions of files, huge query plans, or many UDF closures. The driver becomes the limit; throwing executors doesn't help.
 - **JVM tuning is mostly off-limits.** Heap size on the driver is configurable; deep JVM flags are not user-tunable on most modern shapes.
@@ -236,6 +242,7 @@ Compute on Databricks is **"pick the shape (jobs / all-purpose / SQL / serving),
 ## Sources
 
 - [Databricks Runtime release notes](https://docs.databricks.com/aws/en/release-notes/runtime/)
+- [DBR 18 LTS release notes](https://docs.databricks.com/aws/en/release-notes/runtime/18.html)
 - [Compute configuration reference](https://docs.databricks.com/aws/en/compute/configure)
 - [Access modes](https://docs.databricks.com/aws/en/compute/access-mode-limitations)
 - [Photon](https://docs.databricks.com/aws/en/compute/photon)

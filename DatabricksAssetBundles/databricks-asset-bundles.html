@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><title>Databricks Asset Bundles — L100 to L400</title><link rel="stylesheet" href="../_style.css"></head><body>
-<h1>Databricks Asset Bundles (DAB)</h1>
+<html lang="en"><head><meta charset="UTF-8"><title>Declarative Automation Bundles — L100 to L400</title><link rel="stylesheet" href="../_style.css"></head><body>
+<h1>Declarative Automation Bundles (DAB)</h1>
+<p><em>Formerly: Databricks Asset Bundles.</em></p>
 
 <div class="toc"><h4>Contents</h4><ul>
 <li><a href="#l100">L100 — What it is</a></li>
@@ -13,21 +14,24 @@
 </ul></div>
 
 <h2 id="l100"><span class="level-badge">L100</span>What it is</h2>
-<p>IaC for Databricks workloads. Define jobs, pipelines, dashboards, apps, schemas in YAML; version in Git; deploy with <code>databricks bundle deploy</code>. Per-env overrides via targets.</p>
+<p>IaC for Databricks workloads. Define jobs, pipelines, dashboards, apps, schemas — and 40+ resource types — as YAML (or Python), version in Git, deploy with <code>databricks bundle deploy</code>. Per-env overrides via targets.</p>
 <ul>
-<li><strong>YAML manifest</strong> (<code>databricks.yml</code>).</li>
+<li><strong>YAML or Python manifest</strong> (<code>databricks.yml</code> or programmatic).</li>
 <li><strong>Targets</strong>: dev/staging/prod with overrides.</li>
-<li><strong>Resources</strong>: jobs, pipelines, dashboards, apps, models, schemas, alerts.</li>
+<li><strong>Resources</strong>: jobs, pipelines, dashboards, apps, models, schemas, model serving, vector search, clusters, Lakebase, Genie spaces, MCP services, secret scopes, and more.</li>
 </ul>
 
 <h2 id="l200"><span class="level-badge">L200</span>The product surface</h2>
 <ul>
-<li><code>databricks.yml</code> + includes.</li>
-<li>Resources: jobs, pipelines, models, experiments, dashboards, apps, schemas, volumes, alerts.</li>
+<li><code>databricks.yml</code> + includes (or Python programmatic definition).</li>
+<li>Resources: jobs, pipelines, models, experiments, dashboards, apps, schemas, volumes, catalogs, external_locations, alerts, clusters, instance_pools, sql_warehouses, model_serving_endpoints, quality_monitors, vector_search_endpoints/indexes, genie_spaces, lakebase_*, mcp_services, secret_scopes.</li>
 <li>Targets with workspace URL, run-as, variable values, overrides.</li>
-<li>Typed variables; prompts for interactive.</li>
+<li>Typed variables (<code>type: complex</code> for structured values); prompts for interactive.</li>
 <li>Modular file inclusion.</li>
-<li>CLI: validate / deploy / run / destroy / sync.</li>
+<li>CLI: validate / deploy / run / destroy / sync / <strong>generate</strong>. Requires CLI v0.218.0+.</li>
+<li>Serverless environments from <code>pyproject.toml</code> (Beta): configure serverless notebook/script task envs from the project file.</li>
+<li>Shared Serverless (Beta): notebooks/files in a bundle share one serverless compute + environment.</li>
+<li>Workspace-only mode: no local CLI needed if artifacts live in workspace.</li>
 <li>CI integrations (GitHub Actions, Azure DevOps, GitLab).</li>
 </ul>
 
@@ -57,6 +61,7 @@
 <li><code>deploy</code>: apply diffs via REST; preserve IDs by name.</li>
 <li><code>run</code>: trigger declared workload.</li>
 <li><code>destroy</code>: remove bundle-owned resources.</li>
+<li><code>generate</code>: reverse-engineer YAML from existing workspace resources.</li>
 </ul>
 
 <h3>State + ownership</h3>
@@ -102,7 +107,7 @@
 </ul>
 
 <h3>Mental model</h3>
-<p><strong>"Terraform for Databricks workloads."</strong> YAML as source of truth; reconcile-style deploy.</p>
+<p><strong>"Terraform for Databricks workloads."</strong> YAML (or Python) as source of truth; reconcile-style deploy.</p>
 
 <hr>
 
@@ -140,8 +145,9 @@
 
 <h2 id="sources">Sources</h2>
 <ul class="sources">
-<li><a href="https://docs.databricks.com/aws/en/dev-tools/bundles/">DAB docs</a></li>
+<li><a href="https://docs.databricks.com/aws/en/dev-tools/bundles/">Declarative Automation Bundles docs</a></li>
 <li><a href="https://docs.databricks.com/aws/en/dev-tools/bundles/reference">Resource reference</a></li>
+<li><a href="https://docs.databricks.com/aws/en/dev-tools/bundles/resources">Resources supported in bundles</a></li>
 <li><a href="https://docs.databricks.com/aws/en/dev-tools/bundles/settings">Targets and variables</a></li>
 <li><a href="https://docs.databricks.com/aws/en/dev-tools/bundles/ci-cd">CI/CD with bundles</a></li>
 <li><a href="../Glossary/glossary.html">Glossary</a></li>

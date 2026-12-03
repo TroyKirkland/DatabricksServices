@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Private Network Gateway — L100 to L400</title><link rel="stylesheet" href="../_style.css"></head><body>
+<h1>Private Network Gateway</h1>
+
+<div class="toc"><h4>Contents</h4><ul>
+<li><a href="#l100">L100 — What it is</a></li>
+<li><a href="#l200">L200 — Product surface</a></li>
+<li><a href="#l300">L300 — Architecture</a></li>
+<li><a href="#l400">L400 — Deep internals</a></li>
+<li><a href="#anti">Anti-patterns</a></li>
+<li><a href="#weak">Weaknesses</a></li>
+<li><a href="#sources">Sources</a></li>
+</ul></div>
+
+<h2 id="l100"><span class="level-badge">L100</span>What it is</h2>
+<p>Private Network Gateway (PNG) is a <strong>managed egress path that lets Databricks serverless compute reach resources inside your own network through a single gateway</strong> — instead of a separate private endpoint or proxy per destination. Configured on an account-level Network Connectivity Configuration (NCC) and attached to workspaces; serverless products then use it automatically.</p>
+<ul>
+<li><strong>One gateway, many destinations</strong>: private DBs, internal APIs, on-prem (over Direct Connect / VPN / ExpressRoute) — no per-resource endpoints.</li>
+<li><strong>Your controls on the path</strong>: route serverless egress through your firewalls, appliances, and dedicated egress IPs for allowlisting.</li>
+<li><strong>Complements Private Link, doesn't replace it</strong>: Private Link = direct access to one cloud-managed resource; PNG = broad access to <em>your</em> network + customer-controlled inspection. Does <strong>not</strong> move compute into your VPC/VNet.</li>
+</ul>
+
+<h2 id="l200"><span class="level-badge">L200</span>The product surface</h2>
+<ul>
+<li><strong>Where it lives</strong>: a gateway created <em>inside</em> an NCC (account-level); attach the NCC to workspaces. No new object model beyond the NCC.</li>
+<li><strong><code>traffic_mode = SPECIFIC_DESTINATIONS</code></strong>: only DNS names in <code>destinations</code> route through the gateway; suffix matching (<code>mydb.contoso.com</code> covers <code>sub.mydb.contoso.com</code>). Recommended default.</li>
+<li><strong><code>traffic_mode = ALL_TRAFFIC</code></strong>: all remaining serverless egress routes through the gateway, except higher-priority routes (Private Link). Use for "everything through my firewall".</li>
+<li><strong>AWS inputs</strong>: one subnet (one AZ in preview), one security group, a cross-account IAM role. Databricks manages a cross-account network interface (ENI) in your subnet.</li>
+<li><strong>Azure inputs</strong>: a subnet delegated to <code>Microsoft.Databricks/workspaces</code>; Databricks injects the gateway. Onward hop via existing ExpressRoute / VPN.</li>
+<li><strong>Authoring</strong>: account-level REST API only during AWS preview — no UI, no Terraform.</li>
+<li><strong>What uses it</strong>: serverless Databricks Runtime products and serverless AI services in attached workspaces.</li>
+</ul>
+
+<h2 id="l300"><span class="level-badge">L300</span>Architecture</h2>
+<pre><code>Databricks serverless plane (Databricks account)
+        │  outbound request from serverless compute
+        ▼
+  Egress route evaluation  (first match wins)
+        ├─ 1. Private endpoint rule (Private Link)  ─► specific cloud-managed resource
+        ├─ 2. S3 / DynamoDB gateway endpoints (AWS) ─► provider backbone (PNG can't override)
+        │     (service endpoints on Azure)
+        ├─ 3. Private Network Gateway ──┐
+        └─ 4. Default serverless egress │
+                                        ▼
+                  Cross-account network interface (ENI)
+                     in YOUR subnet / delegated subnet
+                                        ▼
+            Your VPC/VNet → routing, DNS, security groups,
+            firewalls, Direct Connect / VPN / ExpressRoute
+                                        ▼
+      Private DBs · internal APIs · on-prem · controlled internet egress</code></pre>
+<p><strong>Routing priority</strong> (per destination, first match wins): (1) Private Link private endpoint rules, (2) AWS S3/DynamoDB gateway endpoints / Azure service endpoints, (3) the private network gateway, (4) default serverless egress. A Private Link rule for a resource <strong>always</strong> wins over the gateway — even in <code>ALL_TRAFFIC</code> mode.</p>
+<p><strong>Compute placement</strong>: serverless compute stays in the Databricks serverless plane. PNG injects a <em>network interface</em> into your subnet (not compute) and routes selected egress through it; your routing/DNS/security controls decide what it reaches.</p>
+<p><strong>Policy integration</strong>: PNG sits downstream of the serverless egress network policy. <code>SPECIFIC_DESTINATIONS</code> destinations are <strong>auto-allowed</strong> by egress control; <code>ALL_TRAFFIC</code> requires you to <strong>explicitly add</strong> each destination to the egress policy — routing ≠ allowing.</p>
+
+<h2 id="l400"><span class="level-badge">L400</span>Deep internals</h2>
+
+<h3>Object model</h3>
+<ul>
+<li>Gateway is a child of an NCC; the NCC is account-level and attachable to many workspaces in-region.</li>
+<li><strong>At most two gateways per NCC.</strong> Gateway + subnet must share the NCC's region.</li>
+<li>Attaching the NCC exposes the gateway to that workspace's serverless products — no per-cluster config.</li>
+</ul>
+
+<h3>Traffic-mode mechanics</h3>
+<ul>
+<li><code>destinations</code> is a DNS-name list; <code>SPECIFIC_DESTINATIONS</code> scopes routing to those (suffix matching), leaving everything else untouched.</li>
+<li><code>ALL_TRAFFIC</code> captures remaining egress after higher-priority routes — but the egress policy must list what's allowed or it's blocked.</li>
+<li>Suffix matching means a parent domain covers subdomains; plan the list around your DNS hierarchy.</li>
+</ul>
+
+<h3>AWS provisioning path</h3>
+<ul>
+<li>You create a cross-account IAM role; Databricks assumes it to create/manage the ENI in your subnet.</li>
+<li>ENI is Databricks-managed but lives in <em>your</em> VPC — the data-plane handoff point. Your security group governs it.</li>
+<li>One subnet / one AZ in preview = no built-in multi-AZ redundancy yet.</li>
+</ul>
+
+<h3>Azure provisioning path</h3>
+<ul>
+<li>Delegate a subnet to <code>Microsoft.Databricks/workspaces</code>; the gateway is injected there.</li>
+<li>Existing ExpressRoute / site-to-site VPN provides the onward hop to on-prem; PNG reuses it.</li>
+</ul>
+
+<h3>DNS and egress IP</h3>
+<ul>
+<li>At most <strong>two DNS resolvers</strong> per gateway for resolving private/internal names.</li>
+<li>Egress leaves from an interface in <em>your</em> network, so traffic can originate from <strong>your IP ranges</strong> — useful for allowlisting on multi-tenant SaaS targets.</li>
+</ul>
+
+<h3>Hard limits (preview)</h3>
+<ul>
+<li>2 gateways/NCC, 2 DNS resolvers/gateway, 100 destinations/gateway.</li>
+<li>One subnet in one AZ (AWS preview); gateway + subnet co-region with the NCC.</li>
+<li>Account REST API only (no UI/Terraform during AWS preview).</li>
+<li>Does <strong>not</strong> reach AWS-managed services (S3, DynamoDB) accessed via gateway/interface endpoints — they keep their higher-priority route.</li>
+</ul>
+
+<h3>Mental model</h3>
+<p><strong>"A Databricks-managed NIC parked in your subnet, with a routing table in front of it."</strong> The routing table (Private Link → provider endpoints → PNG → default egress) decides <em>what</em> goes through the NIC; your VPC/VNet decides <em>where it can go</em>. Use <code>SPECIFIC_DESTINATIONS</code> to surgically route a few targets; reserve <code>ALL_TRAFFIC</code> for "everything through my firewall" — and the egress policy still has the final say.</p>
+
+<hr>
+
+<h2 id="anti"><span class="level-badge">Anti-patterns</span>Where you should not use Private Network Gateway</h2>
+<ul>
+<li><strong>Reaching one cloud-managed service.</strong> Use a Private Link private endpoint rule — more specific, higher priority.</li>
+<li><strong>Private access to the Databricks control plane / UI.</strong> That's front-end/back-end Private Link, not PNG.</li>
+<li><strong>Accessing S3 / DynamoDB from serverless.</strong> Those use gateway/interface endpoints PNG can't override.</li>
+<li><strong>Giving classic compute network access.</strong> Classic clusters already run in your VPC/VNet; PNG is serverless-only.</li>
+<li><strong>As a substitute for an egress firewall/policy.</strong> PNG routes; the egress policy allows/blocks — especially in <code>ALL_TRAFFIC</code>.</li>
+<li><strong>HA-critical egress during preview.</strong> One subnet / one AZ = no multi-AZ redundancy yet.</li>
+<li><strong>Routing hundreds of discrete destinations.</strong> 100-destination cap + 2 resolvers; consolidate via suffix matching or <code>ALL_TRAFFIC</code>.</li>
+<li><strong>Expecting compute in your VPC.</strong> It injects a NIC, not compute; data-residency-of-compute needs classic compute.</li>
+<li><strong>Terraform/UI-first IaC on AWS preview.</strong> Only the account REST API is available right now.</li>
+<li><strong>Cross-region egress from one NCC.</strong> Gateway/subnet/NCC share a region; multi-region needs multiple NCCs.</li>
+</ul>
+
+<h2 id="weak"><span class="level-badge">Weaknesses</span>Where it does not do well</h2>
+<ul>
+<li><strong>Preview maturity varies by cloud.</strong> Azure Public Preview (Premium), AWS Private Preview, GCP in development.</li>
+<li><strong>Single-AZ in preview.</strong> No built-in multi-AZ redundancy for the AWS ENI.</li>
+<li><strong>REST-API-only on AWS.</strong> No UI/Terraform complicates reproducible provisioning.</li>
+<li><strong>Tight object limits.</strong> 2 gateways/NCC, 2 resolvers, 100 destinations.</li>
+<li><strong><code>ALL_TRAFFIC</code> double-gating.</strong> Routing ≠ allowing; forgetting the egress policy silently blocks traffic.</li>
+<li><strong>No provider-managed services.</strong> S3/DynamoDB (and Azure service-endpoint traffic) bypass the gateway by design.</li>
+<li><strong>Region-locked.</strong> Gateway/subnet/NCC co-locate; multi-region multiplies objects.</li>
+<li><strong>Serverless-only.</strong> No value for classic compute.</li>
+<li><strong>Billing after preview.</strong> Azure docs note billing on/after 2026-12-01; model cost before GA.</li>
+<li><strong>Customer owns network correctness.</strong> DNS, routing, security groups, firewall rules are on you; a misrouted subnet silently breaks connectivity.</li>
+<li><strong>Private Link still needed alongside.</strong> PNG doesn't replace per-resource Private Link; many architectures run both.</li>
+<li><strong>Cross-plane troubleshooting.</strong> Failures can be Databricks routing <em>or</em> your VPC/VNet controls.</li>
+</ul>
+
+<hr>
+
+<h2 id="sources">Sources</h2>
+<ul class="sources">
+<li><a href="https://docs.databricks.com/aws/en/security/network/serverless-network-security/private-network-gateway">Private network gateway (AWS)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/databricks/security/network/serverless-network-security/private-network-gateway">Private network gateway (Azure)</a></li>
+<li><a href="https://www.databricks.com/blog/introducing-private-network-gateway">Introducing Private Network Gateway (blog)</a></li>
+<li><a href="https://docs.databricks.com/aws/en/security/network/serverless-network-security/serverless-firewall">Network Connectivity Configurations (NCC)</a></li>
+<li><a href="https://docs.databricks.com/aws/en/security/network/serverless-network-security/serverless-network-policies">Serverless egress network policies</a></li>
+<li><a href="../Glossary/glossary.html">Glossary</a></li>
+</ul>
+</body></html>

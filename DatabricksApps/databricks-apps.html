@@ -23,9 +23,13 @@
 <h2 id="l200"><span class="level-badge">L200</span>The product surface</h2>
 <ul>
 <li><code>app.yaml</code>: command + env + resources + scopes.</li>
-<li>Runtimes: Streamlit, Dash, Gradio, Flask, FastAPI, Reflex (Python); React/Express, FastAPI+React via APX (Node).</li>
+<li>Runtimes: Streamlit, Dash, Gradio, Flask, FastAPI, Reflex (Python); React, Angular, Svelte, Express, FastAPI+React via APX (Node).</li>
+<li>Resources: UC tables/volumes/connections, serving endpoints, Lakebase, secrets, SQL warehouses, Genie Agents, MLflow experiments, AI Search indexes, UDFs, other apps (app-to-app).</li>
+<li>App telemetry (GA): traces, logs, and metrics via OpenTelemetry into Unity Catalog tables.</li>
+<li>Horizontal scaling (GA): multiple instances behind one URL, zero-downtime deployments.</li>
+<li>Workspace package repositories (GA): default PyPI/npm mirrors for app dependency resolution.</li>
 <li>Auth: app identity (SP) + OBO (act-as-user).</li>
-<li>HTTPS endpoint with workspace SSO.</li>
+<li>HTTPS endpoint with workspace SSO; can be embedded in external sites.</li>
 <li>Logs + observability in UI.</li>
 <li>Deploy via CLI / DABs / UI.</li>
 </ul>
@@ -46,7 +50,8 @@
 
 <h3>Resource resolution</h3>
 <ul>
-<li><code>resources:</code> become env vars (endpoint, table, volume, Lakebase, secret).</li>
+<li><code>resources:</code> become env vars (endpoint, table, volume, Lakebase, secret, Genie Agent, AI Search index, UDF, etc.).</li>
+<li>Resources must already exist; app runs with least privilege scoped to declared resources.</li>
 <li>Secrets pulled from scopes at startup.</li>
 <li><code>databricks-sdk</code> uses injected <code>DATABRICKS_HOST</code> + token.</li>
 </ul>
@@ -61,7 +66,7 @@
 <h3>Compute + scaling</h3>
 <ul>
 <li>Managed container; sized CPU/memory.</li>
-<li>Single-instance vertical sizing predominantly.</li>
+<li>Horizontal scaling (GA): multiple instances behind one URL + zero-downtime deploys; keep state external so instances are interchangeable.</li>
 <li>Scale-to-zero with cold-start cost.</li>
 <li>Heavy compute → hand off to Jobs.</li>
 </ul>
@@ -77,7 +82,8 @@
 <h3>Logs + metrics</h3>
 <ul>
 <li>stdout/stderr in UI.</li>
-<li>Self-instrument for deep observability.</li>
+<li>App telemetry (GA): declare in <code>app.yaml</code> to route traces, logs, and metrics via OpenTelemetry to Unity Catalog tables.</li>
+<li>Self-instrument for additional depth (MLflow tracing, Datadog, etc.).</li>
 </ul>
 
 <h3>Integration patterns</h3>
@@ -86,6 +92,7 @@
 <li>Data entry forms → Lakebase / UC.</li>
 <li>Internal admin dashboards.</li>
 <li>Customer-facing portal (with account-level viewers).</li>
+<li>Embedded apps: iframed into external websites with workspace OAuth.</li>
 </ul>
 
 <h3>Limits / realities</h3>
@@ -121,7 +128,7 @@
 <ul>
 <li><strong>Limited runtime customisation.</strong></li>
 <li><strong>Egress control account-level.</strong></li>
-<li><strong>Scaling caps.</strong></li>
+<li><strong>Scaling caps.</strong> Horizontal scaling (GA) helps; still not SaaS/CDN-scale.</li>
 <li><strong>Cold start.</strong></li>
 <li><strong>Logs UI basic.</strong></li>
 <li><strong>Websocket idle timeouts.</strong></li>
@@ -138,7 +145,6 @@
 <h2 id="sources">Sources</h2>
 <ul class="sources">
 <li><a href="https://docs.databricks.com/aws/en/dev-tools/databricks-apps/">Databricks Apps docs</a></li>
-<li><a href="https://docs.databricks.com/aws/en/dev-tools/databricks-apps/app-yaml">app.yaml reference</a></li>
 <li><a href="https://docs.databricks.com/aws/en/dev-tools/databricks-apps/resources">App resources</a></li>
 <li><a href="https://docs.databricks.com/aws/en/dev-tools/databricks-apps/auth">Authentication / OBO</a></li>
 <li><a href="../Glossary/glossary.html">Glossary</a></li>

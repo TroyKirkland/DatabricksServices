@@ -25,14 +25,15 @@
 <ul>
 <li>Metastore (1 per region per account).</li>
 <li>Catalog → Schema → Object.</li>
-<li>Object types: tables, views, MVs, STs, volumes, functions, models, ML features, connections, foreign catalogs, clean rooms.</li>
+<li>Object types: tables, views, MVs, STs, volumes, functions, models, ML features, connections, foreign catalogs, clean rooms, <strong>managed and foreign Iceberg tables</strong> (GA May 2026), <strong>secrets</strong> (<code>catalog.schema.secret</code>, GA August 2026).</li>
 <li>External locations + storage credentials.</li>
 <li>Permissions with inheritance.</li>
-<li>Row filters + column masks (SQL UDFs at read time).</li>
-<li>ABAC: tag-based policies.</li>
+<li>Row filters + column masks (SQL UDFs at read time); now extend to <strong>views</strong> (Beta, Runtime 19+).</li>
+<li>ABAC: tag-based policies; <strong>metastore-level</strong> attachment (Beta); <strong>cross-engine ABAC</strong> (GA Oct 2026) enforces on external-engine reads via serverless.</li>
 <li>Lineage table- + column-level.</li>
 <li>System tables: billing, audit, lineage, query history.</li>
-<li>Catalog Explorer; comments + tags; AI-generated descriptions.</li>
+<li>Catalog Explorer; comments + tags; AI-generated descriptions. <strong>Data Classification</strong> (API GA Oct 2026; auto-tag config PP) scans tables + views (Beta), 50+ classes / 16 countries.</li>
+<li><strong>External access via Unity REST API</strong> (GA Oct 2026): external engines query UC views over Delta.</li>
 <li>Delta Sharing + foreign catalogs (Federation).</li>
 </ul>
 
@@ -64,8 +65,13 @@ Storage credentials → cloud object storage</code></pre>
 <h3>Permission model</h3>
 <ul>
 <li>SELECT, MODIFY, USE CATALOG/SCHEMA, CREATE TABLE, EXECUTE, BROWSE, READ/WRITE VOLUME.</li>
+<li><strong>Fine-grained DML privileges</strong> (Beta, DBR 18.1+): INSERT, UPDATE, DELETE separate from MODIFY — for least-privilege write grants.</li>
+<li><strong>READ METADATA</strong> (GA): read-only visibility into grants, row filters, column masks, and ABAC policies for auditors.</li>
 <li>Inheritance: USE on parents required.</li>
 <li>Grants to groups/SPs/users.</li>
+<li><strong>Role-Based Access Control (RBAC)</strong> (GA August 2026): users can assume a named role applying only that role's permissions.</li>
+<li><strong>AI Functions permissions</strong> (GA Oct 2026): metastore admins control which task-specific AI Functions (<code>ai_classify</code>, <code>ai_extract</code>, …) users may run.</li>
+<li><strong>OAuth custom identity claims</strong> (Oct 2026): a service principal token carries end-user claims so dynamic views / ABAC filter rows per end user.</li>
 <li>Owner has full perms + grant.</li>
 </ul>
 
@@ -79,8 +85,15 @@ Storage credentials → cloud object storage</code></pre>
 <h3>ABAC</h3>
 <ul>
 <li>Policies over tags on objects + identities.</li>
-<li>Scales beyond per-table grants.</li>
-<li>Combines with row filters / column masks.</li>
+<li><strong>Metastore-level attachment</strong> (Beta): one policy across all catalogs in the account, including future ones.</li>
+<li><strong>ABAC on views</strong> (Beta, Runtime 19+): row filters / column masks apply to views too.</li>
+<li><strong>Time travel with ABAC</strong> (Beta, Runtime 19+): time-travel reads still enforce filters/masks.</li>
+<li><strong>VARIANT masks for ARRAY/MAP</strong> (Runtime 19+): one VARIANT function masks ARRAY + MAP, not just STRUCT.</li>
+<li><strong>Cross-engine ABAC</strong> (GA Oct 2026): external engines reading managed tables get ABAC enforced by serverless compute.</li>
+<li><strong>DENY policies</strong> (Beta): block <code>MANAGE ACCESS CONTROL</code> on supported securables.</li>
+<li><strong>Identity Attributes</strong> (Beta Aug 2026): up to 9 IdP attributes (dept, country, etc.) on users, usable in column-masking policies via SCIM 2.1.</li>
+<li><strong>AI asset coverage</strong> (Beta Aug 2026): applies to model services, model provider services, MCP services, and agent services.</li>
+<li>Scales beyond per-table grants; combines with row filters / column masks.</li>
 </ul>
 
 <h3>Storage credentials + external locations</h3>
@@ -92,6 +105,8 @@ Storage credentials → cloud object storage</code></pre>
 <h3>Lineage</h3>
 <ul>
 <li>Table + column from UC queries; visible in Catalog Explorer + system tables.</li>
+<li><strong>Model service lineage</strong>: tracks data assets feeding served models (model services and external model providers).</li>
+<li><strong>External asset lineage</strong>: upstream sources (Salesforce, MySQL) and downstream tools (Tableau, Power BI) linkable for end-to-end graphs.</li>
 <li>Async, can have gaps; stops at foreign edges.</li>
 </ul>
 
@@ -100,8 +115,9 @@ Storage credentials → cloud object storage</code></pre>
 <li><code>system.access.audit</code>, <code>access.table_lineage</code>, <code>access.column_lineage</code></li>
 <li><code>system.billing.usage</code>, <code>billing.list_prices</code></li>
 <li><code>system.compute.warehouses</code> / clusters</li>
-<li><code>system.query.history</code></li>
+<li><code>system.query.history</code> — query text <strong>masked by default</strong> (Aug 2026); <code>databricks_pii_access</code> group required for unmasked. <strong>CMK for query history</strong> (GA Oct 2026) decrypts <code>statement_text</code>/<code>error_message</code>.</li>
 <li><code>system.workflow.*</code></li>
+<li><code>system.tags.governed_tags</code> (Beta July 2026) — governed tag keys across account. <strong>Governed tag propagation</strong> (Beta Oct 2026) pushes tags to derived tables/views through lineage.</li>
 </ul>
 
 <h3>Volumes</h3>
@@ -130,6 +146,7 @@ Storage credentials → cloud object storage</code></pre>
 <li>Grants propagate in seconds — CI may need retry.</li>
 <li>100K+ tables → Catalog Explorer slows.</li>
 <li>ABAC complexity needs tag discipline.</li>
+<li>Network reachability is governed at the <strong>account</strong> level, not in UC: context-based ingress policies (GA Oct 2026) and private connectivity to AWS-managed resources (GA Oct 2026); serverless egress to your own network uses the <strong>Private Network Gateway</strong> (see that doc).</li>
 </ul>
 
 <h3>Mental model</h3>
@@ -176,6 +193,10 @@ Storage credentials → cloud object storage</code></pre>
 <li><a href="https://docs.databricks.com/aws/en/data-governance/unity-catalog/row-and-column-filters">Row filters & column masks</a></li>
 <li><a href="https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac">ABAC docs</a></li>
 <li><a href="https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-lineage">Lineage</a></li>
+<li><a href="https://docs.databricks.com/aws/en/release-notes/product/2026/october">October 2026 release notes</a></li>
+<li><a href="https://docs.databricks.com/aws/en/release-notes/product/2026/september">September 2026 release notes</a></li>
+<li><a href="https://docs.databricks.com/en/release-notes/product/2026/august.html">August 2026 release notes</a></li>
+<li><a href="https://docs.databricks.com/en/release-notes/product/2026/july.html">July 2026 release notes</a></li>
 <li><a href="../Glossary/glossary.html">Glossary</a></li>
 </ul>
 </body></html>

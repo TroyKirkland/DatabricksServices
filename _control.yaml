@@ -175,7 +175,14 @@ products:
     folder: AIBIGenie
     category: SQL & Analytics
     status: complete
-    summary: "Natural-language to SQL Genie Spaces; instructions, example queries, trust signals."
+    summary: "Natural-language to SQL Genie Agents (formerly Genie Spaces); instructions, example queries, trust signals."
+
+  - name: genie-ontology
+    title: Genie Ontology
+    folder: GenieOntology
+    category: SQL & Analytics
+    status: complete
+    summary: "Shared business-context layer for Genie and external agents: learned ontology snippets + UC semantics (metric views, Domains, Pages, certification), ranked by OntoRank."
 
   - name: lakehouse-federation
     title: Lakehouse Federation
@@ -234,14 +241,15 @@ products:
     folder: AgentBricks
     category: AI / ML
     status: complete
-    summary: "Eval-driven agent builder: Knowledge Assistants, Genie Spaces, Multi-Agent Supervisor."
+    summary: "Eval-driven agent builder: Knowledge Assistants, Genie Agents, Multi-Agent Supervisor."
 
   - name: mosaic-ai-gateway
-    title: Mosaic AI Gateway
+    title: Unity Gateway
     folder: MosaicAIGateway
+    aliases: [Mosaic AI Gateway]
     category: AI / ML
     status: complete
-    summary: "Policy/usage layer in front of model endpoints: rate limits, PII, fallback, logging."
+    summary: "Governance/policy layer in front of model endpoints, agents, and MCP servers: rate limits, PII, fallback, smart routing, logging. Formerly Mosaic AI Gateway."
 
   - name: foundation-model-apis
     title: Foundation Model APIs
@@ -268,12 +276,12 @@ products:
     summary: "Hosted Python/Node web apps; Streamlit/Dash/Flask/FastAPI/React; app.yaml + resources."
 
   - name: databricks-asset-bundles
-    title: Databricks Asset Bundles
+    title: Declarative Automation Bundles
     folder: DatabricksAssetBundles
-    aliases: [DAB]
+    aliases: [DAB, Databricks Asset Bundles]
     category: Apps & Operations
     status: complete
-    summary: "YAML-defined deployable bundles of jobs, pipelines, dashboards, apps for CI/CD."
+    summary: "YAML-defined deployable bundles of jobs, pipelines, dashboards, apps for CI/CD. Formerly Databricks Asset Bundles."
 
   - name: databricks-marketplace
     title: Databricks Marketplace
@@ -281,6 +289,15 @@ products:
     category: Apps & Operations
     status: complete
     summary: "Open exchange for data products, AI models, notebooks; Delta-Sharing delivery."
+
+  # ── Security & networking ────────────────────────────────
+  - name: private-network-gateway
+    title: Private Network Gateway
+    folder: PrivateNetworkGateway
+    aliases: [PNG]
+    category: Security & Networking
+    status: complete
+    summary: "Managed egress path on an NCC that routes serverless compute to your VPC/VNet and on-prem resources through a single gateway; complements Private Link."
 
   # ── Operational data ─────────────────────────────────────
   - name: lakebase

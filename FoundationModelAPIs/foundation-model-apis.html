@@ -13,20 +13,20 @@
 </ul></div>
 
 <h2 id="l100"><span class="level-badge">L100</span>What it is</h2>
-<p>Databricks-hosted foundation models — open-source + partner (Claude). Served via Mosaic AI Model Serving with two billing modes. LLMs, embeddings, rerankers — no separate vendor contract for OSS.</p>
+<p>Databricks-hosted AI models — open-source and commercial from OpenAI, Anthropic, Google, Meta, xAI, DeepSeek, and others. Served via Mosaic AI Model Serving with two billing modes. LLMs (including multimodal), embeddings, rerankers — Databricks manages billing and infra for the full catalog.</p>
 <ul>
-<li><strong>Hosted models</strong>: Llama family, Mistral, GTE embeddings; Claude via partner.</li>
+<li><strong>Hosted models</strong>: OpenAI GPT-5/6/6.1; Anthropic Claude (Haiku/Sonnet/Fable/Opus); Google Gemini 3.x/4; Llama 4; xAI Grok; DeepSeek V4.1; Qwen3; judge models (OpenJev); GTE/BGE embeddings.</li>
 <li><strong>Two billing modes</strong>: pay-per-token vs provisioned throughput.</li>
 <li><strong>Same surface</strong> as any Model Serving endpoint.</li>
 </ul>
 
 <h2 id="l200"><span class="level-badge">L200</span>The product surface</h2>
 <ul>
-<li>Models: Llama 3.x, Mistral, DBRX (legacy), GTE embeddings, BGE, rerankers; Claude per region.</li>
+<li>Models: OpenAI GPT-5/6/6.1 (Sol/Terra, text+image); Claude Haiku 5.5/Sonnet 5.x/Fable 5.x/Opus 5.5 (text+image); Gemini 3.x + Gemini 4 (Argon) Flash/Pro (text/image/video/audio); Llama 4 Maverick + Llama 3.x (text±image); xAI Grok 4.7, DeepSeek V4.1 Flash (priority PPT + reserved PT), Qwen3, Zhipu GLM, Kimi; OpenJev (Qwen3.5 4B) judge model; GTE/BGE + Qwen3 embeddings; rerankers. DBRX/Mistral no longer active; Gemini 2.5 Pro/Flash retired Oct 2026 → Gemini 3.1 Pro / 3.5 Flash.</li>
 <li>Pay-per-token (shared infra; global rate limits).</li>
 <li>Provisioned throughput (dedicated capacity; no cold start).</li>
 <li>Stable endpoint names (e.g., <code>databricks-meta-llama-3-x-instruct</code>).</li>
-<li>Optional Gateway routing.</li>
+<li>Optional Unity Gateway routing (policy, smart routing, payload logging).</li>
 <li>OAuth + UC on the endpoint.</li>
 </ul>
 
@@ -66,20 +66,22 @@
 
 <h3>Model lifecycle</h3>
 <ul>
-<li>Databricks introduces/retires models with notice.</li>
+<li>Databricks introduces/retires models with notice; catalog churns weekly, retirements often ~30 days out — pin fallbacks.</li>
 <li>Stable endpoint name + version suffix.</li>
 <li>Region-gated rollouts possible.</li>
+<li>Tiered pay-per-token (e.g. DeepSeek V4.1 Flash priority) + reserved provisioned throughput for some models.</li>
 </ul>
 
 <h3>Embeddings</h3>
 <ul>
-<li><code>databricks-gte-large-en</code> = 1024-dim text embeddings.</li>
+<li><code>databricks-gte-large-en</code> = 1024-dim text embeddings; <code>databricks-bge-large-en</code> as alternative.</li>
+<li>Qwen3-Embedding-0.6B: compact multilingual option (Public Preview).</li>
 <li>Pay-per-input-token; provisioned for high-volume indexing.</li>
 </ul>
 
 <h3>Function calling</h3>
 <ul>
-<li>Llama 3.x function calling exposed in chat API.</li>
+<li>Most families (Llama 3.x/4.x, OpenAI GPT-5/6, Claude, Gemini) support function/tool calling via the chat API.</li>
 <li><code>ai_query</code> with structured outputs in DBSQL.</li>
 </ul>
 
@@ -117,7 +119,7 @@
 <li><strong>Pay-per-token at steady high-volume.</strong> Switch to provisioned.</li>
 <li><strong>Provisioned for bursty.</strong> Wasted capacity.</li>
 <li><strong>Long-context without verifying window.</strong></li>
-<li><strong>Unsupported multimodal.</strong></li>
+<li><strong>Assuming uniform multimodal support.</strong> Text+image is mainstream; video/audio = Gemini only; image generation = select Gemini models. Verify on supported-models page.</li>
 <li><strong>FMAPI as a model registry.</strong></li>
 <li><strong>Expecting bigger compute to speed token rate.</strong></li>
 <li><strong>No payload sampling on Gateway.</strong></li>
@@ -128,6 +130,7 @@
 <h2 id="weak"><span class="level-badge">Weaknesses</span>Where it does not do well</h2>
 <ul>
 <li><strong>Curated model selection.</strong></li>
+<li><strong>Short retirement windows.</strong> Roster churns fast; models retire on ~30-day notice — hard-coded model names need a migration plan + fallback.</li>
 <li><strong>Pay-per-token rate-limit failures.</strong></li>
 <li><strong>Provisioned commits non-instant.</strong></li>
 <li><strong>No in-place fine-tuning.</strong></li>
@@ -136,7 +139,7 @@
 <li><strong>SSE + structured output edge cases.</strong></li>
 <li><strong>Model upgrade behaviour drift.</strong></li>
 <li><strong>Limited system-prompt customisation.</strong></li>
-<li><strong>Multimodal coverage uneven.</strong></li>
+<li><strong>Multimodal coverage varies by modality.</strong> Text+image mainstream; video/audio input Gemini-only; image generation model-specific.</li>
 <li><strong>Tokenizer mismatch surprises.</strong></li>
 <li><strong>Latency variability under load.</strong></li>
 </ul>

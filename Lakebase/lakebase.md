@@ -7,6 +7,7 @@ Lakebase is **managed Postgres on Databricks**. It's a transactional (OLTP) data
 - **Postgres-compatible**: standard wire protocol; existing drivers, ORMs, BI tools work.
 - **UC-integrated**: tables visible to UC; lineage, governance.
 - **Sync with Delta**: bi-directional sync patterns to/from UC Delta tables.
+- **Operational store for AI**: increasingly the backing store for managed agent memory/sessions (Beta, Sep 2026) and for low-latency online/`ai_search` retrieval over synced tables.
 
 ## Level 200 — The product surface
 
@@ -73,6 +74,7 @@ Lakebase is **managed Postgres on Databricks**. It's a transactional (OLTP) data
 - Latency: seconds typical; depends on volume and sync resources.
 - Schema evolution: new columns auto-flow; type changes / renames require care.
 - Online-table sister: same machinery as Feature Engineering's online tables.
+- **`ai_search` on synced tables** (Beta September 2026): the `ai_search` SQL function can now search Lakebase synced tables — enables semantic vector search against Lakebase-served data without a separate Vector Search index for synced table content.
 
 ### UC integration
 
@@ -90,10 +92,11 @@ Lakebase is **managed Postgres on Databricks**. It's a transactional (OLTP) data
 ### Use cases
 
 - App backend (Databricks Apps reading/writing user state).
-- Agent memory (sessions, preferences, conversation state).
+- Agent memory (sessions, preferences, conversation state) — backs Databricks' managed agent memory and sessions (Beta, Sep 2026): long-term memory with semantic search plus durable conversation history.
 - Online feature serving (via Feature Engineering online tables).
 - Operational dashboards needing point-lookups.
 - Branched envs for dev / preview / testing.
+- Semantic search on synced tables via `ai_search` (Beta September 2026).
 
 ### Limits / realities
 
@@ -147,4 +150,5 @@ Lakebase is **"the OLTP companion to the lakehouse"**. Provisioned = traditional
 - [Autoscale Lakebase (next-gen)](https://docs.databricks.com/aws/en/lakebase/autoscale)
 - [Synced tables from Delta](https://docs.databricks.com/aws/en/lakebase/synced-tables)
 - [Branching and instant restore](https://docs.databricks.com/aws/en/lakebase/branching)
+- [Databricks release notes overview (ai_search on synced tables, Sep 2026)](https://docs.databricks.com/en/release-notes/product/index.html)
 - [Glossary](../Glossary/glossary.md)

@@ -23,12 +23,14 @@
 <h2 id="l200"><span class="level-badge">L200</span>The product surface</h2>
 <ul>
 <li>Endpoints: <strong>Standard</strong> (fast, costly) vs <strong>Storage-optimized</strong> (cheap, slower).</li>
-<li>Index types: Delta Sync (compute or self-managed embeddings) + Direct Vector Access.</li>
+<li>Index types: Delta Sync (compute or self-managed embeddings) + Direct Vector Access + <strong>Full-Text Search Index (Beta)</strong> — BM25 keyword search, no embeddings required; storage-optimized + triggered sync only.</li>
 <li>Embeddings via FMAPI (gte-large-en) or external endpoint.</li>
 <li>Query API: <code>similarity_search(text|vec, k, filters)</code>.</li>
+<li><code>ai_search</code> (DBSQL): retrieves from a Vector Search index and, now, from Lakebase synced tables (Beta) — either alone or fused in one call.</li>
 <li>Filters: SQL-like over declared metadata cols.</li>
-<li>Hybrid scoring blends vector + keyword.</li>
+<li>Hybrid: vector + keyword via Reciprocal Rank Fusion (RRF); result cap 200 (ANN up to 10,000).</li>
 <li>SDK / REST / LangChain / DSPy integrations.</li>
+<li>Service principals: up to 100 ms faster per-query vs PAT in production.</li>
 </ul>
 
 <h2 id="l300"><span class="level-badge">L300</span>Architecture</h2>
@@ -44,6 +46,7 @@
 <li>Delta Sync + Compute Embeddings: Databricks reads + embeds + stores.</li>
 <li>Delta Sync + Self-Managed: source already has embedding column.</li>
 <li>Direct Vector Access: SDK write; not Delta-bound.</li>
+<li><strong>Full-Text Search Index (Beta)</strong>: BM25 keyword index on text columns; no embeddings; storage-optimized endpoints + triggered sync only.</li>
 </ul>
 
 <h3>Sync semantics</h3>
@@ -62,8 +65,9 @@
 
 <h3>Query path</h3>
 <ul>
-<li>Resolve index → apply filters pre-rank → ANN → top-k with score + metadata.</li>
-<li>Hybrid blends vector + keyword by weight.</li>
+<li>Resolve index → apply filters pre-rank → ANN → top-k with score + metadata (up to 10,000 results).</li>
+<li>Hybrid: vector + keyword merged via RRF; capped at 200 results.</li>
+<li><code>ai_search</code> can fuse a Vector Search index with Lakebase synced tables (Beta) in one call — retrieval isn't limited to vector indexes.</li>
 </ul>
 
 <h3>Filters</h3>
@@ -81,9 +85,10 @@
 
 <h3>Performance</h3>
 <ul>
-<li>Standard: tens of ms p50.</li>
-<li>Storage-optimized: hundreds of ms+.</li>
+<li>Standard: tens of ms p50; up to ~320M vectors at 768 dims.</li>
+<li>Storage-optimized: 1B+ vectors at 768 dims; 10–20× faster indexing; ~250 ms extra query latency; no continuous sync.</li>
 <li>Scales with replicas; per-endpoint concurrency cap.</li>
+<li>Service principal auth: up to 100 ms faster per-query than PAT.</li>
 </ul>
 
 <h3>Cost</h3>
@@ -94,10 +99,12 @@
 <h3>Limits / realities</h3>
 <ul>
 <li>One embedding model per index.</li>
-<li>Dim fixed at create.</li>
+<li>Dim fixed at create; max 4096 dimensions.</li>
 <li>Delta + UC required for sync indexes.</li>
-<li>>100M vectors needs sharding/aggregation thinking.</li>
-<li>Multiple indexes per endpoint up to a limit.</li>
+<li>Standard: ~320M vector ceiling; storage-optimized: 1B+.</li>
+<li>Up to 50 indexes per endpoint.</li>
+<li>Hybrid result cap: 200 (ANN: 10,000).</li>
+<li>Storage-optimized: no continuous sync.</li>
 </ul>
 
 <h3>Mental model</h3>
@@ -124,7 +131,7 @@
 <li><strong>Recreate on schema/dim change.</strong></li>
 <li><strong>Embedding cost dominates large indexes.</strong></li>
 <li><strong>Filter selectivity-recall trade-offs.</strong></li>
-<li><strong>Global hybrid weighting.</strong></li>
+<li><strong>RRF hybrid scoring non-configurable per-query; cap of 200 results.</strong></li>
 <li><strong>No native reranking.</strong></li>
 <li><strong>Internal ANN format only.</strong></li>
 <li><strong>Per-endpoint concurrency caps.</strong></li>
@@ -139,7 +146,7 @@
 
 <h2 id="sources">Sources</h2>
 <ul class="sources">
-<li><a href="https://docs.databricks.com/aws/en/generative-ai/vector-search">Vector Search docs</a></li>
+<li><a href="https://docs.databricks.com/en/generative-ai/vector-search">Vector Search docs</a> (Sept 14, 2026)</li>
 <li><a href="https://docs.databricks.com/aws/en/generative-ai/create-query-vector-search">Index types and sync</a></li>
 <li><a href="https://docs.databricks.com/aws/en/generative-ai/vector-search-storage-optimized">Storage-optimized</a></li>
 <li><a href="https://docs.databricks.com/aws/en/generative-ai/vector-search-hybrid">Hybrid search</a></li>

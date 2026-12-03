@@ -26,9 +26,9 @@
 <p><strong>Core primitives:</strong></p>
 <ul>
 <li><strong>Job</strong> — DAG of tasks with name, owner, permissions, triggers, run-as identity.</li>
-<li><strong>Task</strong> — DAG node. Types: notebook, Python script, wheel, JAR, SQL (query/dashboard/file/alert), LDP pipeline, dbt, run-job, if/else, for-each, condition.</li>
+<li><strong>Task</strong> — DAG node. Types: notebook, Python script, wheel, JAR, SQL (query/dashboard/file/alert), LDP pipeline, dbt, run-job, if/else, for-each, condition, and <strong>Genie Code</strong> (run a Genie Code prompt autonomously; GA Oct 2026).</li>
 <li><strong>Dependencies</strong> — declared between tasks; status-aware (Success / All Done / At Least One Success).</li>
-<li><strong>Triggers</strong> — cron, continuous, file arrival, table update, manual, API.</li>
+<li><strong>Triggers</strong> — cron, continuous, file arrival, table update, manual, API. Up to <strong>five triggers per job</strong> (Beta, 2026), each pausable independently.</li>
 <li><strong>Compute</strong> — per-task choice: job clusters, all-purpose, serverless jobs compute, SQL warehouses.</li>
 <li><strong>Run-as identity</strong> — service principal or user; controls UC permissions for the run.</li>
 <li><strong>Parameters</strong> — job- and task-level; passed via widgets, SQL param binding, or CLI args.</li>
@@ -78,7 +78,7 @@
 
 <h3>Triggers — depth</h3>
 <ul>
-<li>Cron (quartz, timezone pinnable). Continuous (at-most-one re-trigger). File arrival (UC volume / cloud path). Table update (UC version increment). API (<code>POST /api/2.2/jobs/run-now</code>).</li>
+<li>Cron (quartz, timezone pinnable). Continuous (at-most-one re-trigger). File arrival (UC volume / cloud path). Table update (UC version increment; now also OpenSharing objects and system tables, GA Sep 2026). API (<code>POST /api/2.2/jobs/run-now</code>).</li>
 </ul>
 
 <h3>Permissions and run-as</h3>
@@ -89,12 +89,20 @@
 <h3>System tables</h3>
 <ul>
 <li><code>system.workflow.job_run_timeline</code>, <code>job_task_run_timeline</code>, <code>jobs</code> — source of truth for cost and SLA dashboards.</li>
+<li>Saving an <strong>unchanged</strong> job no longer appends rows to the jobs system tables (<code>system.lakeflow.jobs</code> / <code>job_tasks</code>, Oct 2026).</li>
+</ul>
+
+<h3>Performance &amp; debugging (2026)</h3>
+<ul>
+<li><strong>Lakeflow Performance Observability</strong> (GA, Oct 2026): job-level query performance metrics/insights with an <strong>Optimize</strong> button via Genie Code.</li>
+<li><strong>Session restore for serverless jobs</strong> (Public Preview): restore a run's variables + Spark session into a new notebook for debugging.</li>
+<li><code>performance_target = STANDARD</code> can be set for one-time runs via the Jobs API.</li>
 </ul>
 
 <h3>Limits / realities</h3>
 <ul>
-<li>~100 tasks/job soft cap (check docs). For-each parallelism is capped.</li>
-<li>Per-workspace concurrent-run cap. 2.2 API supports webhook-style notifications.</li>
+<li><strong>1,000 tasks per job</strong> (hard limit). For larger DAGs, use sub-jobs via run-job tasks. For-each parallelism is separately capped.</li>
+<li>Per-workspace cap: <strong>2,000 concurrent task runs</strong> (429 when exceeded), <strong>12,000 saved jobs</strong>. 2.2 API supports webhook-style notifications.</li>
 <li>Continuous + failing task without <code>max_failures</code> = retry storm.</li>
 <li>Task state should land in UC, not <code>/tmp</code>.</li>
 </ul>

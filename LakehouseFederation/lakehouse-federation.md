@@ -2,7 +2,7 @@
 
 ## Level 100 — What it is
 
-Lakehouse Federation lets you query **other databases as if they were UC tables** — without copying the data. A "foreign catalog" in UC proxies queries to an external system (Snowflake, Postgres, SQL Server, BigQuery, Redshift, MySQL, Salesforce Data Cloud, and others) with credential management, governance, and best-effort query pushdown.
+Lakehouse Federation lets you query **other databases as if they were UC tables** — without copying the data. There are two distinct modes: **Query Federation** (JDBC-based pushdown to relational databases) and **Catalog Federation** (direct object-storage access via open table formats, for platforms with their own catalog services). Both surface as foreign catalogs in UC.
 
 - **No copy**: queries hit the source live.
 - **UC-governed**: foreign catalogs respect UC permissions and lineage.
@@ -11,15 +11,20 @@ Lakehouse Federation lets you query **other databases as if they were UC tables*
 ## Level 200 — The product surface
 
 - **Connection** — a UC securable storing the connection type (e.g., `SNOWFLAKE`), host, credentials. Credentials managed in UC.
-- **Foreign catalog** — a UC catalog backed by a connection; mirrors the external system's schemas/tables read-only (or with limited write for some sources).
-- **Supported sources** (as of 2026, varies): PostgreSQL, MySQL, SQL Server, Azure Synapse, Snowflake, Redshift, BigQuery, Salesforce Data Cloud, Salesforce, MongoDB (preview), Oracle (preview).
-- **Query pushdown** — Spark pushes filters, projections, aggregates to the source when possible.
+- **Foreign catalog** — a UC catalog backed by a connection; mirrors the external system's schemas/tables (read-only for most sources).
+- **Query Federation sources** (JDBC-based): PostgreSQL, MySQL, SQL Server, Azure Synapse, Snowflake, Amazon Redshift, Google BigQuery, Salesforce Data 360, Oracle, Teradata, Databricks (cross-workspace).
+- **Catalog Federation sources** (object-storage / open table format, not JDBC): Legacy Databricks Hive metastore, External Hive metastore, AWS Glue metastore, Salesforce Data 360, Snowflake, Palantir Foundry, Workday Data Connect.
+- **HTTP connection** — new connection type (Databricks Runtime 16.2+) for HTTP-based external sources.
+- **Query pushdown** — Spark pushes filters, projections, aggregates to the source when possible (Query Federation mode).
+- **Catalog Federation advantage** — accesses data directly in object storage via Databricks compute; more cost-effective for supported sources than pulling via JDBC.
+- **Automatic schema refresh** in Catalog Federation at query time; Query Federation may require manual refresh.
 - **Authoring** — Catalog Explorer UI, SQL `CREATE CONNECTION`, REST API, Terraform, or Databricks Asset Bundles.
 
 ## Level 300 — Architecture
 
+**Query Federation (JDBC):**
 ```
-[Spark / DBSQL query] ──► [UC Foreign Catalog resolution] ──► [JDBC / native connector]
+[Spark / DBSQL query] ──► [UC Foreign Catalog resolution] ──► [JDBC connector]
                                                                        │
                                                                        ▼
                                                           [External database executes]
@@ -28,9 +33,19 @@ Lakehouse Federation lets you query **other databases as if they were UC tables*
                                                           Result rows ──► back to Spark
 ```
 
+**Catalog Federation (object storage):**
+```
+[Spark / DBSQL query] ──► [UC Foreign Catalog resolution] ──► [External catalog metadata]
+                                                                       │
+                                                                       ▼
+                                                          Databricks compute reads object storage directly
+                                                          (no rows cross the JDBC wire)
+```
+
 - **UC** owns the connection and credential; query authors don't see source credentials.
-- **Spark catalyst** asks the source what it can push down (predicates, aggregates, joins on a single source). What can't be pushed gets executed in Spark after pulling rows.
-- **Photon** handles the post-pull execution efficiently; large pulls are still bottlenecked by network + source.
+- **Query Federation**: Spark Catalyst negotiates pushdown (predicates, aggregates, single-source joins). What can't be pushed pulls rows into Spark.
+- **Catalog Federation**: Databricks reads foreign table data from object storage using open table format metadata; no JDBC round-trip. More performant for supported sources.
+- **Photon** handles post-pull / post-scan execution; large pulls still bottlenecked by network for Query Federation.
 - **Permissions**: GRANT SELECT on the foreign catalog applies; UC tracks lineage and audit. Source-side permissions of the connection's identity also apply.
 
 ## Level 400 — Deep internals
@@ -63,17 +78,21 @@ Lakehouse Federation lets you query **other databases as if they were UC tables*
 
 ### Per-source quirks
 
-- **Snowflake**: warehouse cost on the Snowflake side accrues per query. Pushdown is good but not all Snowflake-specific functions are mapped.
-- **PostgreSQL / MySQL**: solid pushdown. For high-volume / high-latency, prefer Lakeflow Connect CDC + Delta over federation.
-- **SQL Server**: similar to Postgres; double-check date/timestamp handling.
+- **Snowflake**: available via both Query Federation (JDBC) and Catalog Federation (object storage). JDBC path accrues Snowflake warehouse cost per query; Catalog Federation path is more cost-effective. Pushdown good but not all Snowflake-specific functions map.
+- **PostgreSQL / MySQL**: solid JDBC pushdown. For high-volume / high-frequency, prefer Lakeflow Connect CDC + Delta over federation.
+- **SQL Server / Azure Synapse**: similar to Postgres; double-check date/timestamp handling.
 - **BigQuery**: pushdown via BQ JDBC; large pulls expensive due to BQ slot model.
 - **Redshift**: data unloaded via temporary S3 area in some implementations.
-- **Salesforce Data Cloud**: query via SQL surface; rate-limit-aware.
+- **Salesforce Data 360**: available via both Query Federation and Catalog Federation.
+- **Oracle / Teradata**: supported via Query Federation (JDBC); GA as of 2026.
+- **Palantir Foundry / Workday Data Connect**: Catalog Federation only (no JDBC path).
+- **AWS Glue / External Hive metastores**: Catalog Federation; primary use case is incremental UC migration.
 
-### Caching
+### Caching and schema refresh
 
 - No first-class result cache for federated queries by default.
 - DBSQL warehouse result cache may apply to identical federated queries.
+- **Schema refresh**: Catalog Federation refreshes metadata automatically at query time (manual refresh also available). Query Federation schema changes require manual catalog refresh.
 - For repeat workloads, materialise into a Delta table (via INSERT OVERWRITE / MERGE / streaming) instead of re-federating.
 
 ### Limits / realities
@@ -86,7 +105,7 @@ Lakehouse Federation lets you query **other databases as if they were UC tables*
 
 ### Mental model
 
-Federation is **"a JDBC connection pool with UC governance and pushdown intelligence"**. Best for: exploratory queries across heterogeneous sources, governed access to external systems, building proofs-of-concept without copying. Worst for: hot production paths where copy-then-query would be cheaper and faster.
+Lakehouse Federation is **two tools in one**: (1) **Query Federation** — a JDBC connection pool with UC governance and pushdown intelligence; and (2) **Catalog Federation** — a zero-copy metadata bridge for open-format catalogs. Best for: exploratory queries across heterogeneous sources, governed access to external systems, incremental UC migration, and POC without copying. Worst for: hot production paths where copy-then-query is cheaper and faster.
 
 ---
 
@@ -107,7 +126,7 @@ Federation is **"a JDBC connection pool with UC governance and pushdown intellig
 
 - **Pushdown coverage is uneven.** What pushes vs not is per-source and per-operator; surprises happen.
 - **Per-user source identity is hard.** Connection identity is the default; per-user requires OAuth federation per source.
-- **No automatic schema refresh.** Source schema changes require manual catalog refresh.
+- **Schema refresh varies by mode.** Catalog Federation auto-refreshes at query time; Query Federation (JDBC) requires manual catalog refresh on source schema changes.
 - **Limited writes.** Read-only on most sources.
 - **Result caching weak.** Federation results aren't natively cached for reuse.
 - **Lineage stops at the foreign edge.** UC sees "queried foreign table"; doesn't see source-side lineage.
@@ -122,8 +141,8 @@ Federation is **"a JDBC connection pool with UC governance and pushdown intellig
 
 ## Sources
 
-- [Lakehouse Federation docs](https://docs.databricks.com/aws/en/query-federation/)
-- [Supported data sources](https://docs.databricks.com/aws/en/query-federation/#supported-sources)
-- [CREATE CONNECTION reference](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-connection)
+- [Lakehouse Federation docs (Query Federation + Catalog Federation)](https://docs.databricks.com/en/query-federation/index.html)
+- [Catalog Federation](https://docs.databricks.com/en/query-federation/catalog-federation.html)
+- [CREATE CONNECTION reference](https://docs.databricks.com/en/sql/language-manual/sql-ref-syntax-ddl-create-connection.html)
 - [Query pushdown internals](https://docs.databricks.com/aws/en/query-federation/configure-pushdown)
 - [Glossary](../Glossary/glossary.md)

@@ -22,9 +22,13 @@ DBSQL is the **lakehouse data warehouse** surface inside Databricks: serverless 
 - **Dashboards** (AI/BI Dashboards) — but they have their own product page.
 - **Alerts** — schedule a query, evaluate a condition (`> X`, `IS NULL`), notify via email/Slack/webhook.
 - **Statement Execution API** — REST API to submit SQL without JDBC/ODBC; results returned inline or via cloud-fetch URL.
-- **JDBC/ODBC drivers** for BI tools (Tableau, Power BI, Looker, etc.).
+- **JDBC/ODBC drivers** for BI tools (Tableau, Power BI, Looker, etc.). The **ADBC driver for Power BI** is GA (Oct 2026) and is the default driver for new Power BI connections. **JDBC UC connections** are GA (Oct 2026) on serverless, DBR 19+, and SQL warehouses 2025.40+ (OAuth M2M still Beta).
 - **AI Functions**: `ai_query`, `ai_classify`, `ai_extract`, `ai_gen` — call foundation models from SQL.
-- **Advanced SQL**: pipe syntax (`|>`), recursive CTEs, multi-statement transactions, stored procedures (preview), materialized views, streaming tables, `read_files()`, `http_request()`, Lakehouse Federation.
+- **Query tags** (GA, Sep 2026): custom key-value tags on SQL-warehouse queries for grouping, filtering, and cost attribution; surfaced in `system.query.history`.
+- **Python UDFs** (GA, Sep 2026): scalar and batch Python UDFs in UC with named handlers; the old five-calls-per-query limit is gone.
+- **Genie Migrate** (GA, Oct 2026): converts SQL from T-SQL, Snowflake, Redshift, Oracle, BigQuery, and Teradata to Databricks SQL.
+- **Advanced SQL**: pipe syntax (`|>`), recursive CTEs, multi-statement transactions (GA for managed Delta/Iceberg tables, Oct 2026), stored procedures (GA, Runtime 17.0+ / UC only), materialized views, streaming tables, `read_files()`, `http_request()`, Lakehouse Federation.
+- **Metric Views**: semantic-layer business metrics defined once in UC, queryable from DBSQL with the `MEASURE` aggregate function; first-class dataset source in AI/BI Dashboards and Genie Agents.
 
 ## Level 300 — Architecture
 
@@ -86,7 +90,7 @@ DBSQL is the **lakehouse data warehouse** surface inside Databricks: serverless 
 
 - `ai_query(endpoint_name, prompt_or_table_col)` calls a Model Serving endpoint from SQL.
 - `ai_classify` / `ai_extract` / `ai_gen` wrap common patterns.
-- Token usage flows through Mosaic AI Gateway when configured.
+- Token usage flows through Unity Gateway (formerly Mosaic AI Gateway) when configured.
 - Latency is dominated by the model endpoint; SQL parallelises but rate limits apply.
 
 ### Streaming tables and MVs in DBSQL
@@ -97,7 +101,7 @@ DBSQL is the **lakehouse data warehouse** surface inside Databricks: serverless 
 
 ### System tables
 
-- `system.query.history` — every query, duration, cost, user.
+- `system.query.history` — GA (Sep 2026) and **account-wide**: every query, status, duration, source, user. Carries query tags for attribution.
 - `system.compute.warehouses` — warehouse runtime state.
 - `system.billing.usage` — joined with the above gives per-query DBU cost.
 
@@ -107,7 +111,7 @@ DBSQL is the **lakehouse data warehouse** surface inside Databricks: serverless 
 - Statement Execution API has rate limits per workspace.
 - Serverless warehouses queue queries when over capacity; bigger size or multi-cluster mitigates.
 - `ai_query` is rate-limited by the underlying endpoint; not a substitute for batch inference in big jobs.
-- Stored procedures (preview as of late 2025/early 2026) have language restrictions vs full Procedural SQL.
+- Stored procedures are GA as of late 2026 but require Runtime 17.0+ and Unity Catalog; language semantics differ from legacy procedural SQL.
 
 ### Mental model
 
@@ -132,8 +136,8 @@ DBSQL is **"a serverless data warehouse interface on top of UC + Delta + Photon"
 
 - **Cold-start on serverless still measurable.** ~5–15s. For sub-second consistent latency, keep one warehouse always-warm.
 - **Multi-cluster scaling is queue-depth based.** Bursty workloads can queue before scale-up kicks in.
-- **No first-class Python in queries.** Need to call a registered SQL UDF or `ai_query`, no inline Python.
-- **Stored procedures are preview-level.** Less mature than legacy Procedural SQL.
+- **No *inline* Python in queries.** Scalar/batch Python UDFs are GA (register in UC and call them), but there's still no inline Python expression — you call a UDF or `ai_query`.
+- **Stored procedures require Runtime 17.0+ and UC only.** Language semantics differ from legacy procedural SQL; not all SQL dialects supported.
 - **Result-cache invalidation is coarse.** Any underlying table change invalidates; can't pin to a table version.
 - **Performance of federated joins is uneven.** Pushdown isn't always achieved; can pull a lot.
 - **JDBC driver quirks across BI tools.** Some BI tools struggle with newer features; pin driver versions.
@@ -141,7 +145,7 @@ DBSQL is **"a serverless data warehouse interface on top of UC + Delta + Photon"
 - **`ai_query` rate limits surface as failures.** Need retry logic for large batches.
 - **Cross-warehouse query handoff isn't a thing.** Each query runs on one warehouse.
 - **Streaming-table refresh schedule is managed behind the scenes.** Sometimes you want manual control and don't have it.
-- **Multi-statement transactions are limited.** Not full BEGIN/COMMIT semantics across all operations.
+- **Multi-statement transactions are scoped.** GA for managed Delta/Iceberg tables (Oct 2026), but not full BEGIN/COMMIT semantics across every operation or source.
 
 ---
 
@@ -152,4 +156,6 @@ DBSQL is **"a serverless data warehouse interface on top of UC + Delta + Photon"
 - [Statement Execution API](https://docs.databricks.com/api/workspace/statementexecution)
 - [AI Functions](https://docs.databricks.com/aws/en/large-language-models/ai-functions)
 - [Materialized views and streaming tables in DBSQL](https://docs.databricks.com/aws/en/views/materialized)
+- [Stored procedures — CREATE PROCEDURE (GA, Runtime 17.0+)](https://docs.databricks.com/en/sql/language-manual/sql-ref-syntax-ddl-create-procedure.html)
+- [Metric Views](https://docs.databricks.com/en/metric-views/index.html)
 - [Glossary](../Glossary/glossary.md)

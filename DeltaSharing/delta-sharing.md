@@ -19,6 +19,9 @@ Delta Sharing is an **open protocol** for sharing live data between organization
   - D2O: recipient uses the open `delta-sharing` library to list and load tables.
 - **Filtering and CDF**: providers can share with CDF enabled; recipients can read incremental changes via `table_changes`.
 - **Partition filtering**: recipients can push down predicates; only matching files get URL-signed.
+- **Share federated (foreign) data**: providers can add tables federated via [[glossary:Lakehouse Federation]] to shares without copying — foreign Delta tables from OneLake / Hive metastore / AWS Glue (GA), foreign Iceberg tables incl. to external Iceberg clients (GA), and foreign schemas/tables (GA). Materialization incurs compute + storage cost.
+- **Metric views in shares** (GA): add UC [[glossary:Metric View]]s to a share; recipients query them with `MEASURE(...)` on serverless compute.
+- **Email recipient invites** (Beta): invite D2O recipients by email — they receive an activation link instead of handling a raw sharing credential / recipient profile.
 
 ## Level 300 — Architecture
 
@@ -134,4 +137,5 @@ Delta Sharing is **"Parquet over HTTPS, brokered by a tiny server"** — the rec
 - [Delta Sharing protocol (open spec)](https://github.com/delta-io/delta-sharing/blob/main/PROTOCOL.md)
 - [D2D vs D2O comparison](https://docs.databricks.com/aws/en/data-sharing/share-data-databricks)
 - [Sharing CDF](https://docs.databricks.com/aws/en/data-sharing/share-cdf)
+- [Share federated data (OpenSharing)](https://docs.databricks.com/aws/en/data-sharing/create-share)
 - [Glossary](../Glossary/glossary.md)

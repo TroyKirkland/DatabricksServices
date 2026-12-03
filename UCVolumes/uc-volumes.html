@@ -24,7 +24,7 @@
 <ul>
 <li>Managed volumes (UC-owned) vs External volumes (existing cloud path).</li>
 <li>Path <code>/Volumes/&lt;cat&gt;/&lt;sch&gt;/&lt;vol&gt;/...</code>.</li>
-<li>Ops via Catalog Explorer, dbutils.fs, Files API, CLI, Python open().</li>
+<li>Ops via Catalog Explorer, dbutils.fs, Files API, CLI, Python open(); edit files in the workspace file editor (GA 2026).</li>
 <li>Perms: READ/WRITE/MANAGE VOLUME + USE CATALOG/SCHEMA.</li>
 <li>Uses: Auto Loader inputs, model artifacts, init scripts, app file serving, Lakeflow Connect landing.</li>
 </ul>
@@ -44,6 +44,7 @@
 <h3>File API + SDK</h3>
 <ul>
 <li>Files API: GET/PUT (multipart)/DELETE/HEAD.</li>
+<li><strong>Files API 3.0</strong> (Beta, 2026): multipart uploads over 5,000 MiB + conditional operations.</li>
 <li><code>databricks-sdk</code> <code>files.upload</code> / <code>download</code>.</li>
 <li>CLI: <code>databricks fs cp</code>.</li>
 <li>Spark / Python builtins work via FUSE mount on cluster.</li>

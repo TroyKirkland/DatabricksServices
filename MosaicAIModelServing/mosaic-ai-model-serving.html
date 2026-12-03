@@ -22,12 +22,12 @@
 
 <h2 id="l200"><span class="level-badge">L200</span>The product surface</h2>
 <ul>
-<li>Endpoint hosts served entities (model versions, FMAPI, external).</li>
+<li>Endpoint hosts served entities: custom models, agent endpoints, FMAPI (Llama/GPT/Claude/Gemini/etc.), external BYOK models.</li>
 <li>Compute: CPU sizes or GPU_SMALL/MEDIUM/LARGE; scale-to-zero on/off.</li>
 <li>Traffic split for canary/A/B.</li>
 <li>Auth: workspace OAuth U2M/M2M.</li>
 <li>Payload table = Delta table of req/resp in UC.</li>
-<li>Gateway optional (rate limit, PII, fallback).</li>
+<li>Unity Gateway optional (rate limit, PII, fallback, smart routing).</li>
 <li>Batch via <code>ai_query()</code> or <code>mlflow.deployments.predict()</code>.</li>
 </ul>
 
@@ -71,10 +71,11 @@
 <li>Endpoint identity can call UC tables, Vector Search, Lakebase via service credentials.</li>
 </ul>
 
-<h3>Gateway integration</h3>
+<h3>Unity Gateway integration</h3>
 <ul>
-<li>Rate limits, PII detection, fallback, payload logging.</li>
-<li>Fronts both internal and external endpoints.</li>
+<li>Rate limits, PII detection, fallback, smart routing, payload logging.</li>
+<li>Fronts internal endpoints, external models, and agent endpoints.</li>
+<li>Governance now extends to agent tool/MCP calls (jailbreak screening, partner guardrails via service policies) — detail lives in Unity Gateway; serving just routes through it.</li>
 </ul>
 
 <h3>Performance</h3>
@@ -98,6 +99,7 @@
 <li>Payload tables fill fast.</li>
 <li>Per-endpoint concurrency caps (raise via support).</li>
 <li>External endpoints inherit provider rate limits.</li>
+<li>Platform benchmark: >25K QPS with &lt;50ms proxy overhead (model inference adds to this).</li>
 </ul>
 
 <h3>Mental model</h3>

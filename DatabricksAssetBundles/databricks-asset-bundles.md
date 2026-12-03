@@ -1,4 +1,6 @@
-# Databricks Asset Bundles (DAB)
+# Declarative Automation Bundles (DAB)
+
+_Formerly: Databricks Asset Bundles._
 
 ## Level 100 — What it is
 
@@ -6,24 +8,36 @@ DABs are **infrastructure-as-code for Databricks workloads**. You define jobs, p
 
 - **YAML manifest** (`databricks.yml`) per project.
 - **Targets** for dev / staging / prod with overrides.
-- **Resources** are Databricks objects: jobs, pipelines, dashboards, apps, models, schemas, MLflow experiments.
+- **Resources** are Databricks objects: jobs, pipelines, dashboards, apps, models, schemas, MLflow experiments, and dozens more — including model serving endpoints, vector search, clusters, Lakebase databases, Genie spaces, MCP services, and secret scopes.
 
 ## Level 200 — The product surface
 
 - **`databricks.yml`** at project root — names the bundle and lists targets + includes.
-- **Resources** declared under `resources:`:
+- **Resources** declared under `resources:` — now 40+ types, including:
   - `jobs:` Lakeflow Jobs.
   - `pipelines:` LDP pipelines.
   - `models:` MLflow registered models in UC.
   - `experiments:` MLflow experiments.
   - `dashboards:` AI/BI Dashboards.
   - `apps:` Databricks Apps.
-  - `schemas:` / `volumes:` UC objects.
+  - `schemas:` / `volumes:` / `catalogs:` / `external_locations:` UC objects.
   - `alerts:` DBSQL alerts.
+  - `clusters:` / `instance_pools:` / `cluster_policies:` / `sql_warehouses:` compute.
+  - `model_serving_endpoints:` Model Serving.
+  - `quality_monitors:` UC table monitors.
+  - `vector_search_endpoints:` / `vector_search_indexes:` Vector Search.
+  - `genie_spaces:` Genie agents.
+  - `lakebase_*` resources (Lakebase Autoscaling and Provisioned databases, branches, roles, etc.).
+  - `mcp_services:` / `model_provider_services:` MCP and model provider endpoints.
+  - `secret_scopes:` Databricks secrets.
 - **Targets** — environment definitions (`dev`, `staging`, `prod`) with workspace URL, run-as identity, variable values, and per-target overrides of resources.
-- **Variables** — typed inputs (`type: string`, default value, prompt for interactive use).
+- **Variables** — typed inputs (`type: string`, default value, prompt for interactive use; `type: complex` for structured values).
 - **Includes** — split big bundles into multiple files for sanity.
-- **CLI**: `databricks bundle validate / deploy / run / destroy / sync`.
+- **CLI**: `databricks bundle validate / deploy / run / destroy / sync / generate`. Requires Databricks CLI v0.218.0+.
+- **Python bundles**: bundles can be defined programmatically in Python as an alternative to YAML.
+- **Serverless environments from `pyproject.toml`** (Beta): configure serverless notebook/script task environments directly from a project's `pyproject.toml` instead of a separate environment spec.
+- **Shared Serverless** (Beta): notebooks and files within a bundle can share one serverless compute instance and environment, instead of each spinning up its own.
+- **Workspace-only mode**: if all artifacts live in workspace, no local CLI install required.
 - **CI integrations**: GitHub Actions, Azure DevOps, GitLab.
 
 ## Level 300 — Architecture
@@ -77,6 +91,7 @@ DABs are **infrastructure-as-code for Databricks workloads**. You define jobs, p
 - `deploy`: applies resource diffs via REST APIs; preserves existing resource IDs by name.
 - `run`: triggers a Job or pipeline defined in the bundle.
 - `destroy`: removes all resources owned by the bundle.
+- `generate`: reverse-engineers YAML from an existing workspace resource (Job, pipeline, etc.) — useful for onboarding UI-created resources into DAB control.
 
 ### State and ownership
 
@@ -121,7 +136,7 @@ DABs are **infrastructure-as-code for Databricks workloads**. You define jobs, p
 
 ### Mental model
 
-DABs are **"Terraform for Databricks workloads"**, scoped to workspace assets you'd otherwise build via UI clicks. The deploy command is reconciler-style; YAML is the source of truth. Major lever: cleanly separate base resources from per-target overrides.
+DABs (Declarative Automation Bundles) are **"Terraform for Databricks workloads"**, scoped to workspace assets you'd otherwise build via UI clicks. The deploy command is reconciler-style; YAML (or Python) is the source of truth. Major lever: cleanly separate base resources from per-target overrides.
 
 ---
 
@@ -157,8 +172,9 @@ DABs are **"Terraform for Databricks workloads"**, scoped to workspace assets yo
 
 ## Sources
 
-- [Databricks Asset Bundles docs](https://docs.databricks.com/aws/en/dev-tools/bundles/)
+- [Declarative Automation Bundles docs](https://docs.databricks.com/aws/en/dev-tools/bundles/)
 - [Resource reference](https://docs.databricks.com/aws/en/dev-tools/bundles/reference)
+- [Resources supported in bundles](https://docs.databricks.com/aws/en/dev-tools/bundles/resources)
 - [Targets and variables](https://docs.databricks.com/aws/en/dev-tools/bundles/settings)
 - [CI/CD with bundles](https://docs.databricks.com/aws/en/dev-tools/bundles/ci-cd)
 - [Glossary](../Glossary/glossary.md)

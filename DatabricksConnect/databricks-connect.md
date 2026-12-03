@@ -10,7 +10,7 @@ Databricks Connect lets you write and run Spark code on your **local IDE** (PyCh
 
 ## Level 200 — The product surface
 
-- **Python and Scala** clients (current generation).
+- **Python, R, and Scala** clients (current generation).
 - **Auth modes**: OAuth U2M (interactive), OAuth M2M (service principal), PAT.
 - **Target compute**:
   - All-purpose cluster (classic) — pick a specific cluster ID.
@@ -128,7 +128,7 @@ Databricks Connect is **"the cluster is your Python kernel, your laptop is the e
 - **No first-class unit-test runner.** You can write unit tests but you need to manage session lifecycle yourself.
 - **Latency floor for tiny queries.** Each gRPC round trip is tens of ms; chatty code feels slow.
 - **Doesn't replace asset bundles.** For deployable code, you still need DABs / wheels / job definitions.
-- **Limited Scala support compared to Python.** Python is more mature.
+- **R and Scala support trail Python.** Python is the most mature client; R and Scala have language-specific docs and smaller feature surface.
 
 ---
 

@@ -15,7 +15,7 @@
   <rect width="2400" height="376" fill="url(#bg)"/>
   <rect x="0" y="0" width="2400" height="80" fill="url(#headerBg)"/>
   <text x="40" y="44" fill="#FFFFFF" font-size="28" font-weight="700">Apps &amp; Ecosystem <tspan fill="#9CB0CC" font-size="18" font-weight="400">— feature timeline</tspan></text>
-  <text x="40" y="68" fill="#9CB0CC" font-size="13">7 events  ·  Nov 2025 → Jun 2026  ·  data through 2026-06-25</text>
+  <text x="40" y="68" fill="#9CB0CC" font-size="13">8 events  ·  Nov 2025 → Jun 2026  ·  data through 2026-06-25</text>
   <rect x="2270" y="22" width="92" height="28" fill="#FF3621" rx="4"/><text x="2316" y="41" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">apps-ecosystem</text>
   <g font-size="14" font-weight="600" fill="#0B1E36" text-anchor="middle">
     <text x="202.5" y="124">Nov 25</text>
@@ -43,6 +43,9 @@
     <rect x="68.0" y="144" width="269.0" height="32" rx="6" fill="#FAEFE0" stroke="#B45309" stroke-width="1.5"/>
     <text x="202.5" y="158" text-anchor="middle" font-weight="600">Configure compute size for Databricks A…</text>
     <text x="202.5" y="170" text-anchor="middle" font-size="9" fill="#5A7088">11/20  ·  Public Preview</text>
+    <rect x="923.0" y="144" width="269.0" height="32" rx="6" fill="#E7EAF0" stroke="#475569" stroke-width="1.5"/>
+    <text x="1057.5" y="158" text-anchor="middle" font-weight="600">New documentation for authoring and dep…</text>
+    <text x="1057.5" y="170" text-anchor="middle" font-size="9" fill="#5A7088">2/10  ·  Update</text>
     <rect x="1493.0" y="144" width="269.0" height="32" rx="6" fill="#E1EFE5" stroke="#166534" stroke-width="1.5"/>
     <text x="1627.5" y="158" text-anchor="middle" font-weight="600">Git-backed app deployments are now gene…</text>
     <text x="1627.5" y="170" text-anchor="middle" font-size="9" fill="#5A7088">4/7  ·  GA</text>

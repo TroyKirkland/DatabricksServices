@@ -13,9 +13,12 @@ Databricks Apps are **hosted web applications** that run inside the Databricks w
 - **`app.yaml`** — the manifest. Declares:
   - `command:` — how to run the app (e.g., `streamlit run app.py`).
   - `env:` — environment variables and references to resources.
-  - `resources:` — UC objects (tables, volumes), serving endpoints, Lakebase instances, secrets, SQL warehouses; each gets a config-injected URL or token.
+  - `resources:` — UC tables, UC volumes, UC connections, serving endpoints, Lakebase instances, secrets, SQL warehouses, Genie Agents, MLflow experiments, AI Search indexes, user-defined functions, and other apps (app-to-app); each gets a config-injected URL or token.
   - `scopes:` — workspace OAuth scopes the app requests.
-- **Supported runtimes**: Python (Streamlit, Dash, Gradio, Flask, FastAPI, Reflex), Node (React + Express, FastAPI + React via APX).
+- **Supported runtimes**: Python (Streamlit, Dash, Gradio, Flask, FastAPI, Reflex), Node (React, Angular, Svelte, Express, FastAPI + React via APX).
+- **App telemetry** (GA): collect traces, logs, and metrics via OpenTelemetry and store them in Unity Catalog tables for governance and cross-app observability.
+- **Horizontal scaling** (GA): run an app across multiple instances behind a single URL, with zero-downtime deployments — not just vertical sizing.
+- **Workspace package repositories** (GA): set default Python (PyPI) and npm repositories at the workspace level so apps resolve dependencies from approved mirrors.
 - **Auth model**:
   - **App identity** — service-principal-like; app code uses this for backend calls (UC, serving, Lakebase).
   - **On-behalf-of (OBO)** — for some calls, app can act with the end user's identity, enabling per-user RLS.
@@ -60,6 +63,7 @@ Databricks Apps are **hosted web applications** that run inside the Databricks w
 - `resources:` entries are templated as env vars. Example: a serving-endpoint resource becomes `MY_ENDPOINT_URL`, `MY_ENDPOINT_NAME` etc.
 - Secrets pulled from Databricks Secret Scopes and injected as env at startup.
 - UC objects: `databricks-sdk` clients use injected `DATABRICKS_HOST` + token; tools like the SQL connector for Python or pyspark via Databricks Connect work natively.
+- Apps run with least privilege — resources must already exist before being bound; the app identity gets the specific permissions of each declared resource.
 
 ### Authentication paths
 
@@ -70,7 +74,7 @@ Databricks Apps are **hosted web applications** that run inside the Databricks w
 ### Compute and scaling
 
 - App runs as a managed container with allocated CPU/memory.
-- Autoscaling for some configurations; predominantly single-instance with vertical sizing.
+- **Horizontal scaling (GA)**: run multiple instances behind one URL with zero-downtime deployments; combine with vertical sizing. Keep app state external (Lakebase/UC) so instances are interchangeable.
 - Scale-to-zero supported; cold start a few seconds.
 - Heavy-load apps benefit from higher tier; really heavy compute should run as a Job and the app should orchestrate / display results.
 
@@ -85,7 +89,8 @@ Databricks Apps are **hosted web applications** that run inside the Databricks w
 
 - stdout/stderr captured and shown in workspace UI.
 - App metrics (request rate, latency) available in UI.
-- For deep observability, instrument the app yourself (Datadog, Prometheus push, MLflow tracing for AI calls).
+- **App telemetry (GA)**: declare a telemetry configuration in `app.yaml` to route traces, logs, and metrics via OpenTelemetry to Unity Catalog tables — enables governance and cross-app querying.
+- For additional observability, instrument the app yourself (Datadog, Prometheus push, MLflow tracing for AI calls).
 
 ### Integration patterns
 
@@ -93,6 +98,7 @@ Databricks Apps are **hosted web applications** that run inside the Databricks w
 - **Data entry forms** writing to Lakebase / UC.
 - **Internal admin dashboard** for ops with embedded charts and triggers.
 - **Custom data product portal** for external (account-level viewer-paid) audiences.
+- **Embedded apps**: apps can be iframed into external websites, with workspace OAuth handling authentication in the embedding context.
 
 ### Limits / realities
 
@@ -126,7 +132,7 @@ Databricks Apps are **"managed Heroku-like hosting for web apps, with first-clas
 
 - **Limited runtime customisation.** You pick a framework + manifest; no Dockerfile freedom.
 - **Egress control is account-level.** Network policy changes need admin.
-- **Scaling has limits.** Not built for SaaS-scale concurrent users.
+- **Scaling has limits.** Horizontal scaling (GA) helps, but it's still not a CDN-fronted SaaS host for millions of concurrent users.
 - **Cold start.** Scale-to-zero saves money but hurts first-request latency.
 - **Logs UI is OK, not great.** Self-instrument for deep observability.
 - **Long-running websocket reliability.** Idle timeouts can disconnect.
@@ -142,7 +148,6 @@ Databricks Apps are **"managed Heroku-like hosting for web apps, with first-clas
 ## Sources
 
 - [Databricks Apps docs](https://docs.databricks.com/aws/en/dev-tools/databricks-apps/)
-- [app.yaml reference](https://docs.databricks.com/aws/en/dev-tools/databricks-apps/app-yaml)
 - [App resources](https://docs.databricks.com/aws/en/dev-tools/databricks-apps/resources)
 - [Authentication / OBO](https://docs.databricks.com/aws/en/dev-tools/databricks-apps/auth)
 - [Glossary](../Glossary/glossary.md)

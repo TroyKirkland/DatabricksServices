@@ -23,12 +23,15 @@
 
 <h2 id="l200"><span class="level-badge">L200</span>The product surface</h2>
 <ul>
-<li><strong>Dataset</strong>: named SQL query against UC SQL warehouse.</li>
+<li><strong>Dataset</strong>: named SQL query against UC SQL warehouse, or a UC table/view/metric view; multi-statement queries supported. Metric views first-class; use the <code>MEASURE</code> aggregate; <strong>window measures</strong> GA (rolling/cumulative/semiadditive). <strong>Local metric views</strong> can be scoped to the dashboard without publishing to UC.</li>
+<li><strong>Dataset materialization</strong> (Beta): scheduled pre-compute of dataset results so loads skip the cold query.</li>
+<li><strong>Discover page + domains</strong> (GA): curated browsing organizing assets by business-area domain.</li>
+<li><strong>Custom Calculations</strong>: derived columns applied on top of a dataset without modifying source SQL.</li>
 <li><strong>Widgets</strong>: line/bar/area/pie/scatter/funnel, counter, table, pivot, filter, text.</li>
 <li><strong>Parameters</strong>: bind to SQL via <code>:param</code>; drive cross-filter / drill.</li>
 <li><strong>Pages</strong>: multi-page dashboards.</li>
 <li><strong>Draft vs Publish</strong>: publish freezes viewer copy.</li>
-<li><strong>Genie integration</strong>: link a space for NL follow-ups.</li>
+<li><strong>Genie integration</strong>: link a Genie Agent (formerly Genie Space) for NL follow-ups.</li>
 <li><strong>Subscriptions</strong>: scheduled email PDF/image/link.</li>
 <li><strong>Embedding</strong>: account-level viewers (paid).</li>
 <li><strong>DAB-deployable</strong> assets.</li>
@@ -46,7 +49,8 @@
 
 <h3>Datasets + execution</h3>
 <ul>
-<li>SQL + optional LIMIT; widgets reference datasets; datasets reference UC.</li>
+<li>SQL + optional LIMIT (or UC table/view/metric view); multi-statement queries supported; widgets reference datasets; datasets reference UC.</li>
+<li><strong>Custom Calculations</strong>: add derived columns to a dataset without touching source SQL.</li>
 <li>Publish snapshots SQL; draft edits invisible until republish.</li>
 <li>Large results sampled to widget capacity.</li>
 </ul>
@@ -69,6 +73,7 @@
 <li>Warehouse result cache (query + params + viewer identity).</li>
 <li>Browser/page state (not durable).</li>
 <li>Subscription snapshots (delivered artifact).</li>
+<li>Dataset materialization (Beta): scheduled pre-compute skips the cold first-load query.</li>
 </ul>
 
 <h3>Subscriptions</h3>
@@ -79,7 +84,7 @@
 
 <h3>Genie integration</h3>
 <ul>
-<li>Linked Genie Space gets dashboard context.</li>
+<li>Linked Genie Agent (formerly Genie Space) gets dashboard context.</li>
 <li>Same warehouse.</li>
 </ul>
 
@@ -126,7 +131,7 @@
 
 <h2 id="weak"><span class="level-badge">Weaknesses</span>Where it does not do well</h2>
 <ul>
-<li><strong>First-load cold-start latency.</strong></li>
+<li><strong>First-load cold-start latency.</strong> Dataset materialization (Beta) helps for scheduled pre-compute.</li>
 <li><strong>No deep custom viz.</strong></li>
 <li><strong>Cross-dashboard drill requires URL params.</strong></li>
 <li><strong>Subscriptions static.</strong></li>
@@ -148,6 +153,8 @@
 <li><a href="https://docs.databricks.com/aws/en/dashboards/parameters">Parameters</a></li>
 <li><a href="https://docs.databricks.com/aws/en/dashboards/sharing">Embedding and sharing</a></li>
 <li><a href="https://docs.databricks.com/aws/en/dashboards/subscriptions">Subscriptions</a></li>
+<li><a href="https://docs.databricks.com/en/dashboards/datasets.html">Datasets — types and sources</a></li>
+<li><a href="https://docs.databricks.com/en/metric-views/index.html">Metric Views</a></li>
 <li><a href="../Glossary/glossary.html">Glossary</a></li>
 </ul>
 </body></html>

@@ -13,14 +13,17 @@ Mosaic AI Vector Search is **Databricks' vector database**. You define a vector 
 - **Vector Search endpoint** — the compute serving indexes. Two flavors:
   - **Storage-optimized** — cheap, slower queries; good for large infrequent-query indexes.
   - **Standard** — faster queries, higher cost; for production lookups.
-- **Index** — a UC object over a source Delta table. Two ingestion modes:
+- **Index** — a UC object over a source Delta table. Three index types:
   - **Delta Sync Index** — points at a Delta table; Databricks computes embeddings (calls a configured embedding model endpoint) and keeps the index in sync.
   - **Direct Vector Access Index** — you bring your own embeddings and write them via the SDK.
+  - **Full-Text Search Index** (Beta, storage-optimized endpoints only) — keyword-based BM25 search on text columns without requiring vector embeddings; uses triggered sync only.
 - **Embeddings** — by Databricks (FMAPI embedding models like `databricks-gte-large-en`) or by you (e.g., OpenAI, Cohere). Embedding endpoint can be any Model Serving endpoint that returns vectors.
 - **Query API** — `similarity_search(query_text or vector, k, filters)` returns top-k with scores + selected metadata columns.
+- **`ai_search` retrieval** — the DBSQL `ai_search` function retrieves from a Vector Search index and, now, from [[glossary:Lakebase]] synced tables (Beta) — either source alone or both combined in one call, so RAG retrieval isn't limited to vector indexes.
 - **Filters** — boolean SQL-like expressions over the index's metadata columns: `category="cars" AND price<1000`.
-- **Hybrid** — query both vector + keyword in one call; ranking blended.
+- **Hybrid** — query both vector + keyword in one call; results merged using Reciprocal Rank Fusion (RRF). Hybrid queries capped at 200 results; pure ANN queries up to 10,000.
 - **SDK / REST**: Python (`databricks-vectorsearch`), REST API, supported in LangChain/LangGraph/DSPy.
+- **Performance tip**: service principals deliver up to 100 ms faster per-query latency than personal access tokens in production.
 
 ## Level 300 — Architecture
 
@@ -54,6 +57,7 @@ Query: similarity_search(query, k, filters)
 - **Delta Sync Index, Compute Embeddings**: Databricks reads source rows, calls the embedding endpoint, stores vector + metadata in the index. Best when you don't want to compute embeddings yourself.
 - **Delta Sync Index, Self-Managed Embeddings**: source table already has an embedding column; Databricks just syncs.
 - **Direct Vector Access Index**: not tied to a Delta table; write via SDK. Useful for streaming embeddings from outside Databricks.
+- **Full-Text Search Index** (Beta): pure keyword BM25 index on text columns — no embedding model required. Only on storage-optimized endpoints; triggered sync only. Good for exact/partial term matching where you don't want embedding cost.
 
 ### Sync semantics
 
@@ -72,8 +76,9 @@ Query: similarity_search(query, k, filters)
 
 - Client calls `similarity_search(...)`.
 - Endpoint resolves index, applies metadata filters, runs ANN.
-- Returns top-k with score, ID, and selected metadata columns.
-- Hybrid: runs both vector and keyword search, blends scores by a configurable weight.
+- Returns top-k with score, ID, and selected metadata columns (up to 10,000 results for ANN).
+- Hybrid: runs both vector and keyword search, blends scores using Reciprocal Rank Fusion (RRF); result set capped at 200.
+- `ai_search` (DBSQL): a single call can retrieve from a Vector Search index and from Lakebase synced tables (Beta), fusing results — useful when some retrieval targets live in Lakebase rather than a vector index.
 
 ### Filters
 
@@ -89,10 +94,11 @@ Query: similarity_search(query, k, filters)
 
 ### Performance characteristics
 
-- **Standard endpoint**: tens of ms p50 for small-to-medium indexes; scales with QPS.
-- **Storage-optimized**: cheaper but higher latency (hundreds of ms+).
+- **Standard endpoint**: tens of ms p50 for small-to-medium indexes; scales up to ~320M vectors at 768 dimensions.
+- **Storage-optimized**: handles 1B+ vectors at 768 dimensions; 10–20× faster indexing than standard, but ~250 ms additional query latency. Does not support continuous sync.
 - **Throughput**: scales with endpoint replicas; concurrency limits per endpoint.
 - **Cold start**: standard endpoints are typically warm.
+- **Auth tip**: service principals provide up to 100 ms faster per-query performance compared to personal access tokens; use service principals in production.
 
 ### Cost model
 
@@ -103,11 +109,13 @@ Query: similarity_search(query, k, filters)
 ### Limits / realities
 
 - One embedding model per index.
-- Vector dim fixed at create.
+- Vector dim fixed at create; max embedding dimension is 4096.
 - Source table must be a Delta table on UC (for sync indexes).
 - Filter cardinality has practical limits; very high-cardinality filters can hurt latency.
-- For very large indexes (>100M vectors), think about sharding and pre-aggregating.
-- Multiple indexes per endpoint allowed up to a limit.
+- For large indexes: standard endpoints top out around 320M vectors; storage-optimized handles 1B+.
+- Multiple indexes per endpoint: up to 50 indexes per endpoint.
+- Hybrid search result cap: 200 results (ANN queries can return up to 10,000).
+- Storage-optimized endpoints do not support continuous sync mode.
 
 ### Mental model
 
@@ -133,7 +141,7 @@ Vector Search is **"semantic indexes on UC tables, kept in sync, with metadata f
 - **Recreate on schema/dimension change.** No incremental migration.
 - **Embedding cost dominates large indexes.** Pre-aggregate at index time; cache embeddings.
 - **Filter combinatorics affect performance.** ANN+filter has selectivity-recall trade-offs.
-- **Hybrid weighting is global.** No per-query weight tuning.
+- **Hybrid scoring uses RRF (not configurable per-query).** Reciprocal Rank Fusion blends vector and keyword results; the merge formula isn't tunable per-call. Hybrid results also capped at 200, which can limit recall for broad queries.
 - **Limited reranking.** Bring your own reranker (LLM-as-reranker or cross-encoder) — not native.
 - **No bring-your-own ANN index format.** Internal index format only.
 - **Per-endpoint concurrency caps.** Need multiple endpoints for very high QPS.
@@ -147,7 +155,7 @@ Vector Search is **"semantic indexes on UC tables, kept in sync, with metadata f
 
 ## Sources
 
-- [Vector Search docs](https://docs.databricks.com/aws/en/generative-ai/vector-search)
+- [Vector Search docs](https://docs.databricks.com/en/generative-ai/vector-search) — as of September 14, 2026
 - [Index types and sync](https://docs.databricks.com/aws/en/generative-ai/create-query-vector-search)
 - [Storage-optimized endpoints](https://docs.databricks.com/aws/en/generative-ai/vector-search-storage-optimized)
 - [Hybrid search](https://docs.databricks.com/aws/en/generative-ai/vector-search-hybrid)

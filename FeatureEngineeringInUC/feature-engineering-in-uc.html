@@ -28,6 +28,8 @@
 <li>Python client <code>databricks-feature-engineering</code>: create, log, lookup.</li>
 <li>Training set via <code>fe.create_training_set</code> with point-in-time joins.</li>
 <li>Inference lookup auto or manual via feature serving endpoint.</li>
+<li><strong>Feature Views</strong> (GA Oct 2026, DBR 17.0 ML+): declarative feature definitions; sources: DeltaTableSource, StreamSource (Kafka ~200ms p99), RequestSource; define once, materialise to offline or online stores. Batch, streaming, and request-time features; compliance-profile workspaces enabled mid-Nov 2026.</li>
+<li><strong><code>ai_search</code> over Lakebase synced tables</strong> (Beta): SQL retrieval from Lakebase synced tables, alone or with vector-search sources.</li>
 <li>UC lineage feature → model → endpoint.</li>
 </ul>
 
@@ -54,9 +56,18 @@
 
 <h3>Online tables</h3>
 <ul>
-<li>Lakebase-backed replica.</li>
-<li>CDF sync; updates seconds.</li>
+<li>Backed by <strong>Lakebase Autoscaling</strong> projects (Databricks-managed).</li>
+<li>Three sync modes: triggered (scheduled incremental), continuous (streaming CDF), snapshot (one-time bulk).</li>
+<li>Up to 3 read replicas for HA and load distribution.</li>
 <li>Low-ms read at inference.</li>
+<li><strong>Constraint</strong>: cannot create new endpoints that look up from multiple online feature stores on Lakebase Autoscaling instances; existing ones grandfathered.</li>
+</ul>
+
+<h3>Feature Views (GA)</h3>
+<ul>
+<li>Declarative feature logic: define aggregations and transforms once; framework materialises to offline + online.</li>
+<li>Sources: DeltaTableSource, StreamSource (Kafka, ~200ms p99), RequestSource (request-time scalars).</li>
+<li>Requires DBR 17.0 ML or above / serverless. GA since Oct 2026; compliance-profile workspaces enabled mid-Nov 2026.</li>
 </ul>
 
 <h3>Training-time logging</h3>
@@ -77,12 +88,13 @@
 
 <h3>Limits / realities</h3>
 <ul>
-<li>Lakebase backing cost.</li>
+<li>Lakebase Autoscaling backing cost.</li>
 <li>>1 TB tables need partial publishing.</li>
 <li>PK changes = full re-sync.</li>
 <li>Point-in-time joins are Spark-heavy.</li>
 <li>No native pipeline orchestration; use Jobs + LDP.</li>
 <li>Per-lookup custom transforms aren't built-in.</li>
+<li>Cannot create new endpoints with multiple online feature stores on Lakebase Autoscaling; existing ones grandfathered.</li>
 </ul>
 
 <h3>Mental model</h3>
@@ -118,6 +130,7 @@
 <li><strong>No first-class monitoring dashboard.</strong></li>
 <li><strong>Workspace→UC migration effort.</strong></li>
 <li><strong>Manual staleness tracking.</strong></li>
+<li><strong>Cannot create new multi-online-store endpoints on Lakebase Autoscaling.</strong> Existing grandfathered; new designs must consolidate.</li>
 </ul>
 
 <hr>
@@ -126,6 +139,7 @@
 <ul class="sources">
 <li><a href="https://docs.databricks.com/aws/en/machine-learning/feature-store/">Feature Engineering in UC</a></li>
 <li><a href="https://docs.databricks.com/aws/en/machine-learning/feature-store/online-tables">Online tables</a></li>
+<li><a href="https://docs.databricks.com/aws/en/machine-learning/feature-store/feature-views">Feature Views (GA)</a></li>
 <li><a href="https://docs.databricks.com/aws/en/machine-learning/feature-store/time-series">Point-in-time lookups</a></li>
 <li><a href="https://docs.databricks.com/aws/en/machine-learning/feature-store/feature-serving">Feature serving endpoints</a></li>
 <li><a href="../Glossary/glossary.html">Glossary</a></li>

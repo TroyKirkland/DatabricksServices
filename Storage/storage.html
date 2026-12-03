@@ -35,7 +35,7 @@
 <li><strong>Managed storage root</strong> — default for managed tables/volumes.</li>
 </ul>
 <p><strong>Table flavors:</strong> managed (UC owns lifecycle) · external (UC points at your path) · streaming/MV (pipeline-managed) · foreign (Lakehouse Federation) · share/recipient (Delta Sharing).</p>
-<p><strong>Write APIs:</strong> SQL (<code>INSERT/MERGE/COPY INTO</code>), DataFrame (<code>.write.format("delta")</code>), Auto Loader for incremental, Lakeflow Connect for managed source-to-Delta.</p>
+<p><strong>Write APIs:</strong> SQL (<code>INSERT/MERGE/COPY INTO</code>), DataFrame (<code>.write.format("delta")</code>), Auto Loader for incremental, Lakeflow Connect for managed source-to-Delta. 2026: multi-statement transactions (GA) group statements atomically on managed Delta/Iceberg tables; external Spark clients can create/write managed Delta tables via catalog commits (GA).</p>
 
 <h2 id="l300"><span class="level-badge">L300</span>Architecture</h2>
 <pre><code>           ┌──────────── Unity Catalog ────────────┐
@@ -64,7 +64,7 @@
 </ul>
 <p><strong>Read path:</strong> UC checks permission → short-lived cred → read <code>_last_checkpoint</code> + log tail → snapshot → prune via stats + partitions/cluster → open Parquet → apply DVs + row filters/column masks.</p>
 <p><strong>Write path:</strong> optimistic concurrency. Read version <code>v</code>, attempt commit at <code>v+1</code>; if log file exists, retry on new snapshot. Conflicts at file level, not row level.</p>
-<p><strong>Maintenance:</strong> OPTIMIZE compacts; liquid clustering routes writes; DVs soft-delete; VACUUM physically removes past retention; Predictive Optimization runs OPTIMIZE/VACUUM automatically on UC managed tables.</p>
+<p><strong>Maintenance:</strong> OPTIMIZE compacts; liquid clustering routes writes; DVs soft-delete; VACUUM physically removes past retention; Predictive Optimization runs OPTIMIZE/VACUUM/ANALYZE automatically on UC managed tables.</p>
 <p><strong>Governance overlay:</strong> UC injects row filters / column masks into the logical plan before files are read — engines can't bypass. Audit/lineage in <code>system.*</code>.</p>
 
 <h2 id="l400"><span class="level-badge">L400</span>Deep internals</h2>
@@ -96,7 +96,9 @@
 
 <h3>File layout</h3>
 <ul>
-<li><strong>Liquid clustering</strong> is the modern default. Add/remove cluster columns = metadata-only.</li>
+<li><strong>Liquid clustering</strong> is the modern default. Add/remove cluster columns = metadata-only. GA for Delta (DBR 15.4+); public preview for Iceberg (DBR 16.4+).</li>
+<li><strong>Hierarchical clustering</strong> (DBR 17.1+) — columns in priority order; lower-cardinality columns first maximize data skipping.</li>
+<li><strong>Partial reclustering with predicates</strong> (DBR 18.1+) — <code>OPTIMIZE tbl FULL WHERE &lt;predicate&gt;</code> targets a subset without reclustering the full table.</li>
 <li><code>PARTITIONED BY</code> is legacy except for: bounded low cardinality, partition-level ops, external Iceberg reader compatibility.</li>
 <li>Target file size 128MB–1GB. OPTIMIZE defaults ~1GB; lower for interactive selectivity.</li>
 <li>Stats on first <code>delta.dataSkippingNumIndexedCols=32</code> cols — reorder hot predicates first or raise the limit.</li>
@@ -107,6 +109,8 @@
 <li>Roaring bitmap files referenced by <code>Add.deletionVector</code>.</li>
 <li>Mark-on-read; Photon applies natively. External readers need V3+ or UniForm positional-delete mapping.</li>
 <li>Net win for sparse deletes; periodic OPTIMIZE rewrites to keep DV count bounded.</li>
+<li><code>REORG TABLE tbl APPLY (PURGE)</code> physically rewrites files containing DV-flagged rows; use <code>spark.databricks.delta.reorg.purgeMode=rows</code> for targeted large-table purges.</li>
+<li>On Iceberg v3 tables (DBR 18.0+), deletion vectors are included by default.</li>
 </ul>
 
 <h3>Column mapping & type widening</h3>
@@ -123,15 +127,15 @@
 
 <h3>Predictive Optimization</h3>
 <ul>
-<li>UC <strong>managed</strong> tables only.</li>
-<li>Service decides OPTIMIZE/VACUUM cadence from small-file count, write rate, queries. Beats naive nightly cron by skipping no-ops.</li>
-<li>External + HMS tables = your problem.</li>
+<li>UC <strong>managed</strong> tables only (Delta and Iceberg). External tables, OpenSharing recipient tables, HMS tables = your problem.</li>
+<li>Automates OPTIMIZE / VACUUM / <strong>ANALYZE</strong> (stats collection) based on small-file count, write rate, query patterns. Beats naive nightly cron by skipping no-ops.</li>
+<li>Enabled by default for accounts created on or after November 11, 2024; existing accounts being gradually rolled out.</li>
 </ul>
 
 <h3>UniForm</h3>
 <ul>
-<li>One Parquet directory, multiple metadata layers (Delta + Iceberg, optionally Hudi), generated atomically each commit.</li>
-<li>Non-Databricks engines read as Iceberg with no copy.</li>
+<li>One Parquet directory, two metadata layers: Delta <code>_delta_log/</code> + Iceberg <code>metadata/</code> generated asynchronously each commit. (Hudi was removed; Iceberg is the only supported external format.)</li>
+<li>Non-Databricks engines (BigQuery, Athena, Redshift, Trino, OSS Spark) read as Iceberg with no copy. OpenSharing recipients can also read via the Iceberg REST Catalog API (public preview).</li>
 <li>Trade-off: small per-commit metadata cost; some Delta features (DV configs, column-mapping name mode) limit external reader visibility.</li>
 </ul>
 
@@ -139,6 +143,7 @@
 <ul>
 <li>Non-tabular escape hatch. Same permission model as tables. Path <code>/Volumes/cat/sch/vol/...</code>.</li>
 <li>Use for: model artifacts, RAG sources, raw drops before Auto Loader, init scripts, JARs.</li>
+<li>Files API 3.0 (Beta, 2026): multipart uploads over 5,000 MiB + conditional ops; volume files editable in the workspace file editor (GA 2026).</li>
 <li><strong>Not</strong> a substitute for tables — no ACID, no stats-based pruning.</li>
 </ul>
 
@@ -200,6 +205,7 @@
 <li><a href="https://github.com/delta-io/delta/blob/master/PROTOCOL.md">Delta protocol spec</a></li>
 <li><a href="https://docs.databricks.com/aws/en/data-governance/unity-catalog/">Unity Catalog</a></li>
 <li><a href="https://docs.databricks.com/aws/en/tables/managed">Managed vs external tables</a></li>
+<li><a href="https://docs.databricks.com/aws/en/transactions/">Multi-statement transactions</a></li>
 <li><a href="https://docs.databricks.com/aws/en/volumes/">UC Volumes</a></li>
 <li><a href="https://docs.databricks.com/aws/en/connect/unity-catalog/external-locations">External locations</a></li>
 <li><a href="https://docs.databricks.com/aws/en/delta/clustering">Liquid clustering</a></li>
@@ -207,6 +213,7 @@
 <li><a href="https://docs.databricks.com/aws/en/optimizations/predictive-optimization">Predictive Optimization</a></li>
 <li><a href="https://docs.databricks.com/aws/en/delta/uniform">UniForm</a></li>
 <li><a href="https://docs.databricks.com/aws/en/delta-sharing/">Delta Sharing</a></li>
+<li><a href="https://docs.databricks.com/aws/en/release-notes/runtime/18.html">DBR 18 LTS release notes</a></li>
 <li>Companion docs: <a href="../DeltaLake/delta-lake.html">Delta Lake</a> · <a href="../UCVolumes/uc-volumes.html">UC Volumes</a> · <a href="../UnityCatalog/unity-catalog.html">Unity Catalog</a> · <a href="../AutoLoader/auto-loader.html">Auto Loader</a> · <a href="../DeltaSharing/delta-sharing.html">Delta Sharing</a></li>
 <li><a href="../Glossary/glossary.html">Glossary</a></li>
 </ul>

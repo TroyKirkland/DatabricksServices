@@ -14,9 +14,13 @@ Three things to remember at L100:
 
 **Connector families:**
 
-- **SaaS connectors** (API-driven): Salesforce, Workday, ServiceNow, HubSpot, Jira, Google Analytics, NetSuite, etc.
-- **Database connectors** (CDC-driven): SQL Server, PostgreSQL, MySQL, Oracle.
-- **File/community**: Auto Loader for cloud object storage, plus open-source community connectors for anything not covered.
+- **SaaS connectors** (API-driven): Salesforce, Workday, ServiceNow, HubSpot, Jira, Google Analytics, NetSuite, plus a large 2026 wave (mostly Beta) — Shopify, Zoho CRM, QuickBooks, Xero, PayPal, Asana, GitLab, Azure DevOps, Productboard, SurveyMonkey, Oracle Eloqua, and more.
+- **Security & audit-log connectors** (Beta, 2026): Microsoft Entra ID, Microsoft 365 Unified Audit Logs, Microsoft Graph Logs, Okta System Logs, CrowdStrike Falcon Event Stream, Akamai WAF, 1Password Event Logs, Box Audit Logs, Google Workspace, Workday Activity Logging. A deliberate push into SIEM / security-telemetry ingestion.
+- **Database connectors** (CDC-driven): SQL Server, PostgreSQL, MySQL, Oracle. **MySQL now has an integrated CDC pipeline (GA, Oct 2026)** that ingests change data in a single pipeline with no separate gateway to operate.
+- **File source connectors**: Google Drive, SharePoint, and enterprise file storage. These do not use CDC; they ingest files directly into streaming tables.
+- **Query-based connectors**: direct database querying without CDC configuration; no gateway or change log required. Useful for sources where CDC is unavailable or unnecessary.
+- **Streaming connectors**: RabbitMQ and other event streaming sources.
+- **Community connectors**: open-source, community-built options for sources not covered by managed connectors.
 
 **Core objects you create:**
 
@@ -49,7 +53,7 @@ Source DB ──► Ingestion Gateway ──► UC Staging Volume ──► Inge
 
 - **SQL Server**: prefers **Change Tracking** if a primary key exists (lighter source load, row-level only); falls back to **CDC** (heavier, but column-level history, no PK required). If both are enabled, Change Tracking wins.
 - **PostgreSQL**: logical replication slots + WAL.
-- **MySQL**: binlog (row-based).
+- **MySQL**: binlog (row-based). Also offers an **integrated CDC pipeline** (GA Oct 2026) that folds gateway + apply into a single pipeline — no separate gateway to size or keep running.
 - **Oracle**: LogMiner / redo logs.
 
 **Schema evolution**: new columns and new tables are picked up automatically. Data-type changes and column renames are **not** auto-handled — they require pipeline reset for the affected table.
@@ -78,6 +82,7 @@ This is where the architecture earns its keep. Specifics drawn from current docs
 - A UC Volume (non-tabular storage) sits between gateway and apply. Files are written as serialized change events (Avro/JSON-style payloads with op type, before/after images where available, and the source LSN).
 - The volume is the **system of record between the two pipelines** — it's how the apply side can be reset and replayed without touching the source. If you need to fully reset a destination table, you re-snapshot from source; if you need to recompute downstream of staging, you replay from the volume.
 - Encrypted by the underlying cloud KMS; lives in *your* storage. Staging catalog/schema can differ from destination.
+- Staging data is **automatically purged after 30 days**. The apply-side replay window is bounded by this retention. For audit-grade event history, land changes into a separate Delta CDF table downstream rather than relying on staging replay.
 
 ### Apply side (`APPLY CHANGES INTO`)
 
@@ -133,19 +138,19 @@ These are real limitations to design around even when Lakeflow Connect *is* the 
 - **Outage recovery is bounded by source log retention.** If the gateway is down longer than SQL Server CDC retention / PG slot retention / MySQL binlog retention, you've lost replay capability and must re-snapshot. Plan retention windows defensively (24–72h is common).
 - **Observability spans two pipelines.** Gateway and ingestion pipeline have separate event logs, separate runs, separate failures. Correlating "why didn't this row land" across both is more work than a single-pipeline tool. Lineage is good; root-causing is mediocre.
 - **No per-row transform or filter hook during ingest.** You can't run a UDF, hash a column, drop a PII field, or filter rows mid-flight. All cleanup happens downstream.
-- **Connector breadth still growing.** Big-name SaaS sources are covered, but the long tail (many marketing, finance, vertical-specific SaaS apps) isn't. Check the supported list before scoping; don't assume.
+- **Connector breadth still growing, but much is Beta.** The 2026 wave added a lot — security/audit-log sources (Entra ID, Okta, CrowdStrike, M365) and finance/business apps (Shopify, QuickBooks, Xero) — yet many new connectors are **Beta**. Check status, not just presence, before scoping production on one.
 - **Cost predictability is mediocre.** Serverless DLT pricing on high-volume CDC streams can surprise. The gateway adds a fixed-ish classic DBU floor on top. Model both before committing.
 - **Networking for on-prem sources is on you.** Direct Connect / ExpressRoute / Site-to-Site VPN / Private Link setup, firewall rules, and DNS are customer responsibilities. Lakeflow Connect won't tunnel for you.
-- **Limited replay/time-travel within staging.** You can replay the apply side from staging, but staging isn't an infinite event log — retention is bounded. For audit-grade event history, land changes into a separate Delta CDF table downstream.
+- **Limited replay/time-travel within staging.** You can replay the apply side from staging, but staging data is automatically purged after 30 days. The 30-day window is the hard bound on the apply-side replay window. For audit-grade event history, land changes into a separate Delta CDF table downstream.
 
 ---
 
 ## Sources
 
 - [Managed connectors in Lakeflow Connect (AWS docs)](https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/)
+- [Database connectors (CDC) overview — gateway/staging architecture](https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/cdc-overview)
 - [Ingest data from SQL Server (AWS docs)](https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/sql-server)
 - [Ingest data from SQL Server — pipeline reference](https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/sql-server-pipeline)
-- [Database connectors overview (GCP docs)](https://docs.databricks.com/gcp/en/ingestion/lakeflow-connect/cdc-overview)
 - [Lakeflow Connect: SQL Server connector blog](https://www.databricks.com/blog/lakeflow-connect-efficient-and-easy-data-ingestion-using-sql-server-connector)
 - [Lakeflow Connect product page](https://www.databricks.com/product/data-engineering/lakeflow-connect)
 - [What is Lakeflow Connect? (Azure docs)](https://learn.microsoft.com/en-us/azure/databricks/ingestion/overview)

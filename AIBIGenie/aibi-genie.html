@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><title>AI/BI Genie — L100 to L400</title><link rel="stylesheet" href="../_style.css"></head><body>
 <h1>AI/BI Genie</h1>
+<blockquote><strong>Rebrand (2026):</strong> Three components: <strong>Genie Agents</strong> (formerly Genie Spaces — the config unit); <strong>Genie One</strong> (end-user NL interface, incl. mobile); <strong>Genie Code</strong> (developer AI assistant, separate). API paths still use <code>/genie/spaces/</code>. Shared context layer: <a href="../GenieOntology/genie-ontology.html">Genie Ontology</a> (GA Nov 9, 2026). <em>Updated 2026-12-03.</em></blockquote>
 
 <div class="toc"><h4>Contents</h4><ul>
 <li><a href="#l100">L100 — What it is</a></li>
@@ -13,46 +14,68 @@
 </ul></div>
 
 <h2 id="l100"><span class="level-badge">L100</span>What it is</h2>
-<p>Genie is the <strong>natural-language interface to SQL data</strong>. Define a Genie Space (bounded UC tables + instructions + example queries); users ask in English; Genie generates SQL, executes on a warehouse, returns results + charts.</p>
+<p>Genie is the <strong>natural-language interface to SQL data</strong>. Data teams configure <strong>Genie Agents</strong> (bounded UC tables + instructions + example queries + metric views); end users interact via <strong>Genie One</strong> (browser, desktop, mobile, Slack, Teams, third-party assistants); grounded by <strong>Genie Ontology</strong>; Genie generates SQL, executes on a warehouse, returns results + charts.</p>
 <ul>
-<li><strong>NL → SQL</strong>, scoped to a curated space.</li>
+<li><strong>NL → SQL</strong>, scoped to a curated agent.</li>
 <li><strong>Curated, not "ask anything".</strong></li>
 <li><strong>Self-serve analytics</strong> without SQL knowledge.</li>
+<li>Genie One + Agents free through Jan 31, 2027; Genie Code (developer AI) pay-as-you-go from July 8, 2026; Genie Code CLI <strong>GA</strong> (Nov 18, 2026) shares one Genie Code budget; Unity Gateway budgets support daily per-user thresholds.</li>
 </ul>
 
 <h2 id="l200"><span class="level-badge">L200</span>The product surface</h2>
 <ul>
-<li><strong>Genie Space</strong>: name + warehouse + UC tables/views + instructions + example query pairs + trusted assets.</li>
+<li><strong>Genie Agent</strong> (formerly Genie Space): name + warehouse + UC tables/views + metric views + instructions + example query pairs + trusted assets.</li>
 <li><strong>Instructions</strong>: column definitions, business rules, avoidances.</li>
 <li><strong>Example queries</strong>: few-shot NL/SQL pairs.</li>
 <li><strong>Trusted assets</strong>: certified SQL Genie can reuse.</li>
-<li><strong>Conversation</strong>: multi-turn thread.</li>
-<li><strong>Conversation API</strong> for embedding.</li>
+<li><strong>Metric Views</strong>: UC semantic-layer metrics; improves KPI accuracy.</li>
+<li><strong>Genie One</strong>: end-user conversational interface (browser + iOS/Android mobile). Account-only user access (Beta) — reach account-level Genie One without a workspace assignment. Genie visualizations in Slack (Public Preview) — charts as images in Slack replies.</li>
+<li><strong>Genie One clients</strong>: desktop app (macOS; Windows Beta), Chrome new-tab extension (Beta), workspace instructions by group.</li>
+<li><strong>Slack + Teams apps</strong> (GA, Nov 9, 2026): Teams visualizations (PP); in-thread tool approvals (PP).</li>
+<li><strong>Third-party assistants</strong>: Genie plugin for ChatGPT, connector for Claude, plugin for Cursor &rarr; Genie One via MCP; ingress policies can allow ChatGPT/Claude as partner platforms.</li>
+<li><strong>Genie Ontology</strong> (GA): learned snippets + UC semantics (metric views, Domains, Pages, certification). See <a href="../GenieOntology/genie-ontology.html">Genie Ontology</a>.</li>
+<li><strong>Genie Search</strong> (GA): Drive, Jira, Confluence, Workday (SharePoint Beta) for Genie One, source ACLs enforced.</li>
+<li><strong>External knowledge sources</strong> (Beta): Power BI measures &rarr; snippets.</li>
+<li><strong>Genie ZeroOps</strong> (Beta): monitors jobs/pipelines/tables, proposes fixes.</li>
+<li><strong>No-code agents</strong>: KA + Supervisor Agent legacy (Oct 2026); Genie Agents is the recommended no-code path.</li>
+<li><strong>Genie One MCP server</strong> (GA): Genie exposed as an MCP service in Unity Gateway, UC permissions enforced per request; older beta endpoint sunsets Oct 31, 2026.</li>
+<li><strong>Genie App Builder</strong> (Beta): build governed apps from NL prompts in an App Space that scales to zero.</li>
+<li><strong>Chat mode API</strong>: <code>start-conversation</code> + <code>send-message</code>; returns SQL, results, chart proposal.</li>
+<li><strong>Agent mode API</strong>: stream reasoning + SQL; final report with citations.</li>
 <li>Permissions: VIEW/EDIT/MANAGE.</li>
-<li>Dashboards can launch a Genie space pre-loaded with context.</li>
+<li>Dashboards can launch a Genie Agent pre-loaded with context.</li>
 </ul>
 
 <h2 id="l300"><span class="level-badge">L300</span>Architecture</h2>
-<pre><code>User question ──► [Genie LLM]
-                      │  context: tables/views, instructions, examples, trusted assets
-                      ▼
-                 Generated SQL  →  [SQL Warehouse]  →  Result + chart proposal</code></pre>
-<p>Databricks-hosted FM. Generated SQL shown + editable. Warehouse runs with user identity → UC policies apply. Trust score per response.</p>
+<pre><code>Genie One (user) ──► [Genie LLM] ◄── Genie Ontology (snippets · Pages · Domains · certified; OntoRank, per-user ACLs)
+                          │  context: tables/views, metric views, instructions, examples, trusted assets
+                          ▼
+                     Generated SQL  →  [SQL Warehouse]  →  Result + chart proposal</code></pre>
+<p>Databricks-hosted FM (model managed by Databricks). Generated SQL shown + editable. Warehouse runs with user identity → UC policies apply. Trust score per response.</p>
 
 <h2 id="l400"><span class="level-badge">L400</span>Deep internals</h2>
 
-<h3>Space = trust boundary</h3>
+<h3>Agent = trust boundary</h3>
 <ul>
-<li>Tables/views in the space are Genie's universe.</li>
+<li>Tables/views/metric views in the agent are Genie's universe.</li>
 <li>Instructions injected in prompt; prose quality matters.</li>
 <li>5–20 example pairs is the sweet spot.</li>
 <li>Trusted assets preferred over fresh generation.</li>
+<li>Metric views give Genie pre-defined measure semantics; prefer over raw fact tables for KPI questions.</li>
+</ul>
+
+<h3>Genie Ontology in the loop</h3>
+<ul>
+<li>Retrieves snippets + modeled knowledge ranked by OntoRank before planning SQL.</li>
+<li>Pages beat learned knowledge and are cited; drafts are used only in the owner's chats.</li>
+<li>Unresolved conflicts lead to a clarifying question.</li>
+<li>Agent bounds <em>what data</em>; ontology improves <em>interpretation</em>.</li>
 </ul>
 
 <h3>Generation pipeline</h3>
 <ul>
 <li>Parse question + history.</li>
-<li>Resolve entities against schemas + instructions.</li>
+<li>Resolve entities against schemas + instructions + Genie Ontology.</li>
 <li>Plan: certified asset reuse → modify → fresh generation.</li>
 <li>Validate via dry-run.</li>
 <li>Execute with user identity.</li>
@@ -80,16 +103,16 @@
 <li>Follow-up resolution is heuristic.</li>
 </ul>
 
-<h3>Conversation API</h3>
+<h3>Conversation API (Chat mode + Agent mode)</h3>
 <ul>
-<li><code>start-conversation</code> + <code>send-message</code>.</li>
-<li>Returns generated SQL, query ID, results, chart proposal.</li>
+<li><strong>Chat mode</strong>: <code>POST /api/2.0/genie/spaces/{space_id}/start-conversation</code> + <code>send-message</code>. Returns SQL, query ID, results, chart proposal. Paths still use <code>spaces</code> resource name.</li>
+<li><strong>Agent mode</strong>: stream reasoning + SQL results; final report with citations. Newer, for agentic apps.</li>
 </ul>
 
 <h3>Curation lifecycle</h3>
 <ul>
 <li>Monitor thumbs-down → add examples / instructions → promote good queries to trusted assets.</li>
-<li>Quality is continuous curation, not setup.</li>
+<li>An agent is never "done" — quality is continuous curation, not setup.</li>
 </ul>
 
 <h3>Limits / realities</h3>
@@ -102,20 +125,20 @@
 </ul>
 
 <h3>Mental model</h3>
-<p><strong>"NL → SQL bounded by curation."</strong> The product is the Space + instructions + certified queries, not the model.</p>
+<p><strong>"NL → SQL bounded by curation."</strong> The product is the Agent + instructions + metric views + certified queries, not the model.</p>
 
 <hr>
 
 <h2 id="anti"><span class="level-badge">Anti-patterns</span>Where you should not use Genie</h2>
 <ul>
-<li><strong>Ask-anything sprawling space.</strong> Build domain spaces.</li>
+<li><strong>Ask-anything sprawling agent.</strong> Build domain-focused agents.</li>
 <li><strong>Replace dashboards entirely.</strong> Complement, don't replace.</li>
 <li><strong>DBA tool.</strong> Not for DDL.</li>
 <li><strong>Real-time decisions.</strong> Multi-second latency.</li>
 <li><strong>Behind a customer app expecting deterministic SQL.</strong></li>
 <li><strong>Uncurated data.</strong></li>
-<li><strong>No steward.</strong> Spaces rot.</li>
-<li><strong>Cross-space federation.</strong></li>
+<li><strong>No steward.</strong> Agents rot.</li>
+<li><strong>Cross-agent federation.</strong></li>
 <li><strong>Compliance-grade auditing via NL.</strong></li>
 <li><strong>Long-form analytical reports.</strong> Use notebooks/AI functions.</li>
 </ul>
@@ -132,6 +155,7 @@
 <li><strong>Opaque per-question cost at scale.</strong></li>
 <li><strong>Basic chart proposals.</strong></li>
 <li><strong>Underlying model evolves.</strong></li>
+<li><strong>Ontology = second tuning surface</strong>: wrong learned snippets aren't editable; override with Pages.</li>
 <li><strong>No native A/B of instruction changes.</strong></li>
 <li><strong>Cryptic column names defeat it.</strong></li>
 </ul>
@@ -140,10 +164,13 @@
 
 <h2 id="sources">Sources</h2>
 <ul class="sources">
-<li><a href="https://docs.databricks.com/aws/en/genie/">Genie docs</a></li>
-<li><a href="https://docs.databricks.com/api/workspace/genie">Conversation API</a></li>
+<li><a href="https://docs.databricks.com/en/genie/index.html">Genie product family overview</a></li>
+<li><a href="https://docs.databricks.com/en/genie/conversation-api.html">Conversation API — Chat mode and Agent mode</a></li>
 <li><a href="https://docs.databricks.com/aws/en/genie/trusted-assets">Trusted assets</a></li>
-<li><a href="https://www.databricks.com/product/machine-learning/mosaic-ai">Mosaic AI FMs</a></li>
+<li><a href="https://docs.databricks.com/en/metric-views/index.html">Metric Views</a></li>
+<li><a href="https://docs.databricks.com/aws/en/genie/genie-ontology">Genie Ontology docs</a> &middot; <a href="https://www.databricks.com/blog/announcing-ga-genie-ontology">GA announcement</a></li>
+<li><a href="https://docs.databricks.com/aws/en/release-notes/product/2026/november">Release notes &mdash; November 2026</a></li>
+<li><a href="../GenieOntology/genie-ontology.html">Genie Ontology (this doc set)</a></li>
 <li><a href="../Glossary/glossary.html">Glossary</a></li>
 </ul>
 </body></html>

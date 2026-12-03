@@ -29,6 +29,9 @@
 <li><strong>Read</strong>: D2D = foreign catalog in UC; D2O = OSS library.</li>
 <li><strong>CDF</strong>: shareable; recipients read via <code>table_changes</code>.</li>
 <li><strong>Pushdown</strong>: partition filters and predicates limit URL signing.</li>
+<li><strong>Share federated data</strong>: add Lakehouse-Federation tables to shares without copy — foreign Delta (OneLake/HMS/Glue, GA), foreign Iceberg incl. external Iceberg clients (GA), foreign schemas/tables (GA). Materialization costs compute + storage.</li>
+<li><strong>Metric views in shares</strong> (GA): query with <code>MEASURE(...)</code> on serverless.</li>
+<li><strong>Email recipient invites</strong> (Beta): D2O recipients invited by email get an activation link, not a raw credential.</li>
 </ul>
 
 <h2 id="l300"><span class="level-badge">L300</span>Architecture</h2>
@@ -144,6 +147,7 @@
 <li><a href="https://github.com/delta-io/delta-sharing/blob/main/PROTOCOL.md">Protocol spec</a></li>
 <li><a href="https://docs.databricks.com/aws/en/data-sharing/share-data-databricks">D2D vs D2O</a></li>
 <li><a href="https://docs.databricks.com/aws/en/data-sharing/share-cdf">Sharing CDF</a></li>
+<li><a href="https://docs.databricks.com/aws/en/data-sharing/create-share">Share federated data</a></li>
 <li><a href="../Glossary/glossary.html">Glossary</a></li>
 </ul>
 </body></html>
