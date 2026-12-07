@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Genie: Conversations with your data, amplified by the Databricks Platform</title>
+<style>
+  :root {
+    --red: #FF3621;
+    --navy: #1B3139;
+    --navy-2: #2A4550;
+    --oat: #F9F7F4;
+    --oat-2: #EEEDE9;
+    --ink: #1B3139;
+    --muted: #5A6F77;
+    --line: #DCE0E2;
+    --u: #FF3621;   /* Understood */
+    --c: #00A972;   /* Complete */
+    --t: #2272B4;   /* Trusted */
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--oat);
+    line-height: 1.55;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+
+  /* Hero */
+  header {
+    background: var(--navy);
+    color: #fff;
+    padding: 56px 0 48px;
+    border-bottom: 6px solid var(--red);
+  }
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--red);
+    margin-bottom: 14px;
+  }
+  header h1 { font-size: 44px; line-height: 1.1; margin: 0 0 16px; font-weight: 700; }
+  header h1 span { color: var(--red); }
+  header p.lede { font-size: 19px; max-width: 760px; color: #D5DEE1; margin: 0; }
+
+  section { padding: 44px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: none; }
+  h2 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    color: var(--muted);
+    margin: 0 0 18px;
+  }
+  h3 { margin: 0 0 8px; font-size: 20px; }
+
+  /* Position quote */
+  .position {
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 0;
+  }
+  .position .g { color: var(--red); }
+
+  .problem { font-size: 17px; max-width: 820px; margin: 0; }
+
+  /* Stack diagram */
+  .stack { display: grid; gap: 14px; margin-top: 8px; }
+  .genie-bar {
+    background: var(--red);
+    color: #fff;
+    border-radius: 10px;
+    padding: 22px 26px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .genie-bar strong { font-size: 24px; }
+  .genie-bar span { font-size: 15px; opacity: .95; }
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .pillar {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-top: 6px solid var(--accent);
+    border-radius: 10px;
+    padding: 22px 22px 18px;
+    display: flex;
+    flex-direction: column;
+  }
+  .pillar .tag {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .pillar h3 { font-size: 26px; }
+  .pillar .gives { margin: 0 0 14px; }
+  .pillar .without {
+    background: var(--oat);
+    border-left: 3px solid var(--accent);
+    padding: 10px 12px;
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0 0 16px;
+    border-radius: 0 6px 6px 0;
+  }
+  .pillar .without b { color: var(--ink); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+  .chip {
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--navy);
+    color: #fff;
+  }
+  .platform-bar {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 10px;
+    padding: 14px 26px;
+    text-align: center;
+    font-size: 14px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  /* Detail list */
+  .detail { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .detail div { border-left: 3px solid var(--accent); padding-left: 16px; }
+  .detail p { margin: 0 0 10px; font-size: 15px; }
+  .detail b { color: var(--ink); }
+
+  /* Audience + metrics */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 22px 24px;
+  }
+  .card ul { margin: 0; padding-left: 18px; }
+  .card li { margin-bottom: 8px; }
+
+  /* Elevator */
+  .elevator {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 12px;
+    padding: 30px 34px;
+    font-size: 19px;
+    line-height: 1.6;
+    position: relative;
+  }
+  .elevator::before {
+    content: "30 seconds";
+    position: absolute;
+    top: -12px;
+    left: 30px;
+    background: var(--red);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+  .elevator em { color: var(--red); font-style: normal; font-weight: 700; }
+
+  /* Story */
+  .story-intro { font-size: 17px; max-width: 820px; margin: 0 0 28px; }
+  .story-intro b { color: var(--red); }
+  .scenario {
+    display: inline-block;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 15px;
+    margin-bottom: 30px;
+  }
+  .scenario b { color: var(--navy); }
+  .chapters { position: relative; }
+  .chapters::before {
+    content: "";
+    position: absolute;
+    left: 21px; top: 10px; bottom: 10px;
+    width: 2px;
+    background: var(--line);
+  }
+  .chapter {
+    position: relative;
+    display: grid;
+    grid-template-columns: 44px 1fr 210px;
+    gap: 22px;
+    margin-bottom: 26px;
+  }
+  .chapter .num {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; z-index: 1;
+    box-shadow: 0 0 0 5px var(--oat);
+  }
+  .chapter .body {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 20px 22px;
+  }
+  .chapter .lead {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .chapter h3 { font-size: 22px; margin-bottom: 10px; }
+  .chapter p.what { margin: 0 0 14px; }
+  .convo { display: grid; gap: 8px; margin-bottom: 12px; }
+  .bubble {
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 14.5px;
+    max-width: 92%;
+  }
+  .bubble.q { background: var(--oat-2); justify-self: end; border-bottom-right-radius: 3px; }
+  .bubble.a { background: var(--navy); color: #fff; border-bottom-left-radius: 3px; }
+  .bubble.a::before {
+    content: "Genie";
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 2px;
+  }
+  .bubble.sys { background: #F1F1EF; color: var(--muted); border: 1px dashed #C9CFD2; border-bottom-left-radius: 3px; }
+  .bubble.sys::before {
+    content: "Analytics request queue";
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #8A9AA0;
+    margin-bottom: 2px;
+  }
+  .bubble.a.push::before { content: "Genie · proactive alert"; }
+  .unlock {
+    font-size: 14px;
+    color: var(--muted);
+    border-top: 1px dashed var(--line);
+    padding-top: 10px;
+    margin: 0;
+  }
+  .unlock b { color: var(--accent); }
+  .ministack { display: flex; flex-direction: column; gap: 4px; align-self: center; }
+  .ministack div {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 5px;
+    border: 1px dashed var(--line);
+    color: #B5BFC3;
+    background: transparent;
+  }
+  .ministack div.on { border: 1px solid transparent; background: var(--layer); color: #fff; opacity: .55; }
+  .ministack div.new { opacity: 1; box-shadow: 0 0 0 2px var(--oat), 0 0 0 4px var(--layer); }
+  .finale {
+    margin-top: 10px;
+    margin-left: 66px;
+    background: var(--red);
+    color: #fff;
+    border-radius: 10px;
+    padding: 22px 26px;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+  .finale b { font-size: 20px; display: block; margin-bottom: 4px; }
+
+  .arch {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+  }
+  .arch svg { width: 100%; height: auto; display: block; }
+  .arch-notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 18px; }
+  .arch-notes div { border-left: 3px solid var(--accent); padding-left: 14px; font-size: 14.5px; }
+
+  /* View toggle + acts */
+  .story-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 18px; }
+  .story-head h2 { margin: 0; }
+  .view-toggle { display: inline-flex; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 3px; flex-shrink: 0; }
+  .view-toggle button {
+    font: inherit; font-size: 13px; font-weight: 700;
+    border: 0; background: transparent; color: var(--muted);
+    padding: 7px 16px; border-radius: 999px; cursor: pointer;
+  }
+  .view-toggle button.active { background: var(--navy); color: #fff; }
+  .story-only { display: none; }
+  body.view-story .story-only { display: flex; }
+  .act {
+    position: relative;
+    align-items: baseline;
+    gap: 12px;
+    margin: 34px 0 18px 66px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--accent);
+  }
+  .act::before {
+    content: "";
+    position: absolute;
+    left: -52px; top: 4px;
+    width: 18px; height: 18px;
+    border-radius: 4px;
+    background: var(--accent);
+    transform: rotate(45deg);
+    box-shadow: 0 0 0 5px var(--oat);
+  }
+  .act-num { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  .act-name { font-size: 24px; font-weight: 700; color: var(--accent); }
+  .act-sub { font-size: 15px; color: var(--muted); }
+
+  /* "You might call this" synonyms block */
+  .aka {
+    margin-top: 14px;
+    background: var(--oat);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .aka-label {
+    font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 8px;
+  }
+  .aka-terms { display: flex; flex-wrap: wrap; gap: 6px; }
+  .aka-terms span {
+    font-size: 12.5px; font-weight: 600;
+    padding: 3px 10px; border-radius: 999px;
+    background: #fff; border: 1px solid var(--line); color: var(--ink);
+  }
+
+  @media print { .view-toggle { display: none; } }
+
+  .chapter h3 .hl { color: var(--accent); }
+  .chapter h3 { line-height: 1.3; }
+
+  /* ---------- Slideshow ---------- */
+  .present-btn {
+    position: fixed; right: 22px; bottom: 22px; z-index: 50;
+    background: var(--red); color: #fff; border: 0; border-radius: 999px;
+    padding: 12px 20px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 6px 18px rgba(27,49,57,.25);
+  }
+  .present-btn:hover { filter: brightness(1.05); }
+  .present-btn kbd { font: inherit; font-size: 11px; opacity: .8; border: 1px solid rgba(255,255,255,.5); border-radius: 4px; padding: 0 5px; margin-left: 6px; }
+  #deck { position: fixed; inset: 0; z-index: 100; background: #0E1E24; display: none; cursor: default; }
+  body.presenting { overflow: hidden; }
+  body.presenting #deck { display: block; }
+  body.presenting .present-btn { display: none; }
+  #deck .stage {
+    position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px;
+    background: var(--oat); overflow: hidden; border-radius: 6px;
+  }
+  #deck .stage.navy { background: var(--navy); }
+  #deck .slide-inner { position: absolute; left: 50%; top: 422px; width: 1100px; }
+  #deck .slide-inner.fade { animation: deckFade .28s ease-out; }
+  @keyframes deckFade { from { opacity: 0; } to { opacity: 1; } }
+  #deck .slide-inner > section { padding: 0; border: 0; }
+  #deck .slide-inner header { padding: 0; border: 0; background: transparent; }
+  #deck .slide-inner header .wrap { padding: 0; }
+  #deck .slide-inner .chapter { margin-bottom: 0; }
+  #deck .slide-inner .finale { margin: 0; }
+  #deck .slide-inner .story-head { margin-bottom: 18px; }
+  #deck .slide-inner .act {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+    margin: 0; padding: 0 0 22px; border-bottom-width: 6px;
+  }
+  #deck .slide-inner .act::before { display: none; }
+  #deck .slide-inner .act-num { font-size: 18px; }
+  #deck .slide-inner .act-name { font-size: 84px; line-height: 1; }
+  #deck .slide-inner .act-sub { font-size: 26px; }
+  #deck .deck-foot {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 56px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    padding: 0 44px; font-size: 15px; color: var(--muted);
+  }
+  #deck .stage.navy .deck-foot { color: #8FA3AA; }
+  #deck .deck-foot .scen { font-style: italic; }
+  #deck .deck-foot .count { font-weight: 700; font-variant-numeric: tabular-nums; }
+  #deck .deck-progress { position: absolute; left: 0; bottom: 0; height: 5px; background: var(--red); transition: width .25s; }
+  #deck .deck-help {
+    position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+    color: #8FA3AA; font-size: 12px; letter-spacing: .04em; opacity: 0; transition: opacity .3s;
+    pointer-events: none;
+  }
+  #deck.show-help .deck-help { opacity: 1; }
+  @media print { .present-btn, #deck { display: none !important; } }
+
+  footer { padding: 24px 0 40px; font-size: 12px; color: var(--muted); }
+
+  @media (max-width: 860px) {
+    .pillars, .detail, .two, .arch-notes { grid-template-columns: 1fr; }
+    .chapter { grid-template-columns: 44px 1fr; }
+    .ministack { display: none; }
+    .finale { margin-left: 0; }
+    .act { margin-left: 0; flex-wrap: wrap; }
+    .act::before { display: none; }
+    .story-head { flex-direction: column; align-items: flex-start; }
+    header h1 { font-size: 34px; }
+    .genie-bar { flex-direction: column; align-items: flex-start; }
+  }
+  @media print {
+    body { background: #fff; }
+    section { padding: 24px 0; page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Product Statement · Draft v0.1</div>
+    <h1><span>Genie:</span> conversations with your data, amplified by the Databricks Platform</h1>
+    <p class="lede">Genie lets anyone in the business have a contextual conversation with their data, in plain language, and get answers they can act on. On Databricks, those answers are <b>Understood</b>, <b>Complete</b> and <b>Trusted</b>.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2>Our position</h2>
+    <p class="position"><span class="g">Genie</span> is the conversation.<br>The Databricks Platform is the context.</p>
+  </section>
+
+  <section>
+    <h2>The problem we solve</h2>
+    <p class="problem">Business users don't lack data; they lack fast, reliable answers. Dashboards answer yesterday's questions, analyst queues run for weeks, and generic AI chat tools guess when they don't know what the business means. A chat interface is only as good as the context behind it.</p>
+  </section>
+
+  <section>
+    <div class="story-head">
+      <h2 data-story="The story: we start with Genie, and then Genie gets better">The story: we start with Genie, and then we add...</h2>
+      <div class="story-controls">
+      <div class="view-toggle" role="group" aria-label="Story view">
+        <button type="button" data-view="story">Story view</button>
+        <button type="button" data-view="product">Product view</button>
+      </div>
+      </div>
+    </div>
+    <p class="story-intro" data-story-html="Every conversation starts with &lt;b&gt;Genie&lt;/b&gt;. Each thing we add makes the same conversation smarter, broader and safer, in three acts: &lt;b style=&quot;color:var(--u)&quot;&gt;Understood&lt;/b&gt;, &lt;b style=&quot;color:var(--c)&quot;&gt;Complete&lt;/b&gt; and &lt;b style=&quot;color:var(--t)&quot;&gt;Trusted&lt;/b&gt;. The stack on the right shows which part of the platform makes each step possible.">Every conversation starts with <b>Genie</b>. Each layer of the platform we add makes the same conversation smarter, broader and safer. Follow one question as the platform builds up underneath it.</p>
+    <div class="scenario"><b>Scenario:</b> <i>A regional sales manager wants to know what happened to revenue in the North region this quarter, and why.</i></div>
+
+    <div class="chapters">
+
+      <div class="chapter" style="--accent: #8A9AA0">
+        <div class="num">0</div>
+        <div class="body">
+          <h3 data-story-html="&lt;span class=&quot;hl&quot;&gt;Today,&lt;/span&gt; you wait in the queue."><span class="hl">Where most organisations are today:</span> before Genie</h3>
+          <p class="what">The question joins a backlog. Three dashboards show three different revenue numbers, and the analyst team is weeks behind. You get an answer when it is too late to act on it.</p>
+          <div class="convo">
+            <div class="bubble q">What is the revenue change in the North region this quarter?</div>
+            <div class="bubble sys">Request #4821 logged. Expected turnaround: 10 business days.</div>
+          </div>
+          <p class="unlock"><b>The cost:</b> the quarter closes and the stock problem spreads to more stores.</p>
+        </div>
+        <div class="ministack" data-step="0"></div>
+      </div>
+
+      <div class="chapter" style="--accent: var(--red)">
+        <div class="num">1</div>
+        <div class="body">
+          <h3 data-story-html="&lt;span class=&quot;hl&quot;&gt;We start with a conversation,&lt;/span&gt; so you can ask anything in plain language."><span class="hl">We start with</span> Genie</h3>
+          <p class="what">Point Genie at your sales data. No SQL, no ticket, no queue. You get an answer in seconds, not weeks.</p>
+          <div class="convo">
+            <div class="bubble q">What is the revenue change in the North region this quarter?</div>
+            <div class="bubble a">Total revenue in the North region is down 8% versus last quarter.</div>
+          </div>
+          <p class="unlock"><b>Unlocks:</b> anyone can self-serve. <b>But:</b> which revenue? Gross, net, booked? Finance may not agree with the number.</p>
+          <div class="aka">
+            <div class="aka-label">You might call this</div>
+            <div class="aka-terms"><span>natural language query</span><span>conversational BI</span><span>self-service analytics</span><span>ask your data</span><span>data copilot</span><span>chat with your data</span><span>text-to-SQL</span><span>AI analyst</span></div>
+          </div>
+        </div>
+        <div class="ministack" data-step="1"></div>
+      </div>
+
+      <div class="act story-only" style="--accent: var(--u)"><span class="act-num">Act 1</span><span class="act-name">Understood</span><span class="act-sub">Genie learns what your business means</span></div>
+
+      <div class="chapter" style="--accent: var(--u)">
+        <div class="num">2</div>
+        <div class="body">
+          <h3 data-story-html="&lt;span class=&quot;hl&quot;&gt;Then we add shared definitions,&lt;/span&gt; so it understands your language."><span class="hl">Then we add</span> Metric Views</h3>
+          <p class="what">Revenue, margin and every other KPI are defined once, in one governed place, and Genie uses those definitions. You get your business answer right the first time, every time.</p>
+          <div class="convo">
+            <div class="bubble a">Net revenue (Finance definition) in North is down 8.2%, the same figure as in this month's board pack.</div>
+          </div>
+          <p class="unlock"><b>Unlocks:</b> one version of the truth. <b>But:</b> Genie knows <i>what</i> fell, not <i>where</i> or <i>why</i>.</p>
+          <div class="aka">
+            <div class="aka-label">You might call this</div>
+            <div class="aka-terms"><span>semantic layer</span><span>metrics layer</span><span>KPI dictionary</span><span>business glossary</span><span>headless BI</span><span>universal semantic layer</span><span>metric store</span><span>certified metrics</span></div>
+          </div>
+        </div>
+        <div class="ministack" data-step="2"></div>
+      </div>
+
+      <div class="chapter" style="--accent: var(--u)">
+        <div class="num">3</div>
+        <div class="body">
+          <h3 data-story-html="&lt;span class=&quot;hl&quot;&gt;Then we connect those business elements,&lt;/span&gt; so every follow-up keeps its context."><span class="hl">Then we add</span> Ontology</h3>
+          <p class="what">Genie learns how the business fits together: regions contain stores, stores serve customers, customers buy products, and some customers matter more than others. You get from a regional number to the exact stores and customers in two questions.</p>
+          <div class="convo">
+            <div class="bubble a">The drop is concentrated in 12 of 48 stores, mostly in the Outdoor category.</div>
+            <div class="bubble q">Which top-tier customers stopped buying?</div>
+            <div class="bubble a">Unique Loyalty member transactions in those 12 stores are down 21%. Here are the top segments.</div>
+          </div>
+          <p class="unlock"><b>Unlocks:</b> a real back-and-forth, like talking to an analyst. <b>But:</b> the answer only covers sales data.</p>
+          <div class="aka">
+            <div class="aka-label">You might call this</div>
+            <div class="aka-terms"><span>knowledge graph</span><span>business object model</span><span>entity model</span><span>digital twin</span><span>conceptual data model</span><span>semantic model</span><span>domain model</span><span>master data model</span></div>
+          </div>
+        </div>
+        <div class="ministack" data-step="3"></div>
+      </div>
+
+      <div class="act story-only" style="--accent: var(--c)"><span class="act-num">Act 2</span><span class="act-name">Complete</span><span class="act-sub">Genie sees everything, as it happens</span></div>
+
+      <div class="chapter" style="--accent: var(--c)">
+        <div class="num">4</div>
+        <div class="body">
+          <h3 data-story-html="&lt;span class=&quot;hl&quot;&gt;Then we add every domain and every year,&lt;/span&gt; so you can see an unconstrained business."><span class="hl">Then we add</span> the Lakehouse</h3>
+          <p class="what">Sales, inventory, marketing and finance sit side by side on one open platform, so a single question can draw on all of them. You get the full picture, not one department's view of it.</p>
+          <div class="convo">
+            <div class="bubble a">This is the weakest Q3 in five years. Inventory data shows Outdoor category stock cover fell below target in those 12 stores, and the regional loyalty campaign ended in week 2.</div>
+          </div>
+          <p class="unlock"><b>Unlocks:</b> answers that join the dots across the business. <b>But:</b> is this data from last night, or last month?</p>
+          <div class="aka">
+            <div class="aka-label">You might call this</div>
+            <div class="aka-terms"><span>enterprise data warehouse</span><span>data lake</span><span>data platform</span><span>single source of truth</span><span>data mesh</span><span>cloud data warehouse</span><span>analytics platform</span><span>data foundation</span></div>
+          </div>
+        </div>
+        <div class="ministack" data-step="4"></div>
+      </div>
+
+      <div class="chapter" style="--accent: var(--c)">
+        <div class="num">5</div>
+        <div class="body">
+          <h3 data-story-html="&lt;span class=&quot;hl&quot;&gt;Then we add fresh data,&lt;/span&gt; so you can see what happened this morning."><span class="hl">Then we add</span> Lakeflow</h3>
+          <p class="what">Data flows in continuously from CRM, ERP, point-of-sale and streams. Pipelines are managed, monitored and kept fresh. You get answers about today, not last month.</p>
+          <div class="convo">
+            <div class="bubble a">As of this morning, the top three Outdoor SKUs have been out of stock for 9 days. The ERP shows the inbound shipment is delayed.</div>
+          </div>
+          <p class="unlock"><b>Unlocks:</b> problems spotted while there is still time to fix them. <b>But:</b> the ERP says <i>what</i> is late, not <i>why</i>. The reason sits in emails and documents.</p>
+          <div class="aka">
+            <div class="aka-label">You might call this</div>
+            <div class="aka-terms"><span>ETL / ELT</span><span>data integration</span><span>ingestion pipelines</span><span>change data capture</span><span>orchestration</span><span>data pipelines</span><span>streaming</span><span>data engineering</span><span>batch jobs</span></div>
+          </div>
+        </div>
+        <div class="ministack" data-step="5"></div>
+      </div>
+
+      <div class="chapter" style="--accent: var(--c)">
+        <div class="num">6</div>
+        <div class="body">
+          <h3 data-story-html="&lt;span class=&quot;hl&quot;&gt;Then we add your documents,&lt;/span&gt; so it reads the fine print for you."><span class="hl">Then we add</span> Vector Search</h3>
+          <p class="what">Contracts, supplier emails, PDFs and support notes are indexed and protected like any other data, so Genie can answer across tables <i>and</i> documents in one conversation. You get the reason behind the numbers, not just the numbers.</p>
+          <div class="convo">
+            <div class="bubble q">Why is the shipment delayed?</div>
+            <div class="bubble a">Tuesday's supplier email cites port congestion; the revised ETA is Thursday. Under the supply contract, deliveries more than 7 days late earn a 5% credit.</div>
+          </div>
+          <p class="unlock"><b>Unlocks:</b> no more digging through inboxes for the reason. <b>But:</b> the manager still has to leave Genie to do something about it.</p>
+          <div class="aka">
+            <div class="aka-label">You might call this</div>
+            <div class="aka-terms"><span>RAG</span><span>enterprise search</span><span>knowledge base</span><span>document AI</span><span>semantic search</span><span>vector database</span><span>unstructured data</span><span>embeddings</span><span>content search</span></div>
+          </div>
+        </div>
+        <div class="ministack" data-step="6"></div>
+      </div>
+
+      <div class="chapter" style="--accent: var(--c)">
+        <div class="num">7</div>
+        <div class="body">
+          <h3 data-story-html="&lt;span class=&quot;hl&quot;&gt;Then we add live operations,&lt;/span&gt; so you can act on the answer."><span class="hl">Then we add</span> Lakebase</h3>
+          <p class="what">Stock levels, open orders and approvals are read and updated in real time, and changes flow straight into the apps your teams already use. You get the fix approved in minutes, not after another round of emails.</p>
+          <div class="convo">
+            <div class="bubble q">Can we move stock from the South warehouse?</div>
+            <div class="bubble a">South holds 1,400 units with no open orders. I've drafted a transfer request in the replenishment app for your approval.</div>
+          </div>
+          <p class="unlock"><b>Unlocks:</b> no more switching between systems. <b>But:</b> can we let 5,000 people do this safely?</p>
+          <div class="aka">
+            <div class="aka-label">You might call this</div>
+            <div class="aka-terms"><span>operational database</span><span>OLTP</span><span>Postgres</span><span>application database</span><span>reverse ETL</span><span>transactional database</span><span>operational data store</span><span>app backend</span></div>
+          </div>
+        </div>
+        <div class="ministack" data-step="7"></div>
+      </div>
+
+      <div class="act story-only" style="--accent: var(--t)"><span class="act-num">Act 3</span><span class="act-name">Trusted</span><span class="act-sub">Safe enough for everyone to use</span></div>
+
+      <div class="chapter" style="--accent: var(--t)">
+        <div class="num">8</div>
+        <div class="body">
+          <h3 data-story-html="&lt;span class=&quot;hl&quot;&gt;Then we add one set of permissions,&lt;/span&gt; so everyone gets the right answer for them."><span class="hl">Then we add</span> Unity Catalog</h3>
+          <p class="what">Access rules are set once and enforced on every question, table and document. You get answers you can share without worrying about who sees what.</p>
+          <div class="convo">
+            <div class="bubble a">(For the North manager) Here's North only. (For Finance) Here's North, including margin. Every answer traces back to its source tables.</div>
+          </div>
+          <p class="unlock"><b>Unlocks:</b> one Genie space for everyone, instead of a copy for every team. <b>But:</b> what about the AI models themselves?</p>
+          <div class="aka">
+            <div class="aka-label">You might call this</div>
+            <div class="aka-terms"><span>data catalog</span><span>data governance</span><span>access control</span><span>data lineage</span><span>data dictionary</span><span>metadata management</span><span>data security</span><span>data access governance</span><span>data privacy</span></div>
+          </div>
+        </div>
+        <div class="ministack" data-step="8"></div>
+      </div>
+
+      <div class="chapter" style="--accent: var(--t)">
+        <div class="num">9</div>
+        <div class="body">
+          <h3 data-story-html="&lt;span class=&quot;hl&quot;&gt;Then we add guardrails for the AI,&lt;/span&gt; so you can roll it out to everyone, safely."><span class="hl">Then we add</span> Unity Gateway</h3>
+          <p class="what">Every model and agent behind Genie runs through one control point, whichever provider it comes from. You get AI that Security and Risk are happy to sign off.</p>
+          <div class="convo">
+            <div class="bubble a">Same answers, now with every model call logged, sensitive data masked and spend within budget.</div>
+          </div>
+          <p class="unlock"><b>Unlocks:</b> the freedom to switch models without redoing the controls. <b>But:</b> people still have to know what to ask, and when.</p>
+          <div class="aka">
+            <div class="aka-label">You might call this</div>
+            <div class="aka-terms"><span>LLM gateway</span><span>AI guardrails</span><span>responsible AI controls</span><span>model governance</span><span>AI firewall</span><span>AI governance</span><span>prompt guardrails</span><span>model routing</span><span>PII redaction</span></div>
+          </div>
+        </div>
+        <div class="ministack" data-step="9"></div>
+      </div>
+
+      <div class="act story-only" style="--accent: var(--navy)"><span class="act-num">Finale</span><span class="act-name">Beyond the question</span><span class="act-sub">From answering to anticipating</span></div>
+
+      <div class="chapter" style="--accent: var(--navy)">
+        <div class="num">10</div>
+        <div class="body">
+          <h3 data-story-html="&lt;span class=&quot;hl&quot;&gt;Finally, we add agents&lt;/span&gt; that find the answer before you ask."><span class="hl">And finally, we add</span> Agent Bricks</h3>
+          <p class="what">Agents built on everything above watch the metrics that matter and start the conversation themselves, with the evidence and a suggested action already prepared. You get to fix the next problem before it costs you.</p>
+          <div class="convo">
+            <div class="bubble a push">Heads up: Outdoor stock in 4 East stores will run out in 6 days, the same pattern we saw in North. I've drafted transfers from South. Approve?</div>
+            <div class="bubble q">Approve.</div>
+          </div>
+          <p class="unlock"><b>Unlocks:</b> Genie keeps working even when nobody is asking.</p>
+          <div class="aka">
+            <div class="aka-label">You might call this</div>
+            <div class="aka-terms"><span>AI agents</span><span>agentic AI</span><span>automated insights</span><span>smart alerts</span><span>digital workers</span><span>agentic workflows</span><span>AI assistants</span><span>copilots</span><span>multi-agent systems</span></div>
+          </div>
+        </div>
+        <div class="ministack" data-step="10"></div>
+      </div>
+
+      <div class="finale">
+        <b>Same question. A completely different answer.</b>
+        We started with a request ticket and a 10-day wait. We finished with the governed number, the stores, the customers, the root cause as of this morning, the reason behind it, an approved fix, and an agent that spots the next problem before anyone asks, all delivered safely to everyone who needs it. That's Genie on Databricks.
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>Architecture: Genie at the centre of the platform</h2>
+    <p class="story-intro">Genie is where people ask the question. Semantics give it meaning, the data platform gives it everything it needs to know, and Unity governance runs through every layer.</p>
+    <div class="arch">
+      <svg viewBox="0 0 1100 620" role="img" aria-label="Databricks architecture with Genie at the centre: sources flow through Lakeflow into the Lakehouse, Vector Search and Lakebase, Metric Views and Ontology add meaning, Genie serves users through Databricks One, Slack and Teams, dashboards, apps and agents, Unity Gateway governs models and Unity Catalog governs everything.">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#5A6F77"/>
+          </marker>
+          <marker id="ahR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#FF3621"/>
+          </marker>
+          <marker id="ahB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#2272B4"/>
+          </marker>
+          <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#FF3621" flood-opacity=".35"/>
+          </filter>
+        </defs>
+
+        <style>
+          .t-h { font: 700 11px sans-serif; letter-spacing: .12em; fill: #5A6F77; }
+          .t-tag { font: 700 10.5px sans-serif; letter-spacing: .12em; }
+          .t-b { font: 700 14px sans-serif; fill: #1B3139; }
+          .t-bl { font: 700 18px sans-serif; fill: #1B3139; }
+          .t-s { font: 400 11.5px sans-serif; fill: #5A6F77; }
+          .t-sw { font: 400 12px sans-serif; fill: #fff; }
+          .t-n { font: 600 12.5px sans-serif; fill: #1B3139; }
+          .box { fill: #fff; stroke: #DCE0E2; stroke-width: 1; }
+          .flow { fill: none; stroke: #5A6F77; stroke-width: 1.4; }
+        </style>
+
+        <!-- Legend -->
+        <g transform="translate(20,34)">
+          <text class="t-h" x="0" y="0">THREE PILLARS</text>
+          <circle cx="6" cy="22" r="6" fill="#FF3621"/><text class="t-n" x="18" y="26">Understood</text>
+          <circle cx="116" cy="22" r="6" fill="#00A972"/><text class="t-n" x="128" y="26">Complete</text>
+          <circle cx="216" cy="22" r="6" fill="#2272B4"/><text class="t-n" x="228" y="26">Trusted</text>
+        </g>
+
+        <!-- Unity Gateway (top) -->
+        <rect x="465" y="18" width="615" height="60" rx="10" fill="#EAF2FA" stroke="#2272B4"/>
+        <text class="t-tag" x="481" y="37" fill="#2272B4">TRUSTED</text>
+        <text class="t-b" x="481" y="56">Unity Gateway</text>
+        <text class="t-s" x="481" y="70">Guardrails · PII masking · rate and cost limits · usage logging</text>
+        <rect x="880" y="28" width="186" height="40" rx="8" fill="#fff" stroke="#2272B4"/>
+        <text class="t-n" x="973" y="47" text-anchor="middle">Foundation and</text>
+        <text class="t-n" x="973" y="61" text-anchor="middle">external models</text>
+        <path class="flow" d="M585,100 L585,80" stroke="#2272B4" marker-end="url(#ahB)"/>
+
+        <!-- Sources -->
+        <text class="t-h" x="20" y="116">SOURCES</text>
+        <g>
+          <rect class="box" x="20" y="130" width="150" height="50" rx="8"/><text class="t-n" x="95" y="160" text-anchor="middle">CRM and SaaS apps</text>
+          <rect class="box" x="20" y="192" width="150" height="50" rx="8"/><text class="t-n" x="95" y="222" text-anchor="middle">ERP and finance</text>
+          <rect class="box" x="20" y="254" width="150" height="50" rx="8"/><text class="t-n" x="95" y="284" text-anchor="middle">Operational databases</text>
+          <rect class="box" x="20" y="316" width="150" height="50" rx="8"/><text class="t-n" x="95" y="346" text-anchor="middle">Streams and IoT</text>
+          <rect class="box" x="20" y="378" width="150" height="50" rx="8"/><text class="t-n" x="95" y="408" text-anchor="middle">Files and documents</text>
+        </g>
+        <path class="flow" d="M170,155 C192,155 190,169 211,169" marker-end="url(#ah)"/>
+        <path class="flow" d="M170,217 C192,217 190,169 211,169"/>
+        <path class="flow" d="M170,279 C192,279 190,169 211,169"/>
+        <path class="flow" d="M170,341 C192,341 190,169 211,169"/>
+        <path class="flow" d="M170,403 C192,403 190,169 211,169"/>
+
+        <!-- Complete zone -->
+        <rect x="195" y="100" width="240" height="390" rx="12" fill="#EFFAF5" stroke="#00A972"/>
+        <text class="t-tag" x="211" y="120" fill="#00A972">COMPLETE</text>
+
+        <rect class="box" x="211" y="132" width="208" height="66" rx="8" stroke="#00A972"/>
+        <text class="t-b" x="227" y="154">Lakeflow</text>
+        <text class="t-s" x="227" y="172">Connect · Pipelines · Jobs</text>
+        <text class="t-s" x="227" y="188">Ingest, transform, orchestrate</text>
+
+        <path class="flow" d="M315,198 L315,214" marker-end="url(#ah)"/>
+
+        <rect class="box" x="211" y="216" width="208" height="104" rx="8" stroke="#00A972"/>
+        <text class="t-b" x="227" y="238">Lakehouse</text>
+        <text class="t-s" x="227" y="255">Open Delta and Iceberg tables</text>
+        <rect x="223" y="264" width="58" height="22" rx="11" fill="#C68A55"/><text class="t-sw" x="252" y="279" text-anchor="middle">Bronze</text>
+        <rect x="286" y="264" width="58" height="22" rx="11" fill="#8E9AA0"/><text class="t-sw" x="315" y="279" text-anchor="middle">Silver</text>
+        <rect x="349" y="264" width="58" height="22" rx="11" fill="#C9A227"/><text class="t-sw" x="378" y="279" text-anchor="middle">Gold</text>
+        <text class="t-s" x="227" y="307">Databricks SQL · all history</text>
+
+        <path class="flow" d="M315,320 L315,334" marker-end="url(#ah)"/>
+        <text class="t-s" x="324" y="331">index</text>
+
+        <rect class="box" x="211" y="336" width="208" height="56" rx="8" stroke="#00A972"/>
+        <text class="t-b" x="227" y="358">Vector Search</text>
+        <text class="t-s" x="227" y="376">Emails, contracts, PDFs, notes</text>
+
+        <rect class="box" x="211" y="404" width="208" height="72" rx="8" stroke="#00A972"/>
+        <text class="t-b" x="227" y="426">Lakebase</text>
+        <text class="t-s" x="227" y="444">Serverless Postgres · live state</text>
+        <text class="t-s" x="227" y="460">Synced with Lakehouse · write-back</text>
+
+        <!-- Complete to centre: one data bus feeding Genie and semantics -->
+        <path class="flow" d="M419,268 L447,268 M419,364 L447,364 M419,440 L447,440 M447,200 L447,440"/>
+        <path class="flow" d="M447,200 L463,200" marker-end="url(#ah)"/>
+        <path class="flow" d="M447,405 L463,405" marker-end="url(#ah)"/>
+
+        <!-- Genie (hero) -->
+        <rect x="465" y="100" width="240" height="200" rx="16" fill="#FF3621" filter="url(#glow)"/>
+        <text x="585" y="146" text-anchor="middle" style="font: 700 32px sans-serif; fill: #fff;">Genie</text>
+        <text class="t-sw" x="585" y="170" text-anchor="middle">Contextual conversations</text>
+        <text class="t-sw" x="585" y="186" text-anchor="middle">with your data</text>
+        <rect x="487" y="204" width="196" height="24" rx="12" fill="#fff" fill-opacity=".18"/><text class="t-sw" x="585" y="220" text-anchor="middle">Natural language to SQL</text>
+        <rect x="487" y="234" width="196" height="24" rx="12" fill="#fff" fill-opacity=".18"/><text class="t-sw" x="585" y="250" text-anchor="middle">Follow-ups keep context</text>
+        <rect x="487" y="264" width="196" height="24" rx="12" fill="#fff" fill-opacity=".18"/><text class="t-sw" x="585" y="280" text-anchor="middle">Charts, explanations, benchmarks</text>
+
+        <!-- Understood zone -->
+        <rect x="465" y="320" width="240" height="170" rx="12" fill="#FFF1EE" stroke="#FF3621"/>
+        <text class="t-tag" x="481" y="340" fill="#FF3621">UNDERSTOOD</text>
+        <rect class="box" x="477" y="352" width="104" height="124" rx="8" stroke="#FF3621"/>
+        <text class="t-b" x="529" y="380" text-anchor="middle">Metric Views</text>
+        <text class="t-s" x="529" y="402" text-anchor="middle">Governed KPIs</text>
+        <text class="t-s" x="529" y="418" text-anchor="middle">defined once,</text>
+        <text class="t-s" x="529" y="434" text-anchor="middle">used everywhere</text>
+        <rect class="box" x="589" y="352" width="104" height="124" rx="8" stroke="#FF3621"/>
+        <text class="t-b" x="641" y="380" text-anchor="middle">Ontology</text>
+        <text class="t-s" x="641" y="402" text-anchor="middle">Business entities</text>
+        <text class="t-s" x="641" y="418" text-anchor="middle">and relationships</text>
+        <text class="t-s" x="641" y="434" text-anchor="middle">that keep context</text>
+        <path class="flow" d="M585,320 L585,303" stroke="#FF3621" marker-end="url(#ahR)"/>
+
+        <!-- Genie to surfaces -->
+        <path class="flow" d="M705,200 C724,200 720,155 738,155" marker-end="url(#ah)"/>
+        <path class="flow" d="M705,200 C724,200 720,217 738,217" marker-end="url(#ah)"/>
+        <path class="flow" d="M705,200 C724,200 720,279 738,279" marker-end="url(#ah)"/>
+        <path class="flow" d="M705,200 C724,200 720,341 738,341" marker-end="url(#ah)"/>
+        <path class="flow" d="M705,200 C724,200 720,403 738,403" marker-end="url(#ah)"/>
+
+        <!-- Surfaces -->
+        <text class="t-h" x="740" y="116">WHERE PEOPLE ASK</text>
+        <rect class="box" x="740" y="130" width="180" height="50" rx="8"/><text class="t-n" x="830" y="160" text-anchor="middle">Databricks One</text>
+        <rect class="box" x="740" y="192" width="180" height="50" rx="8"/><text class="t-n" x="830" y="222" text-anchor="middle">Slack and Microsoft Teams</text>
+        <rect class="box" x="740" y="254" width="180" height="50" rx="8"/><text class="t-n" x="830" y="284" text-anchor="middle">AI/BI Dashboards</text>
+        <rect class="box" x="740" y="316" width="180" height="50" rx="8"/><text class="t-n" x="830" y="346" text-anchor="middle">Databricks Apps</text>
+        <rect class="box" x="740" y="378" width="180" height="50" rx="8"/><text class="t-n" x="830" y="400" text-anchor="middle">Agents (Agent Bricks)</text><text class="t-s" x="830" y="416" text-anchor="middle">Proactive alerts and actions</text>
+
+        <!-- Bracket to people -->
+        <path d="M920,155 L940,155 M920,217 L940,217 M920,279 L940,279 M920,341 L940,341 M920,403 L940,403 M940,155 L940,403" stroke="#DCE0E2" stroke-width="2" fill="none"/>
+
+        <!-- People -->
+        <text class="t-h" x="958" y="116">WHO</text>
+        <g fill="#1B3139">
+          <circle cx="1015" cy="160" r="10"/><path d="M997,192 a18,16 0 0 1 36,0 z"/>
+          <circle cx="1015" cy="262" r="10"/><path d="M997,294 a18,16 0 0 1 36,0 z"/>
+          <circle cx="1015" cy="364" r="10"/><path d="M997,396 a18,16 0 0 1 36,0 z"/>
+        </g>
+        <text class="t-n" x="1015" y="212" text-anchor="middle">Business users</text>
+        <text class="t-n" x="1015" y="314" text-anchor="middle">Analysts</text>
+        <text class="t-n" x="1015" y="416" text-anchor="middle">Executives</text>
+
+        <!-- Action loop -->
+        <path d="M830,428 L830,508 L315,508 L315,478" fill="none" stroke="#00A972" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+        <rect x="498" y="499" width="180" height="18" rx="9" fill="#fff"/>
+        <text class="t-n" x="588" y="512" text-anchor="middle" style="fill:#00A972">Actions and write-back</text>
+
+        <!-- Unity Catalog (foundation) -->
+        <rect x="20" y="530" width="1060" height="72" rx="10" fill="#EAF2FA" stroke="#2272B4"/>
+        <text class="t-tag" x="36" y="554" fill="#2272B4">TRUSTED</text>
+        <text class="t-bl" x="36" y="580">Unity Catalog</text>
+        <text class="t-s" x="36" y="594">Governs every layer above</text>
+        <g>
+          <rect x="230" y="553" width="130" height="26" rx="13" fill="#2272B4"/><text class="t-sw" x="295" y="570" text-anchor="middle">Access and ABAC</text>
+          <rect x="370" y="553" width="130" height="26" rx="13" fill="#2272B4"/><text class="t-sw" x="435" y="570" text-anchor="middle">Lineage</text>
+          <rect x="510" y="553" width="130" height="26" rx="13" fill="#2272B4"/><text class="t-sw" x="575" y="570" text-anchor="middle">Audit</text>
+          <rect x="650" y="553" width="130" height="26" rx="13" fill="#2272B4"/><text class="t-sw" x="715" y="570" text-anchor="middle">Discovery</text>
+          <rect x="790" y="553" width="130" height="26" rx="13" fill="#2272B4"/><text class="t-sw" x="855" y="570" text-anchor="middle">Data quality</text>
+          <rect x="930" y="553" width="130" height="26" rx="13" fill="#2272B4"/><text class="t-sw" x="995" y="570" text-anchor="middle">Certified assets</text>
+        </g>
+      </svg>
+    </div>
+    <div class="arch-notes">
+      <div style="--accent: var(--c)"><b>Left to right:</b> Lakeflow brings every source into the Lakehouse, kept fresh. Vector Search makes documents searchable, and Lakebase holds live operational state.</div>
+      <div style="--accent: var(--u)"><b>Into the middle:</b> Metric Views and Ontology add business meaning, so Genie answers in the language of the business.</div>
+      <div style="--accent: var(--t)"><b>Around everything:</b> Unity Catalog governs the data and Unity Gateway governs the models. Actions flow back into Lakebase, which closes the loop.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How each pillar amplifies Genie</h2>
+    <div class="detail">
+      <div style="--accent: var(--u)">
+        <p><b>Metric Views</b> define KPIs once, and Genie uses them everywhere, so every answer matches the board pack.</p>
+        <p><b>Ontology</b> teaches Genie the business's concepts and relationships (customers, products, assets) so follow-up questions keep their context.</p>
+      </div>
+      <div style="--accent: var(--c)">
+        <p><b>Lakeflow</b> ingests and transforms data from SaaS apps, databases and streams.</p>
+        <p><b>Lakehouse</b> stores and serves it at any scale on open formats.</p>
+        <p><b>Vector Search</b> makes documents such as emails, contracts and PDFs part of the conversation, governed like any table.</p>
+        <p><b>Lakebase</b> brings real-time operational data into the conversation and lets answers flow back into applications.</p>
+      </div>
+      <div style="--accent: var(--t)">
+        <p><b>Unity Catalog</b> applies the same permissions, lineage and audit to every Genie question; users only see what they're allowed to see.</p>
+        <p><b>Unity Gateway</b> governs the models and agents behind the experience.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="two">
+      <div class="card">
+        <h2>Who it's for</h2>
+        <ul>
+          <li><b>Business users:</b> answers in minutes, not tickets.</li>
+          <li><b>Data teams:</b> define once in Unity Catalog and Metric Views, then serve everyone.</li>
+          <li><b>Leadership and Security:</b> AI adoption without giving up governance.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>How we measure success</h2>
+        <ul>
+          <li><b>Adoption:</b> Genie active users and questions per week.</li>
+          <li><b>Quality:</b> benchmark accuracy and the share of answers backed by governed metrics.</li>
+          <li><b>Coverage:</b> priority business domains with certified Genie spaces.</li>
+          <li><b>Speed:</b> time to answer compared with the analyst-request baseline.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="elevator">
+      "<em>Genie</em> lets anyone talk to their data. What makes it work is everything underneath. Semantics mean it <em>understands</em> your business. The Lakehouse, Lakeflow and Lakebase mean it sees <em>all</em> of your data. Unity Catalog means you can <em>trust</em> what it says and who sees it. Start with Genie. The platform is why the answers are right."
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // Builds the small "growing stack" beside each chapter.
+  const layers = [
+    ["Genie", "var(--red)"],
+    ["Metric Views", "var(--u)"],
+    ["Ontology", "var(--u)"],
+    ["Lakehouse", "var(--c)"],
+    ["Lakeflow", "var(--c)"],
+    ["Vector Search", "var(--c)"],
+    ["Lakebase", "var(--c)"],
+    ["Unity Catalog", "var(--t)"],
+    ["Unity Gateway", "var(--t)"],
+    ["Agent Bricks", "var(--navy)"]
+  ];
+  document.querySelectorAll(".ministack").forEach(el => {
+    const step = +el.dataset.step;
+    layers.forEach(([name, color], i) => {
+      const d = document.createElement("div");
+      d.textContent = name;
+      d.style.setProperty("--layer", color);
+      if (i < step) d.classList.add("on");
+      if (i === step - 1) d.classList.add("new");
+      el.appendChild(d);
+    });
+  });
+</script>
+
+<script>
+  // Story view / Product view toggle. Product view is the original wording;
+  // story view swaps in outcome-led headings and shows the three acts.
+  (function () {
+    const swaps = document.querySelectorAll("[data-story], [data-story-html]");
+    swaps.forEach(el => { el.dataset.product = el.innerHTML; });
+    function setView(view) {
+      document.body.classList.toggle("view-story", view === "story");
+      swaps.forEach(el => {
+        if (view === "story") {
+          el.innerHTML = el.dataset.storyHtml || el.dataset.story.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+        } else {
+          el.innerHTML = el.dataset.product;
+        }
+      });
+      document.querySelectorAll(".view-toggle button").forEach(b =>
+        b.classList.toggle("active", b.dataset.view === view));
+      history.replaceState(null, "", "#" + view);
+    }
+    document.querySelectorAll(".view-toggle button").forEach(b =>
+      b.addEventListener("click", () => setView(b.dataset.view)));
+    setView(location.hash === "#product" ? "product" : "story");
+  })();
+</script>
+
+<footer class="wrap">Draft for internal team discussion. Confirm current product naming (e.g. Ontology) before external use.</footer>
+
+<button type="button" class="present-btn" title="Present as slides (P)">&#9654; Present<kbd>P</kbd></button>
+<div id="deck" aria-hidden="true">
+  <div class="stage">
+    <div class="slide-inner"></div>
+    <div class="deck-foot"><span class="scen"></span><span class="count"></span></div>
+    <div class="deck-progress"></div>
+  </div>
+  <div class="deck-help">&larr; &rarr; or click to move &nbsp;·&nbsp; V switches Story / Product view &nbsp;·&nbsp; F full screen &nbsp;·&nbsp; Esc to exit</div>
+</div>
+
+<script>
+  // HTML slideshow. Slides are built from the live page each time you present,
+  // so any edits to the page (and the current Story / Product view) appear in the deck.
+  (function () {
+    const deck = document.getElementById("deck");
+    const stage = deck.querySelector(".stage");
+    const inner = deck.querySelector(".slide-inner");
+    const foot = deck.querySelector(".scen");
+    const count = deck.querySelector(".count");
+    const bar = deck.querySelector(".deck-progress");
+    const W = 1600, H = 900, AREA_W = 1440, AREA_H = 760, MAX_SCALE = 1.7;
+    let slides = [], idx = 0, enteredFullscreen = false, helpTimer;
+
+    const clone = n => n.cloneNode(true);
+    const wrap = nodes => { const d = document.createElement("div"); nodes.forEach(n => d.appendChild(clone(n))); return d; };
+
+    function build() {
+      const out = [];
+      const scenario = (document.querySelector(".scenario i") || {}).textContent || "";
+      out.push({ el: wrap([document.querySelector("header")]), navy: true, w: 1000 });
+      document.querySelectorAll("main > section").forEach(sec => {
+        const chapters = sec.querySelector(".chapters");
+        if (!chapters) {
+          const arch = sec.querySelector(".arch");
+          if (arch) { out.push({ el: wrap([sec.querySelector("h2"), arch]), w: 1100 }); return; }  // diagram only, so it fills the slide
+          const wide = sec.querySelector(".detail, .two");
+          out.push({ el: wrap([sec]), w: wide ? 1100 : 900 }); return;
+        }
+        // Story: intro slide, then one slide per act / chapter / finale
+        const intro = [sec.querySelector(".story-head h2"), sec.querySelector(".story-intro"), sec.querySelector(".scenario")].filter(Boolean);
+        out.push({ el: wrap(intro), w: 950 });
+        const storyView = document.body.classList.contains("view-story");
+        [...chapters.children].forEach(ch => {
+          if (ch.classList.contains("act")) { if (storyView) out.push({ el: wrap([ch]), w: 900 }); }
+          else if (ch.classList.contains("chapter")) out.push({ el: wrap([ch]), scen: scenario, w: 1100 });
+          else if (ch.classList.contains("finale")) out.push({ el: wrap([ch]), w: 1000 });
+        });
+      });
+      return out;
+    }
+
+    function fitStage() {
+      const k = Math.min(window.innerWidth / W, window.innerHeight / H);
+      stage.style.transform = `translate(-50%, -50%) scale(${k})`;
+    }
+    function fitSlide() {
+      const w = parseFloat(inner.style.width) || 1100;
+      const h = inner.offsetHeight || 1;
+      const sc = Math.min(MAX_SCALE, AREA_W / w, AREA_H / h);
+      inner.style.transform = `translate(-50%, -50%) scale(${sc})`;
+    }
+
+    function show(i) {
+      idx = Math.max(0, Math.min(slides.length - 1, i));
+      const sl = slides[idx];
+      inner.innerHTML = "";
+      inner.style.width = (sl.w || 1100) + "px";
+      inner.appendChild(sl.el.cloneNode(true));
+      stage.classList.toggle("navy", !!sl.navy);
+      foot.textContent = sl.scen || "";
+      count.textContent = `${idx + 1} / ${slides.length}`;
+      bar.style.width = `${((idx + 1) / slides.length) * 100}%`;
+      inner.classList.remove("fade"); void inner.offsetWidth; inner.classList.add("fade");
+      fitSlide();
+    }
+
+    function flashHelp() {
+      deck.classList.add("show-help");
+      clearTimeout(helpTimer);
+      helpTimer = setTimeout(() => deck.classList.remove("show-help"), 3500);
+    }
+
+    function start(at) {
+      slides = build();
+      document.body.classList.add("presenting");
+      deck.setAttribute("aria-hidden", "false");
+      fitStage(); show(at || 0); flashHelp();
+      if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+        document.documentElement.requestFullscreen().then(() => { enteredFullscreen = true; }).catch(() => {});
+      }
+    }
+    function stop() {
+      document.body.classList.remove("presenting");
+      deck.setAttribute("aria-hidden", "true");
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      enteredFullscreen = false;
+    }
+    const presenting = () => document.body.classList.contains("presenting");
+
+    document.querySelector(".present-btn").addEventListener("click", () => start(0));
+    document.addEventListener("fullscreenchange", () => {
+      if (!document.fullscreenElement && enteredFullscreen && presenting()) stop();
+      setTimeout(() => { fitStage(); fitSlide(); }, 50);
+    });
+    window.addEventListener("resize", () => { if (presenting()) { fitStage(); fitSlide(); } });
+
+    stage.addEventListener("click", e => {
+      const r = stage.getBoundingClientRect();
+      show(idx + (e.clientX - r.left < r.width / 3 ? -1 : 1));
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const k = e.key;
+      if (!presenting()) {
+        if ((k === "p" || k === "P") && !/input|textarea/i.test(e.target.tagName)) { e.preventDefault(); start(0); }
+        return;
+      }
+      if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(k)) { e.preventDefault(); show(idx + 1); }
+      else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(k)) { e.preventDefault(); show(idx - 1); }
+      else if (k === "Home") show(0);
+      else if (k === "End") show(slides.length - 1);
+      else if (k === "Escape") stop();
+      else if (k === "f" || k === "F") {
+        if (document.fullscreenElement) { enteredFullscreen = false; document.exitFullscreen(); }
+        else document.documentElement.requestFullscreen().then(() => { enteredFullscreen = true; }).catch(() => {});
+      }
+      else if (k === "v" || k === "V") {
+        const next = document.body.classList.contains("view-story") ? "product" : "story";
+        const btn = document.querySelector(`.view-toggle button[data-view="${next}"]`);
+        if (btn) {
+          // stay on the same chapter where possible (act slides only exist in Story view)
+          const key = s => { const m = s.el.querySelector(".ministack"); return m ? "c" + m.dataset.step : null; };
+          const here = key(slides[idx]);
+          btn.click();
+          slides = build();
+          const match = here ? slides.findIndex(s => key(s) === here) : -1;
+          show(match >= 0 ? match : Math.min(idx, slides.length - 1));
+        }
+      }
+      else if (k === "?" || k === "h" || k === "H") flashHelp();
+    });
+  })();
+</script>
+
+</body>
+</html>
