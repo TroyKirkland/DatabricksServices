@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One meaning, everywhere: the Semantics, Taxonomy and Ontology journey</title>
+<style>
+  :root {
+    --red: #FF3621;
+    --navy: #1B3139;
+    --navy-2: #2A4550;
+    --oat: #F9F7F4;
+    --oat-2: #EEEDE9;
+    --ink: #1B3139;
+    --muted: #5A6F77;
+    --line: #DCE0E2;
+    --a1: #FF3621;   /* Act 1: Align */
+    --a2: #00A972;   /* Act 2: Model */
+    --a3: #2272B4;   /* Act 3: Operate */
+    --warn: #B4471F;
+    --a4: #7B4FD6;   /* Act 3: Infer (Ontology) */
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--oat);
+    line-height: 1.55;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+
+  /* Hero */
+  header {
+    background: var(--navy);
+    color: #fff;
+    padding: 56px 0 48px;
+    border-bottom: 6px solid var(--red);
+  }
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--red);
+    margin-bottom: 14px;
+  }
+  header h1 { font-size: 44px; line-height: 1.1; margin: 0 0 16px; font-weight: 700; }
+  header h1 span { color: var(--red); }
+  header p.lede { font-size: 19px; max-width: 800px; color: #D5DEE1; margin: 0; }
+  .audience { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .audience span { font-size: 12.5px; font-weight: 700; padding: 5px 12px; border-radius: 999px; border: 1px solid #4A6570; color: #D5DEE1; }
+
+  section { padding: 44px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: none; }
+  h2 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    color: var(--muted);
+    margin: 0 0 18px;
+  }
+  h3 { margin: 0 0 8px; font-size: 20px; }
+
+  .position { font-size: 30px; font-weight: 700; line-height: 1.25; margin: 0; }
+  .position .g { color: var(--red); }
+  .problem { font-size: 17px; max-width: 840px; margin: 0 0 22px; }
+
+  /* Why now */
+  .why { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .why div { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--red); border-radius: 10px; padding: 18px; font-size: 14.5px; }
+  .why b { display: block; font-size: 16px; margin-bottom: 6px; }
+
+  /* Meaning ladder */
+  .ladder { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 8px; }
+  .ladder-groups { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 8px; align-items: end; }
+  .ladder-groups div { font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding-bottom: 6px; }
+  .ladder-groups .cur { grid-column: span 4; color: var(--navy); border-bottom: 3px solid var(--navy); }
+  .ladder-groups .inf { color: var(--a4); border-bottom: 3px dashed var(--a4); }
+  .ladder-groups small { display: block; font-weight: 400; letter-spacing: 0; text-transform: none; font-size: 12.5px; color: var(--muted); }
+  .rung.inferred { background: #F7F3FD; border-style: dashed; border-top-style: solid; }
+  .rung {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-top: 6px solid var(--accent);
+    border-radius: 10px;
+    padding: 20px 20px 16px;
+    display: flex; flex-direction: column;
+    position: relative;
+  }
+  .rung:not(:last-child)::after {
+    content: "\2192";
+    position: absolute; right: -14px; top: 38px;
+    width: 14px; text-align: center; color: var(--muted); font-weight: 700;
+  }
+  .rung .tag { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+  .rung h3 { font-size: 19px; margin-bottom: 4px; }
+  .rung .q { font-style: italic; color: var(--muted); margin: 0 0 10px; }
+  .rung .eg { background: var(--oat); border-left: 3px solid var(--accent); padding: 9px 11px; font-size: 13.5px; margin: 0 0 12px; border-radius: 0 6px 6px 0; }
+  .rung .own { font-size: 13px; color: var(--muted); margin-top: auto; }
+  .rung .own b { color: var(--ink); }
+  .activation-bar {
+    margin-top: 14px; background: var(--navy); color: #fff; border-radius: 10px;
+    padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  }
+  .activation-bar strong { font-size: 18px; }
+  .activation-bar span { font-size: 14px; color: #D5DEE1; }
+  .governance-bar {
+    margin-top: 10px; background: #EAF2FA; border: 1px solid var(--a3); color: var(--a3); border-radius: 10px;
+    padding: 12px 24px; text-align: center; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700;
+  }
+
+  /* Story */
+  .story-intro { font-size: 17px; max-width: 840px; margin: 0 0 28px; }
+  .story-intro b { color: var(--red); }
+  .scenario {
+    display: inline-block; background: #fff; border: 1px solid var(--line); border-radius: 8px;
+    padding: 10px 16px; font-size: 15px; margin-bottom: 30px;
+  }
+  .scenario b { color: var(--navy); }
+  .chapters { position: relative; }
+  .chapters::before {
+    content: ""; position: absolute; left: 21px; top: 10px; bottom: 10px; width: 2px; background: var(--line);
+  }
+  .chapter {
+    position: relative; display: grid; grid-template-columns: 44px 1fr 210px; gap: 22px; margin-bottom: 26px;
+  }
+  .chapter .num {
+    width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; position: relative; z-index: 1;
+    box-shadow: 0 0 0 5px var(--oat);
+  }
+  .chapter .body { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; min-width: 0; }
+  .chapter h3 { font-size: 22px; margin-bottom: 10px; line-height: 1.3; }
+  .chapter h3 .hl { color: var(--accent); }
+  .chapter p.what { margin: 0 0 14px; }
+  .convo { display: grid; gap: 8px; margin-bottom: 12px; }
+  .bubble { padding: 10px 14px; border-radius: 12px; font-size: 14.5px; max-width: 92%; }
+  .bubble.q { background: var(--oat-2); justify-self: end; border-bottom-right-radius: 3px; }
+  .bubble.q::before { content: attr(data-who); display: block; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .bubble.a { background: var(--navy); color: #fff; border-bottom-left-radius: 3px; }
+  .bubble.a::before { content: attr(data-who); display: block; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--red); margin-bottom: 2px; }
+  .bubble.bad { background: #FBEDE8; color: var(--ink); border: 1px solid #F2C4B5; border-bottom-left-radius: 3px; }
+  .bubble.bad::before { content: attr(data-who); display: block; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--warn); margin-bottom: 2px; }
+  .bubble .num-big { font-size: 20px; font-weight: 700; }
+  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .trio .bubble { max-width: 100%; }
+  .unlock { font-size: 14px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 10px; margin: 0; }
+  .unlock b { color: var(--accent); }
+  .decision {
+    margin-top: 12px; font-size: 14px; background: #FFF4F2; border: 1px solid #FFD2CB; border-radius: 8px; padding: 10px 14px;
+  }
+  .decision b { color: var(--red); }
+
+  /* Practitioner detail */
+  .practice { margin-top: 14px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .practice-head { background: var(--oat-2); padding: 8px 14px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between; }
+  .practice-head .dur { color: var(--accent); }
+  .practice-grid { display: grid; grid-template-columns: 1fr 1fr; }
+  .practice-grid > div { padding: 12px 14px; font-size: 13.5px; border-top: 1px solid var(--line); }
+  .practice-grid > div:nth-child(odd) { border-right: 1px solid var(--line); }
+  .practice-grid h4 { margin: 0 0 6px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+  .practice-grid ul { margin: 0; padding-left: 16px; }
+  .practice-grid li { margin-bottom: 3px; }
+  .practice pre {
+    margin: 0; border-top: 1px solid var(--line); background: #0E1E24; color: #D5DEE1;
+    font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; padding: 12px 14px; overflow-x: auto;
+  }
+  .practice pre .k { color: #FF8A7A; }
+  .practice pre .c { color: #7F959C; }
+  body.view-exec .practice { display: none; }
+
+  .ministack { display: flex; flex-direction: column; gap: 4px; align-self: center; }
+  .ministack div {
+    font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 5px;
+    border: 1px dashed var(--line); color: #B5BFC3; background: transparent;
+  }
+  .ministack div.on { border: 1px solid transparent; background: var(--layer); color: #fff; opacity: .55; }
+  .ministack div.new { opacity: 1; box-shadow: 0 0 0 2px var(--oat), 0 0 0 4px var(--layer); }
+
+  .finale {
+    margin-top: 10px; margin-left: 66px; background: var(--red); color: #fff; border-radius: 10px;
+    padding: 22px 26px; font-size: 18px; line-height: 1.5;
+  }
+  .finale b { font-size: 20px; display: block; margin-bottom: 4px; }
+
+  /* Entity model mini diagram */
+  .onto { background: var(--oat); border-radius: 8px; padding: 10px; margin-bottom: 12px; }
+  .onto svg { width: 100%; height: auto; display: block; }
+
+  /* Architecture */
+  .arch { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+  .arch svg { width: 100%; height: auto; display: block; }
+  .arch-notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 18px; }
+  .arch-notes div { border-left: 3px solid var(--accent); padding-left: 14px; font-size: 14.5px; }
+
+  /* Tables */
+  table.grid { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-size: 14px; }
+  table.grid th { text-align: left; background: var(--navy); color: #fff; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding: 10px 14px; }
+  table.grid td { padding: 11px 14px; border-top: 1px solid var(--line); vertical-align: top; }
+  table.grid td:first-child { font-weight: 700; white-space: nowrap; }
+  table.grid tr:nth-child(even) td { background: #FCFBFA; }
+  .pill { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--oat-2); color: var(--ink); white-space: nowrap; }
+  .pill.all { background: #E3F5EE; color: #006B48; }
+  .pill.cond { background: #FFF1DC; color: #8A5300; }
+  table.raci td { text-align: center; font-weight: 700; }
+  table.raci td:first-child { text-align: left; font-weight: 600; white-space: normal; }
+  table.raci th:not(:first-child) { text-align: center; }
+  .r-A { color: var(--red); } .r-R { color: var(--a2); } .r-C { color: var(--a3); } .r-I { color: #8A9AA0; }
+  .legend { font-size: 13px; color: var(--muted); margin-top: 10px; }
+
+  /* Stakeholders */
+  .people { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .person { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; font-size: 14px; }
+  .person .role { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+  .person h3 { font-size: 18px; margin: 2px 0 10px; }
+  .person p { margin: 0 0 8px; }
+  .person p b { display: block; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+  /* Roadmap */
+  .gantt { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  .g-row { display: grid; grid-template-columns: 220px 1fr; align-items: center; gap: 14px; padding: 6px 0; }
+  .g-row .lbl { font-size: 14px; font-weight: 600; }
+  .g-row .lbl small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .track { position: relative; height: 26px; background: repeating-linear-gradient(90deg, var(--oat) 0, var(--oat) calc(100%/12 - 1px), var(--line) calc(100%/12 - 1px), var(--line) calc(100%/12)); border-radius: 4px; }
+  .bar { position: absolute; top: 3px; bottom: 3px; border-radius: 4px; background: var(--accent); color: #fff; font-size: 11.5px; font-weight: 700; padding: 0 8px; display: flex; align-items: center; white-space: nowrap; overflow: hidden; }
+  .bar.ghost { background: transparent; border: 2px dashed var(--accent); color: var(--accent); }
+  .g-axis { display: grid; grid-template-columns: 220px 1fr; gap: 14px; font-size: 11.5px; color: var(--muted); font-weight: 700; }
+  .g-axis .months { display: grid; grid-template-columns: repeat(12, 1fr); }
+  .milestones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 16px; }
+  .milestones div { border-left: 3px solid var(--accent); padding-left: 12px; font-size: 14px; }
+  .milestones b { display: block; }
+
+  /* Two column cards */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 22px 24px; }
+  .card ul, .card ol { margin: 0; padding-left: 18px; }
+  .card li { margin-bottom: 8px; }
+
+  .elevator {
+    background: var(--navy); color: #fff; border-radius: 12px; padding: 30px 34px; font-size: 19px; line-height: 1.6; position: relative;
+  }
+  .elevator::before {
+    content: "30 seconds for the boardroom"; position: absolute; top: -12px; left: 30px; background: var(--red); color: #fff;
+    font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 4px 10px; border-radius: 4px;
+  }
+  .elevator em { color: var(--red); font-style: normal; font-weight: 700; }
+
+  /* View toggle + acts */
+  .story-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 18px; }
+  .story-head h2 { margin: 0; }
+  .view-toggle { display: inline-flex; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 3px; flex-shrink: 0; }
+  .view-toggle button {
+    font: inherit; font-size: 13px; font-weight: 700; border: 0; background: transparent; color: var(--muted);
+    padding: 7px 16px; border-radius: 999px; cursor: pointer;
+  }
+  .view-toggle button.active { background: var(--navy); color: #fff; }
+  .act {
+    position: relative; display: flex; align-items: baseline; gap: 12px; margin: 34px 0 18px 66px;
+    padding-bottom: 10px; border-bottom: 3px solid var(--accent);
+  }
+  .act::before {
+    content: ""; position: absolute; left: -52px; top: 4px; width: 18px; height: 18px; border-radius: 4px;
+    background: var(--accent); transform: rotate(45deg); box-shadow: 0 0 0 5px var(--oat);
+  }
+  .act-num { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  .act-name { font-size: 24px; font-weight: 700; color: var(--accent); }
+  .act-sub { font-size: 15px; color: var(--muted); }
+
+  .aka { margin-top: 14px; background: var(--oat); border-radius: 8px; padding: 12px 14px; }
+  .aka-label { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  .aka-terms { display: flex; flex-wrap: wrap; gap: 6px; }
+  .aka-terms span { font-size: 12.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: #fff; border: 1px solid var(--line); color: var(--ink); }
+
+  /* ---------- Slideshow ---------- */
+  .present-btn {
+    position: fixed; right: 22px; bottom: 22px; z-index: 50; background: var(--red); color: #fff; border: 0; border-radius: 999px;
+    padding: 12px 20px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 18px rgba(27,49,57,.25);
+  }
+  .present-btn:hover { filter: brightness(1.05); }
+  .present-btn kbd { font: inherit; font-size: 11px; opacity: .8; border: 1px solid rgba(255,255,255,.5); border-radius: 4px; padding: 0 5px; margin-left: 6px; }
+  #deck { position: fixed; inset: 0; z-index: 100; background: #0E1E24; display: none; cursor: default; }
+  body.presenting { overflow: hidden; }
+  body.presenting #deck { display: block; }
+  body.presenting .present-btn { display: none; }
+  #deck .stage { position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px; background: var(--oat); overflow: hidden; border-radius: 6px; }
+  #deck .stage.navy { background: var(--navy); }
+  #deck .slide-inner { position: absolute; left: 50%; top: 422px; width: 1100px; }
+  #deck .slide-inner.fade { animation: deckFade .28s ease-out; }
+  @keyframes deckFade { from { opacity: 0; } to { opacity: 1; } }
+  #deck .slide-inner > section, #deck .slide-inner section { padding: 0; border: 0; }
+  #deck .slide-inner header { padding: 0; border: 0; background: transparent; }
+  #deck .slide-inner header .wrap { padding: 0; }
+  #deck .slide-inner .chapter { margin-bottom: 0; }
+  #deck .slide-inner .finale { margin: 0; }
+  #deck .slide-inner .act { flex-direction: column; align-items: flex-start; gap: 10px; margin: 0; padding: 0 0 22px; border-bottom-width: 6px; }
+  #deck .slide-inner .act::before { display: none; }
+  #deck .slide-inner .act-num { font-size: 18px; }
+  #deck .slide-inner .act-name { font-size: 84px; line-height: 1; }
+  #deck .slide-inner .act-sub { font-size: 26px; }
+  #deck .deck-foot {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    padding: 0 44px; font-size: 15px; color: var(--muted);
+  }
+  #deck .stage.navy .deck-foot { color: #8FA3AA; }
+  #deck .deck-foot .scen { font-style: italic; }
+  #deck .deck-foot .count { font-weight: 700; font-variant-numeric: tabular-nums; }
+  #deck .deck-progress { position: absolute; left: 0; bottom: 0; height: 5px; background: var(--red); transition: width .25s; }
+  #deck .deck-help {
+    position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); color: #8FA3AA; font-size: 12px; letter-spacing: .04em;
+    opacity: 0; transition: opacity .3s; pointer-events: none;
+  }
+  #deck.show-help .deck-help { opacity: 1; }
+
+  footer { padding: 24px 0 40px; font-size: 12px; color: var(--muted); }
+
+  @media (max-width: 860px) {
+    .why, .ladder, .ladder-groups, .people, .two, .arch-notes, .milestones, .practice-grid, .trio { grid-template-columns: 1fr; }
+    .rung::after { display: none; }
+    .ladder-groups .cur { grid-column: auto; }
+    .chapter { grid-template-columns: 44px 1fr; }
+    .ministack { display: none; }
+    .finale { margin-left: 0; }
+    .act { margin-left: 0; flex-wrap: wrap; }
+    .act::before { display: none; }
+    .story-head { flex-direction: column; align-items: flex-start; }
+    header h1 { font-size: 34px; }
+    .g-row, .g-axis { grid-template-columns: 1fr; }
+    table.grid td:first-child { white-space: normal; }
+  }
+  @media print {
+    body { background: #fff; }
+    section { padding: 24px 0; page-break-inside: avoid; }
+    .view-toggle, .present-btn, #deck { display: none !important; }
+  }
+</style>
+</head>
+<body class="view-exec">
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Prepared for <span class="cust">[Customer]</span> · Draft v1 · December 2026</div>
+    <h1><span>One meaning, everywhere:</span> the journey from semantics to taxonomy to ontology</h1>
+    <p class="lede">How <span class="cust">[Customer]</span> moves from "which number is right?" to a single, governed meaning layer across SAP, Power BI, Tableau and Databricks, so that every report, every analyst and every AI agent gives the same answer, and can prove where it came from.</p>
+    <div class="audience"><span>C-suite</span><span>Head of Governance</span><span>Head of Data</span><span>CFO &amp; Finance</span><span>CIO / CISO</span><span>Chief Risk Officer</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2>Our position</h2>
+    <p class="position">Your data is already <span class="g">governed</span>.<br>Your meaning isn't, and AI will expose the gap.</p>
+  </section>
+
+  <section>
+    <h2>The problem we solve</h2>
+    <p class="problem">Right now, the business definition of <b>Net Revenue</b>, <b>Customer</b> or <b>Headcount</b> sits inside each tool: in SAP configuration, in Power BI DAX measures, in Tableau calculated fields, and in Finance's spreadsheets. Each copy is right by its own rules, and every copy drifts. Analysts spend month-end reconciling, executives argue about numbers instead of decisions, and any AI assistant pointed at this landscape will confidently pick one of the answers at random.</p>
+    <div class="why">
+      <div><b>AI readiness</b>AI agents and Genie-style assistants don't know what your business means unless you tell them. A governed meaning layer is the cheapest AI-accuracy investment you can make.</div>
+      <div><b>Board &amp; regulator trust</b>Reported numbers need to be traceable to source. Privacy, APRA and AI guidance increasingly ask you to show where data came from and who can see it.</div>
+      <div><b>Cost of reconciliation</b>Every duplicated definition costs analyst days, slows the close and erodes trust in the data team. Defining a metric once removes that work for good.</div>
+      <div><b>The SAP moment</b>ECC mainstream maintenance ends in 2027. If you're moving to S/4HANA or SAP Business Data Cloud, now is the time to fix meaning, before it's rebuilt in yet another place.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Five layers, one ladder: what we actually mean</h2>
+    <p class="story-intro">"Semantics", "taxonomy" and "ontology" get used interchangeably. They're different steps, and each builds on the one before. The first four are <b>curated</b>: people define them, approve them and change them under control. The fifth, the <b>Ontology</b>, is <b>inferred</b>: the platform learns it from how people and AI agents query the data, and it's used as soon as it exists. Together they form the <b>meaning layer</b>.</p>
+    <div class="ladder-groups">
+      <div class="cur">Curated <small>Defined by people, approved by owners, changed under control</small></div>
+      <div class="inf">Inferred <small>Learned by AI in use, lightly reviewed</small></div>
+    </div>
+    <div class="ladder">
+      <div class="rung" style="--accent: var(--a1)">
+        <div class="tag">Vocabulary</div>
+        <h3>Business glossary</h3>
+        <p class="q">What do our words mean?</p>
+        <p class="eg"><b>Net Revenue</b>: sales to external customers, excluding GST, less returns and accrued rebates.</p>
+        <div class="own">Owned by <b>the business</b> (Data Owners)</div>
+      </div>
+      <div class="rung" style="--accent: #E07A00">
+        <div class="tag">Classification</div>
+        <h3>Taxonomy</h3>
+        <p class="q">How do we group it, and how sensitive is it?</p>
+        <p class="eg">Product → Category → Brand. Legal entity → Group. Column tagged <b>Personal information</b>.</p>
+        <div class="own">Owned by <b>Governance</b> and domain stewards</div>
+      </div>
+      <div class="rung" style="--accent: var(--a2)">
+        <div class="tag">Relationships</div>
+        <h3>Entity model</h3>
+        <p class="q">How does the business connect?</p>
+        <p class="eg">A <b>Customer</b> places a <b>Sales order</b> that contains a <b>Material</b>, billed as a <b>Revenue line</b>, posted to a <b>Legal entity</b>.</p>
+        <div class="own">Owned by <b>Data &amp; Architecture</b>, validated by the business</div>
+      </div>
+      <div class="rung" style="--accent: var(--a3)">
+        <div class="tag">Calculation</div>
+        <h3>Semantic layer</h3>
+        <p class="q">How do we calculate it, every time?</p>
+        <p class="eg"><code>Net Revenue = SUM(gross_ex_gst − returns − rebate_accrual)</code> where not intercompany.</p>
+        <div class="own">Owned by <b>Data</b>, certified by the business</div>
+      </div>
+      <div class="rung inferred" style="--accent: var(--a4)">
+        <div class="tag">Inference</div>
+        <h3>Ontology</h3>
+        <p class="q">What does the business mean when it asks?</p>
+        <p class="eg">"Key accounts on the East coast" → top-tier rebate customers in NSW, VIC and QLD. Learned from questions, then reused by everyone.</p>
+        <div class="own">Inferred by <b>AI</b> as people and agents query, lightly reviewed by stewards</div>
+      </div>
+    </div>
+    <div class="activation-bar"><strong>Consumed the same way by every tool</strong><span>Power BI · Tableau · Excel · Genie · AI agents · Databricks Apps</span></div>
+    <div class="governance-bar">Governed end to end in Unity Catalog: ownership, access, lineage, audit</div>
+  </section>
+
+  <section>
+    <div class="story-head">
+      <h2 data-practitioner="The process: nine phases, one running example">The journey: follow one number through the process</h2>
+      <div class="view-toggle" role="group" aria-label="Audience view">
+        <button type="button" data-view="exec">Executive view</button>
+        <button type="button" data-view="practitioner">Practitioner view</button>
+      </div>
+    </div>
+    <p class="story-intro">We follow a single question from the CFO through every phase. <b>Executive view</b> shows the outcome and the decisions we need from leadership. <b>Practitioner view</b> adds the activities, deliverables, owners, timing and platform capabilities for the Head of Data and Head of Governance.</p>
+    <div class="scenario"><b>Running example:</b> <i>The CFO asks "What was Net Revenue in Q1 FY27?" and gets three different answers.</i></div>
+
+    <div class="chapters">
+
+      <!-- 0. Today -->
+      <div class="chapter" style="--accent: #8A9AA0">
+        <div class="num">0</div>
+        <div class="body">
+          <h3 data-practitioner-html="&lt;span class=&quot;hl&quot;&gt;Starting point:&lt;/span&gt; meaning lives inside each tool"><span class="hl">Today,</span> three numbers walk into the board meeting.</h3>
+          <p class="what">Net Revenue is configured in SAP, redefined in a Power BI semantic model, redefined again in a Tableau workbook, and adjusted by hand in the board-pack spreadsheet. Each team believes its number.</p>
+          <div class="convo">
+            <div class="bubble q" data-who="CFO">What was Net Revenue in Q1 FY27?</div>
+            <div class="trio">
+              <div class="bubble bad" data-who="Board pack · Excel"><span class="num-big">$412.6m</span></div>
+              <div class="bubble bad" data-who="Power BI · Sales"><span class="num-big">$418.1m</span></div>
+              <div class="bubble bad" data-who="Tableau · Commercial"><span class="num-big">$409.9m</span></div>
+            </div>
+          </div>
+          <p class="unlock"><b>The cost:</b> two to three analyst days of reconciliation every month-end, executives debating the number instead of the decision, and an AI assistant that will repeat whichever number it finds first.</p>
+          <div class="aka">
+            <div class="aka-label">You might hear this called</div>
+            <div class="aka-terms"><span>multiple versions of the truth</span><span>shadow BI</span><span>spreadsheet risk</span><span>KPI drift</span><span>reconciliation effort</span><span>data trust gap</span></div>
+          </div>
+        </div>
+        <div class="ministack" data-step="0"></div>
+      </div>
+
+      <div class="act" style="--accent: var(--a1)"><span class="act-num">Act 1</span><span class="act-name">Align</span><span class="act-sub">Agree who decides, and find what already exists</span></div>
+
+      <!-- 1. Mobilise -->
+      <div class="chapter" style="--accent: var(--a1)">
+        <div class="num">1</div>
+        <div class="body">
+          <h3 data-practitioner-html="&lt;span class=&quot;hl&quot;&gt;Phase 1 · Mobilise:&lt;/span&gt; sponsor, council and first domain"><span class="hl">First, we agree</span> who owns meaning, and where to start.</h3>
+          <p class="what">We name an executive sponsor, set up a small Data &amp; Meaning Council chaired by the Head of Governance, and pick one domain with a real, visible pain point. We recommend <b>Finance: Net Revenue and Gross Margin</b>, because they touch SAP, both BI tools and the board pack.</p>
+          <div class="convo">
+            <div class="bubble a" data-who="Council decision #1">Finance owns "Net Revenue". The Group Financial Controller is the Data Owner and a senior Finance analyst is the Data Steward. Scope: revenue, margin and rebates, from Q1 FY27.</div>
+          </div>
+          <p class="unlock"><b>Unlocks:</b> someone with the authority to say "this is the definition". <b>But:</b> we don't yet know how many definitions exist, or why they differ.</p>
+          <div class="decision"><b>Decision needed from leadership:</b> an executive sponsor, the first domain, and named Data Owners for it.</div>
+          <div class="practice">
+            <div class="practice-head"><span>Practitioner detail</span><span class="dur">≈ 2 weeks</span></div>
+            <div class="practice-grid">
+              <div><h4>Activities</h4><ul><li>Stakeholder interviews (CFO, COO, BI leads)</li><li>Prioritise 10–15 business questions</li><li>Agree decision rights and escalation</li><li>Baseline current pain (days to reconcile, number of conflicting KPIs)</li></ul></div>
+              <div><h4>Deliverables</h4><ul><li>Programme charter</li><li>Decision rights (RACI), below</li><li>Prioritised question backlog</li><li>Success-measure baseline</li></ul></div>
+              <div><h4>Who</h4><ul><li><b>Chair:</b> Head of Governance</li><li>Exec sponsor, Head of Data</li><li>Domain Data Owners and Stewards</li></ul></div>
+              <div><h4>On the platform</h4><ul><li>Unity Catalog catalogues laid out by domain (finance, supply, people)</li><li>Owner and steward groups synced from Microsoft Entra ID</li></ul></div>
+            </div>
+          </div>
+          <div class="aka">
+            <div class="aka-label">You might hear this called</div>
+            <div class="aka-terms"><span>data governance council</span><span>data ownership</span><span>stewardship model</span><span>data domains</span><span>decision rights</span><span>data product owner</span></div>
+          </div>
+        </div>
+        <div class="ministack" data-step="1"></div>
+      </div>
+
+      <!-- 2. Discover -->
+      <div class="chapter" style="--accent: var(--a1)">
+        <div class="num">2</div>
+        <div class="body">
+          <h3 data-practitioner-html="&lt;span class=&quot;hl&quot;&gt;Phase 2 · Discover:&lt;/span&gt; harvest the meaning that already exists"><span class="hl">Then we find</span> every place the business has already defined itself.</h3>
+          <p class="what">Meaning already exists; it's just scattered. We harvest it from SAP (CDS views, BW InfoObjects, hierarchies), Power BI semantic models (DAX measures), Tableau published data sources (calculated fields) and key spreadsheets. AI does the first pass of extracting and comparing; people make the judgement calls.</p>
+          <div class="convo">
+            <div class="bubble a" data-who="Conflict register · Net Revenue">4 definitions found. <b>Power BI</b> includes intercompany sales to the NZ subsidiary (+$5.5m). <b>Tableau</b> deducts rebates when paid, not when accrued (−$2.7m). One <b>Excel</b> model still uses the 2023 product hierarchy.</div>
+            <div class="bubble q" data-who="CFO">So nobody is wrong. We just never agreed.</div>
+          </div>
+          <p class="unlock"><b>Unlocks:</b> the size of the problem, in dollars, with the cause of every gap. <b>But:</b> a register of differences isn't an agreed definition.</p>
+          <div class="practice">
+            <div class="practice-head"><span>Practitioner detail</span><span class="dur">≈ 3–4 weeks</span></div>
+            <div class="practice-grid">
+              <div><h4>Activities</h4><ul><li>Land in-scope SAP data (S/4HANA, BW) in the lakehouse</li><li>Scan Power BI (Scanner / XMLA) and Tableau (Metadata API) for measures and calculated fields</li><li>Use AI to cluster near-duplicate definitions</li><li>Quantify each conflict in dollars</li></ul></div>
+              <div><h4>Deliverables</h4><ul><li>Meaning inventory (terms, measures, hierarchies)</li><li>Conflict register with $ impact and root cause</li><li>Source-to-report lineage for in-scope KPIs</li></ul></div>
+              <div><h4>Who</h4><ul><li><b>Lead:</b> Head of Data</li><li>BI leads (Power BI, Tableau), SAP team</li><li>Finance stewards</li></ul></div>
+              <div><h4>On the platform</h4><ul><li>SAP Business Data Cloud (zero-copy Delta Sharing) or Lakeflow Connect</li><li>Lakehouse Federation for systems we don't copy</li><li>AI Functions (<code>ai_query</code>) to compare definitions</li><li>Unity Catalog lineage</li></ul></div>
+            </div>
+          </div>
+          <div class="aka">
+            <div class="aka-label">You might hear this called</div>
+            <div class="aka-terms"><span>data discovery</span><span>metadata harvesting</span><span>current-state assessment</span><span>data inventory</span><span>KPI rationalisation</span><span>data profiling</span></div>
+          </div>
+        </div>
+        <div class="ministack" data-step="2"></div>
+      </div>
+
+      <div class="act" style="--accent: var(--a2)"><span class="act-num">Act 2</span><span class="act-name">Model</span><span class="act-sub">Write down what the business means, once</span></div>
+
+      <!-- 3. Glossary -->
+      <div class="chapter" style="--accent: var(--a2)">
+        <div class="num">3</div>
+        <div class="body">
+          <h3 data-practitioner-html="&lt;span class=&quot;hl&quot;&gt;Phase 3 · Vocabulary:&lt;/span&gt; the business glossary"><span class="hl">Then we write down</span> what our words mean, in plain English.</h3>
+          <p class="what">Each priority term gets one definition, one owner, its synonyms ("sales", "turnover", "revenue") and a status: draft, approved or certified. We agree definitions in business language first, then map them to data. The glossary is what business people read; everything after it is how the platform enforces it.</p>
+          <div class="convo">
+            <div class="bubble a" data-who="Business glossary · Certified">Net Revenue: sales to external customers, excluding GST, less returns and accrued rebates, recognised under AASB 15. Excludes intercompany. Owner: Group Financial Controller.</div>
+          </div>
+          <p class="unlock"><b>Unlocks:</b> an agreed definition that anyone can look up. <b>But:</b> "external customer" and "product category" still mean different things in different systems.</p>
+          <div class="decision"><b>Decision needed from Data Owners:</b> approve the definitions in your domain. Disagreements go to the Council, not to the BI team.</div>
+          <div class="practice">
+            <div class="practice-head"><span>Practitioner detail</span><span class="dur">≈ 3 weeks per domain (overlaps with phases 4–6)</span></div>
+            <div class="practice-grid">
+              <div><h4>Activities</h4><ul><li>Draft definitions from the conflict register (AI-assisted)</li><li>Steward workshops to resolve synonyms and edge cases</li><li>Owner approval and certification</li><li>Publish where people already work</li></ul></div>
+              <div><h4>Deliverables</h4><ul><li>Glossary of 50–100 terms for the first domain</li><li>Synonyms, owner, status and effective date for each</li><li>Glossary-to-column mappings</li></ul></div>
+              <div><h4>Who</h4><ul><li><b>Write:</b> Data Stewards</li><li><b>Approve:</b> Data Owners</li><li><b>Arbitrate:</b> Head of Governance / Council</li></ul></div>
+              <div><h4>On the platform</h4><ul><li>Descriptions, governed tags and certification status on Unity Catalog tables and columns</li><li>Optional two-way sync with an enterprise catalogue (Collibra, Alation or Microsoft Purview)</li></ul></div>
+            </div>
+          </div>
+          <div class="aka">
+            <div class="aka-label">You might hear this called</div>
+            <div class="aka-terms"><span>business glossary</span><span>data dictionary</span><span>controlled vocabulary</span><span>KPI dictionary</span><span>semantics</span><span>common data definitions</span></div>
+          </div>
+        </div>
+        <div class="ministack" data-step="3"></div>
+      </div>
+
+      <!-- 4. Taxonomy -->
+      <div class="chapter" style="--accent: var(--a2)">
+        <div class="num">4</div>
+        <div class="body">
+          <h3 data-practitioner-html="&lt;span class=&quot;hl&quot;&gt;Phase 4 · Classify:&lt;/span&gt; business and governance taxonomies"><span class="hl">Then we agree</span> how things are grouped, and how sensitive they are.</h3>
+          <p class="what">There are two kinds of taxonomy. <b>Business taxonomies</b> (product hierarchy, legal-entity and cost-centre structures, sales territories by state) mean every report rolls up the same way. <b>Governance taxonomies</b> (sensitivity and privacy classes) mean the right people automatically see the right rows and columns. We reuse SAP's master hierarchies rather than reinventing them.</p>
+          <div class="convo">
+            <div class="bubble a" data-who="Classified">Revenue lines now carry Legal entity → Group (intercompany flagged), Product → Category → Brand (current hierarchy) and State. Names of sole-trader customers are tagged <b>Personal information</b> and masked for anyone outside Finance.</div>
+          </div>
+          <p class="unlock"><b>Unlocks:</b> consistent roll-ups, and privacy controls that follow the data instead of each report. <b>But:</b> we still can't see that the "NZ distributor" customer and the "NZ subsidiary" entity are the same company.</p>
+          <div class="practice">
+            <div class="practice-head"><span>Practitioner detail</span><span class="dur">≈ 3 weeks (overlaps)</span></div>
+            <div class="practice-grid">
+              <div><h4>Activities</h4><ul><li>Adopt SAP hierarchies as master; version them</li><li>Agree a sensitivity scheme, e.g. Public / Internal / Confidential / Restricted, plus Personal and Sensitive information (Privacy Act) and TFN</li><li>Auto-detect personal information in columns</li><li>Bind access policies to tags, not tables</li></ul></div>
+              <div><h4>Deliverables</h4><ul><li>Versioned hierarchy masters</li><li>Classification scheme and tagging standard</li><li>Tag-to-policy matrix (who sees what)</li></ul></div>
+              <div><h4>Who</h4><ul><li><b>Scheme owner:</b> Head of Governance</li><li>Privacy Officer, CISO</li><li>Stewards, SAP master-data team</li></ul></div>
+              <div><h4>On the platform</h4><ul><li>Unity Catalog governed tags</li><li>Data classification (automatic PII detection)</li><li>Attribute-based access control (ABAC) policies, row filters and column masks</li></ul></div>
+            </div>
+          </div>
+          <div class="aka">
+            <div class="aka-label">You might hear this called</div>
+            <div class="aka-terms"><span>classification scheme</span><span>hierarchies</span><span>reference data</span><span>master data</span><span>data tagging</span><span>information security classification</span></div>
+          </div>
+        </div>
+        <div class="ministack" data-step="4"></div>
+      </div>
+
+      <!-- 5. Business relationships -->
+      <div class="chapter" style="--accent: var(--a2)">
+        <div class="num">5</div>
+        <div class="body">
+          <h3 data-practitioner-html="&lt;span class=&quot;hl&quot;&gt;Phase 5 · Relate:&lt;/span&gt; the business entity model"><span class="hl">Then we map</span> how the business connects.</h3>
+          <p class="what">The entity model describes the business objects and how they relate: customers place orders, orders contain materials, revenue is posted to legal entities. Each object is mapped to where it lives in SAP and the other systems. This is what lets people, and AI, follow a question across the business without a data engineer in the loop.</p>
+          <div class="onto">
+            <svg viewBox="0 0 640 262" role="img" aria-label="Business entity model for Net Revenue: Customer places Sales order, which contains Material; Customer is covered by Rebate agreement; Sales order is billed as Revenue line; Rebate agreement adjusts Revenue line; Material rolls up to Product hierarchy; Revenue line is posted to Legal entity; a Customer may be an internal Legal entity, which is intercompany.">
+              <defs>
+                <marker id="oa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5A6F77"/></marker>
+                <marker id="oaR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FF3621"/></marker>
+              </defs>
+              <style>
+                .on-box { fill: #fff; stroke: #00A972; stroke-width: 1.5; }
+                .on-tx { fill: #E8F7F1; stroke: #E07A00; stroke-width: 1.5; stroke-dasharray: 4 3; }
+                .on-n { font: 700 13px sans-serif; fill: #1B3139; }
+                .on-s { font: 400 10.5px sans-serif; fill: #5A6F77; }
+                .on-e { font: 600 10.5px sans-serif; fill: #5A6F77; }
+                .on-l { fill: none; stroke: #5A6F77; stroke-width: 1.3; }
+              </style>
+              <!-- Row 1 -->
+              <rect class="on-box" x="20" y="16" width="130" height="46" rx="8"/><text class="on-n" x="85" y="36" text-anchor="middle">Customer</text><text class="on-s" x="85" y="52" text-anchor="middle">SAP BP · Salesforce</text>
+              <rect class="on-box" x="255" y="16" width="130" height="46" rx="8"/><text class="on-n" x="320" y="36" text-anchor="middle">Sales order</text><text class="on-s" x="320" y="52" text-anchor="middle">SAP VBAK / VBAP</text>
+              <rect class="on-box" x="490" y="16" width="130" height="46" rx="8"/><text class="on-n" x="555" y="36" text-anchor="middle">Material</text><text class="on-s" x="555" y="52" text-anchor="middle">SAP MARA</text>
+              <!-- Row 2 -->
+              <rect class="on-box" x="20" y="108" width="130" height="46" rx="8"/><text class="on-n" x="85" y="128" text-anchor="middle">Rebate agreement</text><text class="on-s" x="85" y="144" text-anchor="middle">SAP condition contracts</text>
+              <rect class="on-box" x="255" y="108" width="130" height="46" rx="8"/><text class="on-n" x="320" y="128" text-anchor="middle">Revenue line</text><text class="on-s" x="320" y="144" text-anchor="middle">SAP ACDOCA</text>
+              <rect class="on-tx" x="490" y="108" width="130" height="46" rx="8"/><text class="on-n" x="555" y="128" text-anchor="middle">Product hierarchy</text><text class="on-s" x="555" y="144" text-anchor="middle">Category → Brand</text>
+              <!-- Row 3 -->
+              <rect class="on-box" x="255" y="200" width="130" height="46" rx="8"/><text class="on-n" x="320" y="220" text-anchor="middle">Legal entity</text><text class="on-s" x="320" y="236" text-anchor="middle">SAP company code</text>
+              <!-- Edges -->
+              <path class="on-l" d="M150,39 L253,39" marker-end="url(#oa)"/><text class="on-e" x="202" y="33" text-anchor="middle">places</text>
+              <path class="on-l" d="M385,39 L488,39" marker-end="url(#oa)"/><text class="on-e" x="437" y="33" text-anchor="middle">contains</text>
+              <path class="on-l" d="M85,62 L85,106" marker-end="url(#oa)"/><text class="on-e" x="91" y="88">is covered by</text>
+              <path class="on-l" d="M320,62 L320,106" marker-end="url(#oa)"/><text class="on-e" x="326" y="88">is billed as</text>
+              <path class="on-l" d="M150,131 L253,131" marker-end="url(#oa)"/><text class="on-e" x="202" y="125" text-anchor="middle">adjusts</text>
+              <path class="on-l" d="M555,62 L555,106" stroke-dasharray="4 3" stroke="#E07A00" marker-end="url(#oa)"/><text class="on-e" x="561" y="88">rolls up to</text>
+              <path class="on-l" d="M320,154 L320,198" marker-end="url(#oa)"/><text class="on-e" x="326" y="180">is posted to</text>
+              <path class="on-l" d="M20,39 L8,39 L8,223 L253,223" stroke="#FF3621" stroke-width="1.6" marker-end="url(#oaR)"/><text class="on-e" x="20" y="216" fill="#FF3621" style="fill:#FF3621">may be (= intercompany)</text>
+            </svg>
+          </div>
+          <div class="convo">
+            <div class="bubble a" data-who="Entity model">The NZ distributor is a <b>Customer</b> in SAP and also a <b>Legal entity</b> in the group. That one relationship explains the $5.5m gap, and now every tool knows about it.</div>
+          </div>
+          <p class="unlock"><b>Unlocks:</b> questions that travel across the business, and an AI that understands context. <b>But:</b> the calculation itself still lives in each BI tool.</p>
+          <div class="practice">
+            <div class="practice-head"><span>Practitioner detail</span><span class="dur">≈ 4 weeks (overlaps)</span></div>
+            <div class="practice-grid">
+              <div><h4>Activities</h4><ul><li>Model 15–30 core entities for the domain</li><li>Map each entity to SAP tables and other systems (Salesforce, Workday)</li><li>Agree identifiers and matching rules (golden record)</li><li>Publish as conformed Gold-layer entity tables</li></ul></div>
+              <div><h4>Deliverables</h4><ul><li>Entity model: entities, relationships, identifiers</li><li>Source-to-entity mapping</li><li>Conformed dimension and fact tables</li></ul></div>
+              <div><h4>Who</h4><ul><li><b>Lead:</b> Head of Data</li><li>Enterprise and data architects</li><li>SAP functional SMEs, Stewards</li></ul></div>
+              <div><h4>On the platform</h4><ul><li>Gold entity tables in Unity Catalog with declared primary and foreign keys</li><li>Relationships and business descriptions documented on Unity Catalog tables and columns</li><li>Lineage back to SAP source fields</li></ul></div>
+            </div>
+          </div>
+          <div class="aka">
+            <div class="aka-label">You might hear this called</div>
+            <div class="aka-terms"><span>enterprise data model</span><span>conceptual model</span><span>business object model</span><span>entity relationship model</span><span>conformed dimensions</span><span>master data model</span></div>
+          </div>
+        </div>
+        <div class="ministack" data-step="5"></div>
+      </div>
+
+      <!-- 6. Metrics -->
+      <div class="chapter" style="--accent: var(--a2)">
+        <div class="num">6</div>
+        <div class="body">
+          <h3 data-practitioner-html="&lt;span class=&quot;hl&quot;&gt;Phase 6 · Codify:&lt;/span&gt; Metric Views, the semantic layer"><span class="hl">Then we write the calculation once,</span> and lock it.</h3>
+          <p class="what">Certified definitions become governed code: Net Revenue, Gross Margin %, DIFOT, working-capital days. Each one is defined once in Unity Catalog, version-controlled, tested against the board pack and served to every tool. Change it in one place and it changes everywhere.</p>
+          <div class="convo">
+            <div class="bubble a" data-who="Metric View · finance.net_revenue · Certified">Q1 FY27 Net Revenue: <span class="num-big">$412.6m</span>. Reconciles to the board pack to the dollar. Reconciliation tests: 14 of 14 passed.</div>
+          </div>
+          <p class="unlock"><b>Unlocks:</b> one calculation, proven correct. <b>But:</b> people ask questions nobody modelled in advance, in words that aren't in the glossary.</p>
+          <div class="practice">
+            <div class="practice-head"><span>Practitioner detail</span><span class="dur">≈ 3 weeks (overlaps)</span></div>
+            <div class="practice-grid">
+              <div><h4>Activities</h4><ul><li>Translate certified glossary terms into metric views</li><li>Build reconciliation tests against SAP and the board pack</li><li>Version in Git; promote dev → test → prod</li><li>Steward sign-off and certification</li></ul></div>
+              <div><h4>Deliverables</h4><ul><li>Certified metric views for the domain</li><li>Automated reconciliation tests</li><li>Metric change log</li></ul></div>
+              <div><h4>Who</h4><ul><li><b>Build:</b> analytics engineers</li><li><b>Sign-off:</b> Data Stewards and Finance</li></ul></div>
+              <div><h4>On the platform</h4><ul><li>Unity Catalog metric views (YAML)</li><li>Databricks SQL warehouses</li><li>Git folders and Declarative Automation Bundles for promotion</li></ul></div>
+            </div>
+<pre><span class="c"># finance.gold.net_revenue  (metric view, illustrative)</span>
+<span class="k">version:</span> 1.1
+<span class="k">source:</span> finance.gold.revenue_lines
+<span class="k">filter:</span> is_intercompany = false
+<span class="k">dimensions:</span>
+  - <span class="k">name:</span> Fiscal Quarter     <span class="k">expr:</span> fiscal_quarter      <span class="c"># Jul–Jun financial year</span>
+  - <span class="k">name:</span> State              <span class="k">expr:</span> customer_state
+  - <span class="k">name:</span> Product Category   <span class="k">expr:</span> product_category    <span class="c"># current hierarchy</span>
+<span class="k">measures:</span>
+  - <span class="k">name:</span> Net Revenue
+    <span class="k">expr:</span> SUM(gross_amount_ex_gst - returns_amount - rebate_accrual)</pre>
+          </div>
+          <div class="aka">
+            <div class="aka-label">You might hear this called</div>
+            <div class="aka-terms"><span>semantic layer</span><span>metrics layer</span><span>headless BI</span><span>metric store</span><span>certified metrics</span><span>single source of truth</span></div>
+          </div>
+        </div>
+        <div class="ministack" data-step="6"></div>
+      </div>
+
+      <div class="act" style="--accent: var(--a4)"><span class="act-num">Act 3</span><span class="act-name">Infer</span><span class="act-sub">The platform learns the business as it's used</span></div>
+
+      <!-- 7. Ontology -->
+      <div class="chapter" style="--accent: var(--a4)">
+        <div class="num">7</div>
+        <div class="body">
+          <h3 data-practitioner-html="&lt;span class=&quot;hl&quot;&gt;Phase 7 · Infer:&lt;/span&gt; the Ontology"><span class="hl">Then the platform learns the business</span> as people use it.</h3>
+          <p class="what">As people and AI agents query through Genie, the <b>Ontology</b> infers the concepts behind their questions, such as who counts as a "key account" or that "East coast" means NSW, VIC and QLD. Unlike the curated layers, it isn't hand-built: concepts are usable as soon as they're inferred, and stewards review them afterwards rather than signing them off in advance. The curated layers are the guardrails, so every concept resolves to certified metrics and inherits Unity Catalog permissions.</p>
+          <div class="convo">
+            <div class="bubble q" data-who="Regional GM">How are our key accounts on the East coast tracking against last year?</div>
+            <div class="bubble a" data-who="Genie · using inferred concepts">Key accounts (42 top-tier rebate customers) in NSW, VIC and QLD: Net Revenue (certified) is up 3.4% year on year. I've saved "key accounts" for everyone, marked <i>inferred</i> and queued for steward review.</div>
+          </div>
+          <p class="unlock"><b>Unlocks:</b> answers to questions nobody modelled, and a vocabulary that grows with use. <b>But:</b> Power BI and Tableau reports still carry their own copies of the logic.</p>
+          <div class="decision"><b>Decision needed from leadership:</b> how much freedom inferred concepts get, e.g. usable straight away in most domains, held for approval in People and Risk.</div>
+          <div class="practice">
+            <div class="practice-head"><span>Practitioner detail</span><span class="dur">Starts with the first Genie space, then continuous</span></div>
+            <div class="practice-grid">
+              <div><h4>Activities</h4><ul><li>Seed the Ontology with the curated layers</li><li>Infer concepts from questions, query history and documents</li><li>Light-touch steward review</li><li>Promote mature concepts into the glossary</li></ul></div>
+              <div><h4>Deliverables</h4><ul><li>Inferred concepts with confidence and usage</li><li>Review and promotion rules</li><li>Guardrails on what must never be inferred</li></ul></div>
+              <div><h4>Who</h4><ul><li><b>Lead:</b> Head of Data</li><li><b>Guardrails:</b> Head of Governance</li><li><b>Review, not authoring:</b> Data Stewards</li></ul></div>
+              <div><h4>On the platform</h4><ul><li>Genie Ontology <i>(confirm naming and availability)</i></li><li>Consumed by Genie, Agent Bricks and Apps</li><li>AI Gateway logging of every inference</li></ul></div>
+            </div>
+          </div>
+          <div class="aka">
+            <div class="aka-label">You might hear this called</div>
+            <div class="aka-terms"><span>knowledge graph</span><span>semantic model</span><span>context layer</span><span>emergent taxonomy</span><span>AI-inferred metadata</span><span>digital twin</span></div>
+          </div>
+        </div>
+        <div class="ministack" data-step="7"></div>
+      </div>
+
+      <div class="act" style="--accent: var(--a3)"><span class="act-num">Act 4</span><span class="act-name">Operate</span><span class="act-sub">Use it everywhere, and keep it true</span></div>
+
+      <!-- 8. Activate -->
+      <div class="chapter" style="--accent: var(--a3)">
+        <div class="num">8</div>
+        <div class="body">
+          <h3 data-practitioner-html="&lt;span class=&quot;hl&quot;&gt;Phase 8 · Activate:&lt;/span&gt; Power BI, Tableau, Genie and agents"><span class="hl">Then every tool gives the same answer,</span> including AI.</h3>
+          <p class="what">Power BI and Tableau reports are pointed at the certified metrics instead of redefining them. People keep the tools they like; only the copy of the logic goes away. Genie and AI agents use the same certified glossary, taxonomy, entity model and metrics, plus the concepts the Ontology has inferred, so a plain-English question gets the board-pack answer, and an explanation.</p>
+          <div class="convo">
+            <div class="bubble q" data-who="CFO">What was Net Revenue in Q1 FY27, and why is NSW down?</div>
+            <div class="trio">
+              <div class="bubble a" data-who="Board pack"><span class="num-big">$412.6m</span></div>
+              <div class="bubble a" data-who="Power BI"><span class="num-big">$412.6m</span></div>
+              <div class="bubble a" data-who="Tableau"><span class="num-big">$412.6m</span></div>
+            </div>
+            <div class="bubble a" data-who="Genie">$412.6m (certified definition). NSW is down 6.1% on Q4 FY26, driven by the Outdoor category at three distributors whose rebate tier changed in August. Sources: finance.net_revenue, SAP condition contracts.</div>
+          </div>
+          <p class="unlock"><b>Unlocks:</b> one number in every tool, and AI you can put in front of the board. <b>But:</b> the business will change next quarter. Who keeps this true?</p>
+          <div class="decision"><b>Decision needed from leadership:</b> a sunset date for uncertified copies of key metrics in Power BI, Tableau and Excel.</div>
+          <div class="practice">
+            <div class="practice-head"><span>Practitioner detail</span><span class="dur">≈ 4 weeks for the first domain</span></div>
+            <div class="practice-grid">
+              <div><h4>Activities</h4><ul><li>Repoint Power BI semantic models and Tableau published data sources to Databricks SQL</li><li>Retire duplicate DAX measures and calculated fields</li><li>Set up a Genie space for each domain, with accuracy benchmarks</li><li>Publish into Microsoft Teams and the intranet</li></ul></div>
+              <div><h4>Deliverables</h4><ul><li>Thin reports on certified metrics</li><li>Retirement list and sunset plan</li><li>Genie space with a measured accuracy benchmark</li></ul></div>
+              <div><h4>Who</h4><ul><li><b>Lead:</b> BI leads</li><li>Business champions in each team</li><li>Head of Data</li></ul></div>
+              <div><h4>On the platform</h4><ul><li>Power BI and Tableau connectors with Entra ID single sign-on, so row and column security carry through</li><li>Genie, AI/BI dashboards, Agent Bricks, Databricks Apps</li></ul></div>
+            </div>
+          </div>
+          <div class="aka">
+            <div class="aka-label">You might hear this called</div>
+            <div class="aka-terms"><span>self-service BI</span><span>certified datasets</span><span>conversational analytics</span><span>data products</span><span>AI agents</span><span>report rationalisation</span></div>
+          </div>
+        </div>
+        <div class="ministack" data-step="8"></div>
+      </div>
+
+      <!-- 9. Sustain -->
+      <div class="chapter" style="--accent: var(--a3)">
+        <div class="num">9</div>
+        <div class="body">
+          <h3 data-practitioner-html="&lt;span class=&quot;hl&quot;&gt;Phase 9 · Sustain:&lt;/span&gt; operating model, change and assurance"><span class="hl">Finally, we keep meaning true</span> as the business changes.</h3>
+          <p class="what">Businesses change: acquisitions, restructures, new products, new regulation. Definitions are versioned, changes are approved and impact-assessed before they go live, data quality is monitored, and every AI answer is logged and traceable. Then we repeat the cycle for the next domain, faster each time.</p>
+          <div class="convo">
+            <div class="bubble a" data-who="Change request CR-0142">Proposed: include the newly acquired WA business in Net Revenue from 1 January. Impact from lineage: 3 metric views, 37 Power BI reports, 9 Tableau workbooks, 2 Genie spaces. Approved by the Data Owner; effective date set.</div>
+          </div>
+          <p class="unlock"><b>Unlocks:</b> meaning that stays right without heroics, and evidence for the Audit &amp; Risk Committee.</p>
+          <div class="practice">
+            <div class="practice-head"><span>Practitioner detail</span><span class="dur">Ongoing</span></div>
+            <div class="practice-grid">
+              <div><h4>Activities</h4><ul><li>Fortnightly steward forum; monthly Council</li><li>Change control for definitions and hierarchies</li><li>Quality monitoring on certified tables</li><li>Regular review of AI answers and inferred concepts</li><li>Start the next domain</li></ul></div>
+              <div><h4>Deliverables</h4><ul><li>Operating model and RACI</li><li>Data quality targets for certified assets</li><li>Quarterly meaning health report to the Audit &amp; Risk Committee</li></ul></div>
+              <div><h4>Who</h4><ul><li><b>Owner:</b> Head of Governance</li><li>Stewards, platform team</li><li>Internal Audit (assurance)</li></ul></div>
+              <div><h4>On the platform</h4><ul><li>Unity Catalog lineage, audit logs and system tables</li><li>Data quality monitoring</li><li>AI Gateway (usage logging, guardrails, PII masking)</li><li>Bundles and CI/CD for controlled change</li></ul></div>
+            </div>
+          </div>
+          <div class="aka">
+            <div class="aka-label">You might hear this called</div>
+            <div class="aka-terms"><span>data stewardship</span><span>change management</span><span>data quality</span><span>continuous assurance</span><span>AI governance</span><span>DataOps</span></div>
+          </div>
+        </div>
+        <div class="ministack" data-step="9"></div>
+      </div>
+
+      <div class="finale">
+        <b>Same question. One answer, everywhere.</b>
+        We started with three numbers and a month-end argument. We finished with one agreed definition, consistent groupings, protected personal information, a map of how the business connects, a calculation proven against the board pack, an Ontology that keeps learning from every question, the same answer in Power BI, Tableau and Genie, and a process that keeps it true. Then we do it again for Supply Chain, Customer and People.
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Your landscape: where meaning lives today, and where it goes</h2>
+    <p class="story-intro">We don't replace the systems your people rely on. We move the <b>definition</b> out of each tool and into one governed place, and every tool reads from it.</p>
+    <table class="grid">
+      <thead><tr><th>System</th><th>Where meaning lives today</th><th>What changes</th><th>Stays the system of record for</th></tr></thead>
+      <tbody>
+        <tr><td>SAP S/4HANA &amp; ECC</td><td>Configuration, CDS views, master-data hierarchies, condition records</td><td>Hierarchies and master data are harvested as the source for the taxonomy and entity model; data is shared via SAP Business Data Cloud or Lakeflow</td><td>Transactions, master data, financial postings</td></tr>
+        <tr><td>SAP BW / BW/4HANA</td><td>InfoObjects, key figures, query-level calculations</td><td>Key figures become metric views; BW queries are retired over time</td><td>Legacy reporting, during the transition</td></tr>
+        <tr><td>Power BI</td><td>DAX measures duplicated across semantic models; row-level security in each model</td><td>Models connect to certified metrics on Databricks SQL; security is enforced once in Unity Catalog</td><td>Report design and distribution</td></tr>
+        <tr><td>Tableau</td><td>Calculated fields in workbooks and published data sources</td><td>Published data sources point at certified metrics; duplicate calculations are retired</td><td>Visual exploration</td></tr>
+        <tr><td>Databricks</td><td>Gold tables built by each team</td><td>Becomes the home of the meaning layer: glossary, tags, entity model, metric views, the AI-inferred Ontology, policies and lineage</td><td>Governed analytics and AI</td></tr>
+        <tr><td>Salesforce</td><td>Account and opportunity definitions, pipeline stages</td><td>Accounts are mapped to the Customer entity; pipeline metrics are certified</td><td>Sales activity</td></tr>
+        <tr><td>Workday</td><td>Headcount and FTE logic in HR reports</td><td>Employee and Position entities; Headcount defined once, sensitive fields masked by tag</td><td>People data</td></tr>
+        <tr><td>ServiceNow</td><td>Incident, asset and service definitions</td><td>Asset and Service entities linked to Plant and Cost centre</td><td>IT and service operations</td></tr>
+        <tr><td>Excel &amp; SharePoint</td><td>Board-pack adjustments, policies, mapping tables</td><td>Mapping tables become governed reference data; documents are indexed for Genie with permissions intact</td><td>Narrative and commentary</td></tr>
+        <tr><td>Microsoft Entra ID</td><td>Groups and roles, managed separately per tool</td><td>One set of groups synced to Unity Catalog and used by every policy</td><td>Identity</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Architecture: the meaning layer at the centre</h2>
+    <div class="arch">
+      <svg viewBox="0 0 1100 612" role="img" aria-label="Architecture: SAP, Salesforce, Workday, ServiceNow, SharePoint and Excel flow through SAP Business Data Cloud, Lakeflow Connect and file ingestion into the Databricks lakehouse. Bronze, Silver and Gold feed the meaning layer: a curated glossary, taxonomy, entity model and metric views, and an AI-inferred Ontology learned from usage and documents, all inside Unity Catalog. Power BI, Tableau, Excel, Genie, agents and apps consume the certified meaning. Entra ID provides identity and an optional enterprise catalogue syncs metadata. Everything is hosted in Australian cloud regions.">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5A6F77"/></marker>
+          <marker id="ahB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2272B4"/></marker>
+        </defs>
+        <style>
+          .t-h { font: 700 11px sans-serif; letter-spacing: .12em; fill: #5A6F77; }
+          .t-tag { font: 700 10.5px sans-serif; letter-spacing: .12em; }
+          .t-b { font: 700 14px sans-serif; fill: #1B3139; }
+          .t-s { font: 400 11px sans-serif; fill: #5A6F77; }
+          .t-n { font: 600 12.5px sans-serif; fill: #1B3139; }
+          .t-w { font: 700 12.5px sans-serif; fill: #fff; }
+          .box { fill: #fff; stroke: #DCE0E2; stroke-width: 1; }
+          .flow { fill: none; stroke: #5A6F77; stroke-width: 1.4; }
+        </style>
+
+        <!-- Column headers -->
+        <text class="t-h" x="20" y="44">SOURCES</text>
+        <text class="t-h" x="220" y="44">INGEST &amp; SHARE</text>
+        <text class="t-h" x="880" y="44">CONSUME</text>
+
+        <!-- Unity Catalog frame -->
+        <rect x="405" y="30" width="450" height="506" rx="12" fill="#EAF2FA" stroke="#2272B4" stroke-dasharray="6 4"/>
+        <text class="t-tag" x="420" y="50" fill="#2272B4">UNITY CATALOG · ONE GOVERNANCE PLANE</text>
+        <text class="t-h" x="420" y="86">LAKEHOUSE</text>
+        <text class="t-h" x="625" y="86">MEANING LAYER</text>
+
+        <!-- Sources -->
+        <rect class="box" x="20" y="60" width="175" height="46" rx="8"/><text class="t-n" x="32" y="80">SAP S/4HANA / ECC</text><text class="t-s" x="32" y="96">Finance, sales, materials</text>
+        <rect class="box" x="20" y="116" width="175" height="46" rx="8"/><text class="t-n" x="32" y="136">SAP BW / BW/4HANA</text><text class="t-s" x="32" y="152">Key figures, hierarchies</text>
+        <rect class="box" x="20" y="172" width="175" height="46" rx="8"/><text class="t-n" x="32" y="192">Salesforce</text><text class="t-s" x="32" y="208">Accounts, pipeline</text>
+        <rect class="box" x="20" y="228" width="175" height="46" rx="8"/><text class="t-n" x="32" y="248">Workday</text><text class="t-s" x="32" y="264">People, positions</text>
+        <rect class="box" x="20" y="284" width="175" height="46" rx="8"/><text class="t-n" x="32" y="304">ServiceNow</text><text class="t-s" x="32" y="320">Assets, incidents</text>
+        <rect class="box" x="20" y="340" width="175" height="46" rx="8"/><text class="t-n" x="32" y="360">SharePoint</text><text class="t-s" x="32" y="376">Policies, contracts</text>
+        <rect class="box" x="20" y="396" width="175" height="46" rx="8"/><text class="t-n" x="32" y="416">Excel models</text><text class="t-s" x="32" y="432">Mappings, adjustments</text>
+
+        <!-- Ingest -->
+        <rect class="box" x="220" y="60" width="165" height="102" rx="8" stroke="#5A6F77"/>
+        <text class="t-n" x="232" y="84">SAP Business</text><text class="t-n" x="232" y="100">Data Cloud</text><text class="t-s" x="232" y="120">Zero-copy Delta Sharing</text><text class="t-s" x="232" y="136">of SAP data products</text>
+        <rect class="box" x="220" y="172" width="165" height="214" rx="8" stroke="#5A6F77"/>
+        <text class="t-n" x="232" y="196">Lakeflow Connect</text><text class="t-s" x="232" y="216">Managed connectors</text><text class="t-s" x="232" y="232">for SaaS and databases</text><text class="t-s" x="232" y="260">+ Lakehouse Federation</text><text class="t-s" x="232" y="276">for query-in-place</text>
+        <rect class="box" x="220" y="396" width="165" height="46" rx="8" stroke="#5A6F77"/>
+        <text class="t-n" x="232" y="416">Volumes &amp; uploads</text><text class="t-s" x="232" y="432">Governed files</text>
+
+        <!-- source -> ingest arrows -->
+        <path class="flow" d="M195,83 L218,83" marker-end="url(#ah)"/>
+        <path class="flow" d="M195,139 L218,139" marker-end="url(#ah)"/>
+        <path class="flow" d="M195,195 L218,195" marker-end="url(#ah)"/>
+        <path class="flow" d="M195,251 L218,251" marker-end="url(#ah)"/>
+        <path class="flow" d="M195,307 L218,307" marker-end="url(#ah)"/>
+        <path class="flow" d="M195,363 L218,363" marker-end="url(#ah)"/>
+        <path class="flow" d="M195,419 L218,419" marker-end="url(#ah)"/>
+
+        <!-- Lakehouse -->
+        <rect class="box" x="420" y="100" width="180" height="70" rx="8"/><text class="t-b" x="432" y="124">Bronze</text><text class="t-s" x="432" y="142">Raw, as landed</text><text class="t-s" x="432" y="158">from every source</text>
+        <rect class="box" x="420" y="196" width="180" height="70" rx="8"/><text class="t-b" x="432" y="220">Silver</text><text class="t-s" x="432" y="238">Cleaned, conformed,</text><text class="t-s" x="432" y="254">keys matched</text>
+        <rect class="box" x="420" y="292" width="180" height="70" rx="8" stroke="#00A972" stroke-width="1.5"/><text class="t-b" x="432" y="316">Gold entities</text><text class="t-s" x="432" y="334">Customer, Material, Order,</text><text class="t-s" x="432" y="350">Revenue line, Employee…</text>
+        <rect class="box" x="420" y="388" width="180" height="54" rx="8"/><text class="t-b" x="432" y="410">Vector Search</text><text class="t-s" x="432" y="428">Documents, permissions kept</text>
+
+        <path class="flow" d="M385,135 L418,135" marker-end="url(#ah)"/>
+        <path class="flow" d="M385,200 L400,200 L400,150 L418,150" marker-end="url(#ah)"/>
+        <path class="flow" d="M385,415 L418,415" marker-end="url(#ah)"/>
+        <path class="flow" d="M510,170 L510,194" marker-end="url(#ah)"/>
+        <path class="flow" d="M510,266 L510,290" marker-end="url(#ah)"/>
+
+        <!-- Meaning layer -->
+        <rect x="625" y="100" width="215" height="58" rx="8" fill="#fff" stroke="#FF3621" stroke-width="1.5"/><text class="t-b" x="637" y="123">Business glossary</text><text class="t-s" x="637" y="142">Definitions, owners, certification</text>
+        <rect x="625" y="168" width="215" height="58" rx="8" fill="#fff" stroke="#E07A00" stroke-width="1.5"/><text class="t-b" x="637" y="191">Taxonomy &amp; governed tags</text><text class="t-s" x="637" y="210">Hierarchies, sensitivity classes</text>
+        <rect x="625" y="236" width="215" height="58" rx="8" fill="#fff" stroke="#00A972" stroke-width="1.5"/><text class="t-b" x="637" y="259">Entity model</text><text class="t-s" x="637" y="278">Entities, relationships, keys</text>
+        <rect x="625" y="304" width="215" height="58" rx="8" fill="#fff" stroke="#2272B4" stroke-width="1.5"/><text class="t-b" x="637" y="327">Metric Views</text><text class="t-s" x="637" y="346">Certified KPIs, tested, versioned</text>
+        <path class="flow" d="M600,327 L623,333" marker-end="url(#ah)"/>
+        <path class="flow" d="M600,310 L612,265 L623,265" marker-end="url(#ah)"/>
+        <rect x="625" y="380" width="215" height="66" rx="8" fill="#F7F3FD" stroke="#7B4FD6" stroke-width="1.5" stroke-dasharray="5 3"/>
+        <text class="t-tag" x="637" y="398" fill="#7B4FD6">INFERRED</text>
+        <text class="t-b" x="637" y="415">Ontology</text><text class="t-s" x="637" y="434">Learned from questions and use</text>
+        <path class="flow" d="M732,362 L732,378" marker-end="url(#ah)"/>
+        <path class="flow" d="M600,415 L623,415" marker-end="url(#ah)"/>
+        <path class="flow" d="M840,413 L862,413"/>
+
+        <!-- Governance strip -->
+        <rect x="420" y="462" width="420" height="58" rx="8" fill="#2272B4"/>
+        <text class="t-w" x="630" y="486" text-anchor="middle">ABAC access policies · Lineage · Audit</text>
+        <text class="t-w" x="630" y="504" text-anchor="middle">Data quality monitoring · AI Gateway</text>
+
+        <!-- Consume -->
+        <path class="flow" d="M840,333 L862,333"/>
+        <path class="flow" d="M862,134 L862,434"/>
+        <rect class="box" x="880" y="110" width="200" height="48" rx="8"/><text class="t-n" x="892" y="131">Power BI</text><text class="t-s" x="892" y="147">Reports on certified metrics</text>
+        <rect class="box" x="880" y="170" width="200" height="48" rx="8"/><text class="t-n" x="892" y="191">Tableau</text><text class="t-s" x="892" y="207">Published data sources</text>
+        <rect class="box" x="880" y="230" width="200" height="48" rx="8"/><text class="t-n" x="892" y="251">Excel</text><text class="t-s" x="892" y="267">Live, governed connection</text>
+        <rect x="880" y="290" width="200" height="48" rx="8" fill="#FF3621"/><text class="t-w" x="892" y="311">Genie</text><text class="t-s" x="892" y="327" style="fill:#fff">Ask in plain English, in Teams</text>
+        <rect class="box" x="880" y="350" width="200" height="48" rx="8"/><text class="t-n" x="892" y="371">AI agents</text><text class="t-s" x="892" y="387">Agent Bricks, Copilot via MCP</text>
+        <rect class="box" x="880" y="410" width="200" height="48" rx="8"/><text class="t-n" x="892" y="431">Databricks Apps</text><text class="t-s" x="892" y="447">Operational tools, write-back</text>
+        <path class="flow" d="M862,134 L878,134" marker-end="url(#ah)"/>
+        <path class="flow" d="M862,194 L878,194" marker-end="url(#ah)"/>
+        <path class="flow" d="M862,254 L878,254" marker-end="url(#ah)"/>
+        <path class="flow" d="M862,314 L878,314" marker-end="url(#ah)"/>
+        <path class="flow" d="M862,374 L878,374" marker-end="url(#ah)"/>
+        <path class="flow" d="M862,434 L878,434" marker-end="url(#ah)"/>
+
+        <!-- Identity + enterprise catalogue -->
+        <rect class="box" x="20" y="470" width="365" height="50" rx="8" stroke-dasharray="5 4"/>
+        <text class="t-n" x="32" y="490">Enterprise catalogue (optional)</text><text class="t-s" x="32" y="507">Collibra, Alation or Microsoft Purview, synced with Unity Catalog</text>
+        <path class="flow" d="M385,495 L403,495" stroke="#2272B4" stroke-dasharray="4 3" marker-end="url(#ahB)"/>
+        <rect class="box" x="880" y="478" width="200" height="50" rx="8"/>
+        <text class="t-n" x="892" y="498">Microsoft Entra ID</text><text class="t-s" x="892" y="515">SSO and SCIM groups</text>
+        <path class="flow" d="M878,503 L857,503" stroke="#2272B4" marker-end="url(#ahB)"/>
+
+        <!-- Sovereignty strip -->
+        <rect x="20" y="558" width="1060" height="36" rx="8" fill="#1B3139"/>
+        <text class="t-w" x="550" y="581" text-anchor="middle">Hosted in Australian cloud regions (e.g. AWS Sydney, Azure Australia East) · data and metadata stay onshore</text>
+      </svg>
+    </div>
+    <div class="arch-notes">
+      <div style="--accent: var(--a2)"><b>Left to right:</b> SAP data products are shared without copying through SAP Business Data Cloud. Lakeflow Connect brings in Salesforce, Workday, ServiceNow and SharePoint, and everything lands as governed Delta tables.</div>
+      <div style="--accent: var(--red)"><b>In the middle:</b> the curated meaning layer (glossary, taxonomy, entity model and metric views) sits on top of Gold entities, and is the one place definitions are written. The Ontology is inferred on top of it from how people and agents query, and from documents.</div>
+      <div style="--accent: var(--a3)"><b>Around everything:</b> Unity Catalog applies the same access, lineage and audit to Power BI, Tableau, Excel, Genie and agents, using Entra ID groups.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What each stakeholder gets, and what we need from them</h2>
+    <div class="people">
+      <div class="person"><div class="role">CEO · COO</div><h3>Decisions, not debates</h3><p><b>You get</b>One number in every forum, and AI the business can rely on.</p><p><b>We need</b>Visible sponsorship, and to hold leaders to the certified number.</p></div>
+      <div class="person"><div class="role">CFO</div><h3>A faster, provable close</h3><p><b>You get</b>Board-pack metrics reconciled automatically and traceable to SAP postings.</p><p><b>We need</b>Finance to own the first domain and nominate Data Owners and Stewards.</p></div>
+      <div class="person"><div class="role">Head of Governance</div><h3>Policy that enforces itself</h3><p><b>You get</b>Classification and access rules bound to tags, evidence of control, and lineage for audit.</p><p><b>We need</b>You to chair the Council, own the classification scheme and arbitrate definitions.</p></div>
+      <div class="person"><div class="role">Head of Data</div><h3>Build once, serve everyone</h3><p><b>You get</b>Fewer duplicate pipelines and reports, a clear backlog, and a platform AI can trust.</p><p><b>We need</b>You to lead discovery, the entity model and metric engineering, the Ontology rollout, and the BI migration.</p></div>
+      <div class="person"><div class="role">CIO · CISO</div><h3>Fewer copies, less risk</h3><p><b>You get</b>One identity model, onshore hosting, and less data copied into BI tools.</p><p><b>We need</b>Entra ID integration, network patterns, and sign-off on AI guardrails.</p></div>
+      <div class="person"><div class="role">Chief Risk Officer · Privacy</div><h3>Answer the regulator in hours</h3><p><b>You get</b>Know where personal information lives, who accessed it, and what an AI model saw.</p><p><b>We need</b>Input on the sensitivity scheme and on the rules for automated decisions.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Australian obligations this supports</h2>
+    <p class="story-intro">A meaning layer doesn't make you compliant on its own. It makes the evidence much easier to produce. <i>Confirm applicability with your legal and compliance teams.</i></p>
+    <table class="grid">
+      <thead><tr><th>Obligation</th><th>Applies</th><th>What it asks of you</th><th>How the meaning layer helps</th></tr></thead>
+      <tbody>
+        <tr><td>Privacy Act 1988 &amp; APPs</td><td><span class="pill all">Most organisations</span></td><td>Know what personal information you hold, protect it, and handle access and correction requests. From December 2026, privacy policies must explain how personal information is used in substantially automated decisions.</td><td>Personal information tagged at column level, masked by policy, and traced through lineage to every report, model and agent that uses it.</td></tr>
+        <tr><td>Notifiable Data Breaches scheme</td><td><span class="pill all">Most organisations</span></td><td>Assess a suspected breach quickly and notify affected individuals.</td><td>Classification plus lineage tells you within hours what data was exposed and whose it was.</td></tr>
+        <tr><td>APRA CPS 234</td><td><span class="pill cond">If APRA-regulated</span></td><td>Classify information assets by criticality and sensitivity, with controls to match.</td><td>Governed tags are the classification, and ABAC policies are the controls, applied consistently.</td></tr>
+        <tr><td>APRA CPS 230</td><td><span class="pill cond">If APRA-regulated</span></td><td>Manage operational risk for critical operations and material service providers.</td><td>Documented data flows, owners and quality controls for the data behind critical operations.</td></tr>
+        <tr><td>SOCI Act 2018</td><td><span class="pill cond">If critical infrastructure</span></td><td>A risk management program covering critical assets and their data.</td><td>An inventory of asset data, access controls and audit trails.</td></tr>
+        <tr><td>AASB 15 &amp; financial reporting</td><td><span class="pill all">Reporting entities</span></td><td>Revenue recognised consistently, with reported numbers supported by evidence.</td><td>Revenue definitions certified against AASB 15 and traceable from board pack to SAP posting.</td></tr>
+        <tr><td>Australian AI guidance (Voluntary AI Safety Standard)</td><td><span class="pill">Voluntary</span></td><td>Data governance, record keeping, transparency and human oversight for AI.</td><td>Every AI answer uses certified definitions and is logged through AI Gateway, with lineage back to source.</td></tr>
+        <tr><td>Data sovereignty</td><td><span class="pill">Policy / contractual</span></td><td>Keep data, and often metadata, onshore.</td><td>Deployed in Australian cloud regions, with governance metadata held in the same region.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Roadmap: first value in one quarter, then scale</h2>
+    <div class="gantt">
+      <div class="g-axis"><div></div><div class="months"><span>M1</span><span>M2</span><span>M3</span><span>M4</span><span>M5</span><span>M6</span><span>M7</span><span>M8</span><span>M9</span><span>M10</span><span>M11</span><span>M12</span></div></div>
+      <div class="g-row"><div class="lbl">Mobilise<small>Sponsor, Council, first domain</small></div><div class="track"><div class="bar" style="--accent: var(--a1); left:0; width:4.2%"></div></div></div>
+      <div class="g-row"><div class="lbl">Discover · Finance<small>Inventory and conflict register</small></div><div class="track"><div class="bar" style="--accent: var(--a1); left:4.2%; width:8.3%">Discover</div></div></div>
+      <div class="g-row"><div class="lbl">Model · Finance<small>Glossary, taxonomy, entity model, metrics</small></div><div class="track"><div class="bar" style="--accent: var(--a2); left:10.5%; width:14.5%">Model</div></div></div>
+      <div class="g-row"><div class="lbl">Infer · Ontology<small>Learns from Genie usage, then continuous</small></div><div class="track"><div class="bar" style="--accent: var(--a4); left:20.8%; width:12.5%">Infer</div><div class="bar ghost" style="--accent: var(--a4); left:33.3%; width:66.7%">Learning from every domain</div></div></div>
+      <div class="g-row"><div class="lbl">Activate · Finance<small>Power BI, Tableau, Genie</small></div><div class="track"><div class="bar" style="--accent: var(--a3); left:22.9%; width:10.4%">Activate</div></div></div>
+      <div class="g-row"><div class="lbl">Wave 2<small>Supply chain (DIFOT) and Customer</small></div><div class="track"><div class="bar" style="--accent: #4A6570; left:33.3%; width:33.3%">Supply chain · Customer</div></div></div>
+      <div class="g-row"><div class="lbl">Wave 3<small>People, Assets, Risk</small></div><div class="track"><div class="bar" style="--accent: #4A6570; left:66.6%; width:33.4%">People · Assets · Risk</div></div></div>
+      <div class="g-row"><div class="lbl">Sustain<small>Operating model, always on</small></div><div class="track"><div class="bar ghost" style="--accent: var(--a3); left:4.2%; width:95.8%">Stewardship · change control · quality · AI review</div></div></div>
+      <div class="milestones">
+        <div style="--accent: var(--a1)"><b>Week 2</b>Sponsor, Council and Finance Data Owners named</div>
+        <div style="--accent: var(--a1)"><b>Week 6</b>Conflict register with $ impact presented to the CFO</div>
+        <div style="--accent: var(--a2)"><b>Week 12</b>First certified metrics reconcile to the board pack</div>
+        <div style="--accent: var(--a3)"><b>Week 16</b>Power BI, Tableau and Genie show the same Net Revenue; first inferred concepts in use</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Who does what (RACI)</h2>
+    <table class="grid raci">
+      <thead><tr><th>Activity</th><th>Exec sponsor</th><th>Head of Governance</th><th>Head of Data</th><th>Data Owner</th><th>Data Steward</th><th>Platform &amp; BI</th></tr></thead>
+      <tbody>
+        <tr><td>Set priorities and funding</td><td class="r-A">A</td><td class="r-R">R</td><td class="r-R">R</td><td class="r-C">C</td><td class="r-I">I</td><td class="r-I">I</td></tr>
+        <tr><td>Approve a business definition</td><td class="r-I">I</td><td class="r-C">C</td><td class="r-C">C</td><td class="r-A">A</td><td class="r-R">R</td><td class="r-I">I</td></tr>
+        <tr><td>Classification scheme and access policy</td><td class="r-I">I</td><td class="r-A">A</td><td class="r-C">C</td><td class="r-C">C</td><td class="r-R">R</td><td class="r-R">R</td></tr>
+        <tr><td>Entity model and conformed entities</td><td class="r-I">I</td><td class="r-C">C</td><td class="r-A">A</td><td class="r-C">C</td><td class="r-C">C</td><td class="r-R">R</td></tr>
+        <tr><td>Ontology guardrails and inferred-concept review</td><td class="r-I">I</td><td class="r-A">A</td><td class="r-R">R</td><td class="r-C">C</td><td class="r-R">R</td><td class="r-R">R</td></tr>
+        <tr><td>Metric code and reconciliation tests</td><td class="r-I">I</td><td class="r-I">I</td><td class="r-A">A</td><td class="r-C">C</td><td class="r-R">R</td><td class="r-R">R</td></tr>
+        <tr><td>Power BI, Tableau and Genie activation</td><td class="r-I">I</td><td class="r-I">I</td><td class="r-A">A</td><td class="r-C">C</td><td class="r-C">C</td><td class="r-R">R</td></tr>
+        <tr><td>Approve changes to certified meaning</td><td class="r-I">I</td><td class="r-C">C</td><td class="r-C">C</td><td class="r-A">A</td><td class="r-R">R</td><td class="r-R">R</td></tr>
+        <tr><td>Assurance and Board reporting</td><td class="r-I">I</td><td class="r-A">A</td><td class="r-R">R</td><td class="r-C">C</td><td class="r-C">C</td><td class="r-I">I</td></tr>
+      </tbody>
+    </table>
+    <p class="legend"><b class="r-R">R</b> Responsible · <b class="r-A">A</b> Accountable · <b class="r-C">C</b> Consulted · <b class="r-I">I</b> Informed</p>
+  </section>
+
+  <section>
+    <div class="two">
+      <div class="card">
+        <h2>How we measure success</h2>
+        <ul>
+          <li><b>Trust:</b> conflicting definitions among the top 20 KPIs, from today's baseline to zero.</li>
+          <li><b>Speed:</b> month-end reconciliation effort, from days to hours.</li>
+          <li><b>Adoption:</b> share of Power BI and Tableau reports on certified metrics.</li>
+          <li><b>AI quality:</b> Genie benchmark accuracy on certified domains.</li>
+          <li><b>Control:</b> share of in-scope columns classified, and time to scope a privacy request or breach.</li>
+          <li><b>Agility:</b> time to add or change a certified KPI.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Next steps</h2>
+        <ol>
+          <li><b>Executive alignment (60 min):</b> confirm the sponsor, the first domain and the Council chair.</li>
+          <li><b>Two-week discovery sprint:</b> we scan Power BI, Tableau and the in-scope SAP objects, and bring back a Net Revenue conflict register with the dollar impact.</li>
+          <li><b>Council kick-off:</b> agree the decision rights, the classification scheme and the success measures.</li>
+          <li><b>Decision gate at week 6:</b> approve the Model and Activate phases for Finance and choose the domains for Wave 2.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="elevator">
+      "Today, the meaning of our numbers is copied into every tool, so every tool has a slightly different truth. We'll write it down <em>once</em>: what our words mean, how we group them, how the business connects, and how we calculate it. Then Power BI, Tableau and AI all read the same definition, with governance built in. <em>One meaning, everywhere</em>, starting with Net Revenue in one quarter."
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">Draft v1 for discussion. Figures in the running example are illustrative. Confirm current Databricks product naming and availability (e.g. Ontology, Metric View YAML version, BI tool integration with metric views) and the applicability of regulatory obligations before external use.</footer>
+
+<button type="button" class="present-btn" title="Present as slides (P)">&#9654; Present<kbd>P</kbd></button>
+<div id="deck" aria-hidden="true">
+  <div class="stage">
+    <div class="slide-inner"></div>
+    <div class="deck-foot"><span class="scen"></span><span class="count"></span></div>
+    <div class="deck-progress"></div>
+  </div>
+  <div class="deck-help">&larr; &rarr; or click to move &nbsp;·&nbsp; V switches Executive / Practitioner view &nbsp;·&nbsp; F full screen &nbsp;·&nbsp; Esc to exit</div>
+</div>
+
+<script>
+  // Customer name: change once here and it updates everywhere.
+  const CUSTOMER = "[Customer]";
+  document.querySelectorAll(".cust").forEach(el => { el.textContent = CUSTOMER; });
+</script>
+
+<script>
+  // Builds the small "growing stack" beside each chapter.
+  const layers = [
+    ["Sponsor & Council", "var(--a1)"],
+    ["Meaning inventory", "var(--a1)"],
+    ["Business glossary", "var(--a2)"],
+    ["Taxonomy & tags", "var(--a2)"],
+    ["Business relationships", "var(--a2)"],
+    ["Metric Views", "var(--a2)"],
+    ["Ontology", "var(--a4)"],
+    ["Power BI · Tableau · Genie", "var(--a3)"],
+    ["Operating model", "var(--a3)"]
+  ];
+  document.querySelectorAll(".ministack").forEach(el => {
+    const step = +el.dataset.step;
+    layers.slice().reverse().forEach(([name, color], ri) => {
+      const i = layers.length - 1 - ri;
+      const d = document.createElement("div");
+      d.textContent = name;
+      d.style.setProperty("--layer", color);
+      if (i < step) d.classList.add("on");
+      if (i === step - 1) d.classList.add("new");
+      el.appendChild(d);
+    });
+  });
+</script>
+
+<script>
+  // Executive / Practitioner toggle. Executive view is the default page wording;
+  // Practitioner view swaps in phase-style headings and shows the practitioner detail.
+  (function () {
+    const swaps = document.querySelectorAll("[data-practitioner], [data-practitioner-html]");
+    swaps.forEach(el => { el.dataset.exec = el.innerHTML; });
+    function setView(view) {
+      document.body.classList.toggle("view-exec", view === "exec");
+      document.body.classList.toggle("view-practitioner", view === "practitioner");
+      swaps.forEach(el => {
+        if (view === "practitioner") {
+          el.innerHTML = el.dataset.practitionerHtml || el.dataset.practitioner.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+        } else {
+          el.innerHTML = el.dataset.exec;
+        }
+      });
+      document.querySelectorAll(".view-toggle button").forEach(b =>
+        b.classList.toggle("active", b.dataset.view === view));
+      history.replaceState(null, "", "#" + view);
+    }
+    document.querySelectorAll(".view-toggle button").forEach(b =>
+      b.addEventListener("click", () => setView(b.dataset.view)));
+    setView(location.hash === "#practitioner" ? "practitioner" : "exec");
+  })();
+</script>
+
+<script>
+  // HTML slideshow. Slides are built from the live page each time you present,
+  // so edits to the page (and the current Executive / Practitioner view) appear in the deck.
+  (function () {
+    const deck = document.getElementById("deck");
+    const stage = deck.querySelector(".stage");
+    const inner = deck.querySelector(".slide-inner");
+    const foot = deck.querySelector(".scen");
+    const count = deck.querySelector(".count");
+    const bar = deck.querySelector(".deck-progress");
+    const W = 1600, H = 900, AREA_W = 1440, AREA_H = 760, MAX_SCALE = 1.7;
+    let slides = [], idx = 0, enteredFullscreen = false, helpTimer;
+
+    const clone = n => n.cloneNode(true);
+    const wrap = nodes => { const d = document.createElement("div"); nodes.forEach(n => d.appendChild(clone(n))); return d; };
+
+    function build() {
+      const out = [];
+      const scenario = (document.querySelector(".scenario i") || {}).textContent || "";
+      out.push({ el: wrap([document.querySelector("header")]), navy: true, w: 1000 });
+      document.querySelectorAll("main > section").forEach(sec => {
+        const chapters = sec.querySelector(".chapters");
+        if (!chapters) {
+          const arch = sec.querySelector(".arch");
+          if (arch) { out.push({ el: wrap([sec.querySelector("h2"), arch]), w: 1100 }); return; }
+          const wide = sec.querySelector(".ladder, .why, .people, .two, table, .gantt");
+          out.push({ el: wrap([sec]), w: wide ? 1100 : 900 }); return;
+        }
+        const intro = [sec.querySelector(".story-head h2"), sec.querySelector(".story-intro"), sec.querySelector(".scenario")].filter(Boolean);
+        out.push({ el: wrap(intro), w: 950 });
+        [...chapters.children].forEach(ch => {
+          if (ch.classList.contains("act")) out.push({ el: wrap([ch]), w: 900 });
+          else if (ch.classList.contains("chapter")) out.push({ el: wrap([ch]), scen: scenario, w: 1100 });
+          else if (ch.classList.contains("finale")) out.push({ el: wrap([ch]), w: 1000 });
+        });
+      });
+      return out;
+    }
+
+    function fitStage() {
+      const k = Math.min(window.innerWidth / W, window.innerHeight / H);
+      stage.style.transform = `translate(-50%, -50%) scale(${k})`;
+    }
+    function fitSlide() {
+      const w = parseFloat(inner.style.width) || 1100;
+      const h = inner.offsetHeight || 1;
+      const sc = Math.min(MAX_SCALE, AREA_W / w, AREA_H / h);
+      inner.style.transform = `translate(-50%, -50%) scale(${sc})`;
+    }
+    function show(i) {
+      idx = Math.max(0, Math.min(slides.length - 1, i));
+      const sl = slides[idx];
+      inner.innerHTML = "";
+      inner.style.width = (sl.w || 1100) + "px";
+      inner.appendChild(sl.el.cloneNode(true));
+      stage.classList.toggle("navy", !!sl.navy);
+      foot.textContent = sl.scen || "";
+      count.textContent = `${idx + 1} / ${slides.length}`;
+      bar.style.width = `${((idx + 1) / slides.length) * 100}%`;
+      inner.classList.remove("fade"); void inner.offsetWidth; inner.classList.add("fade");
+      fitSlide();
+    }
+    function flashHelp() {
+      deck.classList.add("show-help");
+      clearTimeout(helpTimer);
+      helpTimer = setTimeout(() => deck.classList.remove("show-help"), 3500);
+    }
+    function start(at) {
+      slides = build();
+      document.body.classList.add("presenting");
+      deck.setAttribute("aria-hidden", "false");
+      fitStage(); show(at || 0); flashHelp();
+      if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+        document.documentElement.requestFullscreen().then(() => { enteredFullscreen = true; }).catch(() => {});
+      }
+    }
+    function stop() {
+      document.body.classList.remove("presenting");
+      deck.setAttribute("aria-hidden", "true");
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      enteredFullscreen = false;
+    }
+    const presenting = () => document.body.classList.contains("presenting");
+
+    document.querySelector(".present-btn").addEventListener("click", () => start(0));
+    document.addEventListener("fullscreenchange", () => {
+      if (!document.fullscreenElement && enteredFullscreen && presenting()) stop();
+      setTimeout(() => { fitStage(); fitSlide(); }, 50);
+    });
+    window.addEventListener("resize", () => { if (presenting()) { fitStage(); fitSlide(); } });
+    stage.addEventListener("click", e => {
+      const r = stage.getBoundingClientRect();
+      show(idx + (e.clientX - r.left < r.width / 3 ? -1 : 1));
+    });
+    document.addEventListener("keydown", e => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const k = e.key;
+      if (!presenting()) {
+        if ((k === "p" || k === "P") && !/input|textarea/i.test(e.target.tagName)) { e.preventDefault(); start(0); }
+        return;
+      }
+      if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(k)) { e.preventDefault(); show(idx + 1); }
+      else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(k)) { e.preventDefault(); show(idx - 1); }
+      else if (k === "Home") show(0);
+      else if (k === "End") show(slides.length - 1);
+      else if (k === "Escape") stop();
+      else if (k === "f" || k === "F") {
+        if (document.fullscreenElement) { enteredFullscreen = false; document.exitFullscreen(); }
+        else document.documentElement.requestFullscreen().then(() => { enteredFullscreen = true; }).catch(() => {});
+      }
+      else if (k === "v" || k === "V") {
+        const next = document.body.classList.contains("view-exec") ? "practitioner" : "exec";
+        const btn = document.querySelector(`.view-toggle button[data-view="${next}"]`);
+        if (btn) {
+          const here = idx;
+          btn.click();
+          slides = build();
+          show(Math.min(here, slides.length - 1));
+        }
+      }
+      else if (k === "?" || k === "h" || k === "H") flashHelp();
+    });
+  })();
+</script>
+
+</body>
+</html>
